@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/mark.svg?v=20261223f" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223f">
-  <link rel="stylesheet" href="steps-theme.css?v=20261223f">
-  <script type="module" src="demos.js?v=20261223f"></script>
+  <link rel="icon" href="assets/mark.svg?v=20261223g" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223g">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223g">
+  <script type="module" src="demos.js?v=20261223g"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -851,7 +851,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   <span class="panel-tag">60m · 800 局</span>
                 </div>
               </div>
-              <span class="panel-tag">Y: 70–100%</span>
+              <span class="panel-tag">截至 2026-12-17 · Y: 70–100%</span>
             </div>
 
             <div class="agent-chart-wrap" role="img" aria-label="LIBERO-Pro Agent 架构对比：VEPH vla 94.8% 排名第一，纯代码 92.4% 领先同类无 VLA 方案 10.4 个百分点">
@@ -1135,8 +1135,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         </article>
 
         <details class="pane-protocol-note">
-          <summary>协议与口径说明（<sup>‡</sup> 60m 对齐 · <sup>§</sup> PyRUA-Lean）</summary>
-          <p><sup>‡</sup> <code>VEPH (GPT-6.1-sol)</code> 采用零人工操作指南设定（<code>knowledge=common@v0</code> + 客观 <code>task_specs</code>），在统一 60 分钟上限下 <code>vla</code> 达 758/800 = 94.8%、纯几何 <code>w/o vla</code> 达 739/800 = 92.4%（LIBERO-10 延至 2h 为 92.9%）。<sup>§</sup> PyRUA-Lean 取自原论文 Table 3 独立批次。</p>
+          <summary>协议与口径说明（<sup>‡</sup> 60m 对齐 · <sup>§</sup> PyRUA-Lean · 公开参考截至 2026-12-17）</summary>
+          <p><sup>‡</sup> <code>VEPH (GPT-6.1-sol)</code> 采用零人工操作指南设定（<code>knowledge=common@v0</code> + 客观 <code>task_specs</code>），在统一 60 分钟上限下 <code>vla</code> 达 758/800 = 94.8%、纯几何 <code>w/o vla</code> 达 739/800 = 92.4%（LIBERO-10 延至 2h 为 92.9%）。<sup>§</sup> PyRUA-Lean 与 Harness VLA 对照数据采集截止于 <strong>2026-12-17</strong>（独立参考批次）。</p>
         </details>
       </div>
 
@@ -1181,7 +1181,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   <span class="panel-tag" lang="en">RoboLab-120</span>
                 </div>
               </div>
-              <span class="panel-tag">纯 Agent 框架</span>
+              <span class="panel-tag">榜单截至 2026-12-20</span>
             </div>
 
             <div class="agent-chart-wrap" role="img" aria-label="RoboLab-120 Agent 架构对比：VEPH 纯代码 87.2% 排名第一，领先 AMP1、Embo-Harness、Astranomy、SenseNova 与 VoLo">
@@ -1490,8 +1490,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         </article>
 
         <details class="pane-protocol-note">
-          <summary>协议与口径说明（<sup>‡</sup> deb254ed 600 局 · 公开参考批次）</summary>
-          <p><sup>‡</sup> <code>RLB-formal-deb254ed-120x5</code>（冻结 <code>main deb254ed</code>）在 NVlabs/RoboLab 原始布局（<code>seed 0</code>）上完成 120 × 5 = 600/600 有效局（0 未解故障），采用 <code>gpt-6.3-astra</code> 纯几何 CodeCell（零 VLA / 零指南）与 15 Hz 位姿 IK（95% CI 84.3–89.6%）。公开 Agent 参考批次多为每任务 10 局（榜单实时榜首另含 <code>silos-0</code> 89.2%），上代 <code>EXP-0131</code> 为 56.7%。</p>
+          <summary>协议与口径说明（<sup>‡</sup> deb254ed 600 局 · 公开榜截至 2026-12-20）</summary>
+          <p><sup>‡</sup> <code>RLB-formal-deb254ed-120x5</code>（冻结 <code>main deb254ed</code>）在 NVlabs/RoboLab 原始布局（<code>seed 0</code>）上完成 120 × 5 = 600/600 有效局（0 未解故障），采用 <code>gpt-6.3-astra</code> 纯几何 CodeCell（零 VLA / 零指南）与 15 Hz 位姿 IK（95% CI 84.3–89.6%）。公开 Agent 榜单数据截止于 <strong>2026-12-20</strong>（参考批次多为每任务 10 局，实时榜首另含 <code>silos-0</code> 89.2%），上代 <code>EXP-0131</code> 为 56.7%。</p>
         </details>
       </div>
 
@@ -1536,7 +1536,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   <span class="panel-tag">Avg. w/o Open</span>
                 </div>
               </div>
-              <span class="panel-tag">Agent Track 公开榜</span>
+              <span class="panel-tag">官方榜截至 2026-12-21</span>
             </div>
 
             <div class="agent-chart-wrap" role="img" aria-label="RoboDojo Agent Track 成功率对比：VEPH 纯代码 92.6% 排名第一，领先含星标 HexaShell 87.5%、无星标榜首 KnowinAgent 83.7%、HERON-RUA 82.8%、Mibot-RUA 79.3%、NVIDIA SOLVE-Base 69.5% 与原生 GPT-6-Astra 20.4%">
@@ -1655,7 +1655,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <div class="verify-head-copy">
                 <div class="panel-title-row">
                   <h3>分维度横向对比</h3>
-                  <span class="panel-tag">4 / 4 领先无星标榜首</span>
+                  <span class="panel-tag">4 / 4 领先无星标榜首 · 截至 2026-12-21</span>
                 </div>
               </div>
               <a class="portal-enter-link" href="benchmarks.html?bench=robodojo">6 组录像 →</a>
@@ -1776,8 +1776,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         </article>
 
         <details class="pane-protocol-note">
-          <summary>协议与口径说明（<sup>‡</sup> EXP-0146 seed 1 42 题 · 官方 Agent Track 公开榜参考）</summary>
-          <p><sup>‡</sup> VEPH（<code>EXP-0146</code>，纯几何 CodeCell 零 VLA，<code>gpt-6.3-astra</code>，空局内记忆、零逐题配方）在非保留 <code>dataset_seed=1</code>、42 项标准任务（已排除 <code>_random</code> 变体）× 5 组原生布局上完成 <strong>202 / 210</strong> 有效局（余 8 局执行/重试中），四维主均分 <code>Avg. (w/o Open)</code> 为 <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro（150/163），含 Open 五维为 87.8% Macro（28/42 题 5/5；Open 维度 9/12 失败因上游未暴露 <code>obs["instruction"]</code>）。对照基线取自 RoboDojo 官方仿真榜（<code>robodojo-benchmark.com</code>，2026-12-21 快照，官方 <code>seed 3</code>，泛化含标准+随机均分；若仅按标准泛化 <code>Gen-Std</code> 重算四维均分差异 ≤0.5pt：HexaShell* 87.7%、KnowinAgent 83.6%、HERON-RUA 82.7%、SOLVE-Base 69.7%、GPT-6-Astra 20.9%）。带 <code>*</code> 为官方榜审计标星条目（含任务专属规则/记忆），无星标为严格零样本合规条目。内部保留 <code>seed 0</code>（1,800 局）与官方 <code>seed 3</code> 独立保持保留。</p>
+          <summary>协议与口径说明（<sup>‡</sup> EXP-0146 快照 2026-12-23 · 官方榜截至 2026-12-21）</summary>
+          <p><sup>‡</sup> VEPH（<code>EXP-0146</code>，快照截至 <strong>2026-12-23</strong>，纯几何 CodeCell 零 VLA，<code>gpt-6.3-astra</code>，空局内记忆、零逐题配方）在非保留 <code>dataset_seed=1</code>、42 项标准任务（已排除 <code>_random</code> 变体）× 5 组原生布局上完成 <strong>202 / 210</strong> 有效局（余 8 局执行/重试中），四维主均分 <code>Avg. (w/o Open)</code> 为 <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro（150/163），含 Open 五维为 87.8% Macro（28/42 题 5/5；Open 维度 9/12 失败因上游未暴露 <code>obs["instruction"]</code>）。对照基线取自 RoboDojo 官方仿真榜（<code>robodojo-benchmark.com</code>，截至 <strong>2026-12-21</strong>，官方 <code>seed 3</code>，泛化含标准+随机均分；若仅按标准泛化 <code>Gen-Std</code> 重算四维均分差异 ≤0.5pt：HexaShell* 87.7%、KnowinAgent 83.6%、HERON-RUA 82.7%、SOLVE-Base 69.7%、GPT-6-Astra 20.9%）。带 <code>*</code> 为官方榜审计标星条目（含任务专属规则/记忆），无星标为严格零样本合规条目。内部保留 <code>seed 0</code>（1,800 局）与官方 <code>seed 3</code> 独立保持保留。</p>
         </details>
       </div>
           </div>

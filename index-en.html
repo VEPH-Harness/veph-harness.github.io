@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/mark.svg?v=20261223f" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223f">
-  <link rel="stylesheet" href="steps-theme.css?v=20261223f">
-  <script type="module" src="demos.js?v=20261223f"></script>
+  <link rel="icon" href="assets/mark.svg?v=20261223g" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223g">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223g">
+  <script type="module" src="demos.js?v=20261223g"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -850,7 +850,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   <span class="panel-tag">60m · 800 eps</span>
                 </div>
               </div>
-              <span class="panel-tag">Y: 70–100%</span>
+              <span class="panel-tag">As of 2026-12-17 · Y: 70–100%</span>
             </div>
 
             <div class="agent-chart-wrap" role="img" aria-label="LIBERO-Pro agent comparison: VEPH vla leads at 94.8%, Pure Coder reaches 92.4% (+10.4pt over PyRUA-Lean No-VLA)">
@@ -1134,8 +1134,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         </article>
 
         <details class="pane-protocol-note">
-          <summary>Protocol &amp; Footnotes (<sup>‡</sup> 60m Aligned · <sup>§</sup> PyRUA-Lean)</summary>
-          <p><sup>‡</sup> <code>VEPH (GPT-6.1-sol)</code> uses zero task guides (<code>knowledge=common@v0</code> + objective <code>task_specs</code>); under a uniform 60m cap, <code>vla</code> achieves 758/800 = 94.8% and pure geometric <code>w/o vla</code> achieves 739/800 = 92.4% (92.9% at 2h on LIBERO-10). <sup>§</sup> PyRUA-Lean figures are from its Table 3 batch.</p>
+          <summary>Protocol &amp; Footnotes (<sup>‡</sup> 60m Aligned · <sup>§</sup> PyRUA-Lean · Refs as of 2026-12-17)</summary>
+          <p><sup>‡</sup> <code>VEPH (GPT-6.1-sol)</code> uses zero task guides (<code>knowledge=common@v0</code> + objective <code>task_specs</code>); under a uniform 60m cap, <code>vla</code> achieves 758/800 = 94.8% and pure geometric <code>w/o vla</code> achieves 739/800 = 92.4% (92.9% at 2h on LIBERO-10). <sup>§</sup> PyRUA-Lean (Table 3) and Harness VLA public references are snapshotted as of <strong>2026-12-17</strong> (separate reference batches).</p>
         </details>
       </div>
 
@@ -1180,7 +1180,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   <span class="panel-tag">RoboLab-120</span>
                 </div>
               </div>
-              <span class="panel-tag">Agentic Only</span>
+              <span class="panel-tag">Board as of 2026-12-20</span>
             </div>
 
             <div class="agent-chart-wrap" role="img" aria-label="RoboLab-120 agent comparison: VEPH leads at 87.2% ahead of AMP1, Embo-Harness, Astranomy, SenseNova, and VoLo">
@@ -1489,8 +1489,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         </article>
 
         <details class="pane-protocol-note">
-          <summary>Protocol &amp; Footnotes (<sup>‡</sup> deb254ed 600 eps · Reference Batches)</summary>
-          <p><sup>‡</sup> <code>RLB-formal-deb254ed-120x5</code> (frozen <code>main deb254ed</code>) evaluates 120 × 5 = 600/600 valid original-layout episodes (<code>seed 0</code>, 0 unresolved tech errors) using <code>gpt-6.3-astra</code> pure geometric CodeCell (zero VLA / zero task guides) at 15 Hz pose-IK (95% CI 84.3–89.6%). Published agent references typically run 10 eps/task (live leaderboard #1 also includes <code>silos-0</code> at 89.2%); prior <code>EXP-0131</code> scored 56.7%.</p>
+          <summary>Protocol &amp; Footnotes (<sup>‡</sup> deb254ed 600 eps · Board as of 2026-12-20)</summary>
+          <p><sup>‡</sup> <code>RLB-formal-deb254ed-120x5</code> (frozen <code>main deb254ed</code>) evaluates 120 × 5 = 600/600 valid original-layout episodes (<code>seed 0</code>, 0 unresolved tech errors) using <code>gpt-6.3-astra</code> pure geometric CodeCell (zero VLA / zero task guides) at 15 Hz pose-IK (95% CI 84.3–89.6%). Published agent leaderboard references are snapshotted as of <strong>2026-12-20</strong> (typically 10 eps/task; live leaderboard #1 also includes <code>silos-0</code> at 89.2%); prior <code>EXP-0131</code> scored 56.7%.</p>
         </details>
       </div>
 
@@ -1535,7 +1535,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   <span class="panel-tag">Avg. w/o Open</span>
                 </div>
               </div>
-              <span class="panel-tag">Agent Track Board</span>
+              <span class="panel-tag">Board as of 2026-12-21</span>
             </div>
 
             <div class="agent-chart-wrap" role="img" aria-label="RoboDojo Agent Track comparison: VEPH Pure Coder leads at 92.6%, ahead of starred HexaShell 87.5%, clean #1 KnowinAgent 83.7%, HERON-RUA 82.8%, Mibot-RUA 79.3%, NVIDIA SOLVE-Base 69.5%, and base GPT-6-Astra 20.4%">
@@ -1654,7 +1654,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <div class="verify-head-copy">
                 <div class="panel-title-row">
                   <h3>Per-Dimension Comparison</h3>
-                  <span class="panel-tag">Leads Clean #1 on 4 / 4</span>
+                  <span class="panel-tag">Leads Clean #1 (4/4) · 2026-12-21</span>
                 </div>
               </div>
               <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo">6 Rollouts →</a>
@@ -1775,8 +1775,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         </article>
 
         <details class="pane-protocol-note">
-          <summary>Protocol &amp; Footnotes (<sup>‡</sup> EXP-0146 seed 1 42 tasks · Official Agent Track References)</summary>
-          <p><sup>‡</sup> VEPH (<code>EXP-0146</code>, Pure Coder zero VLA, <code>gpt-6.3-astra</code>, empty episodic memory, zero task-specific recipes) evaluates all 42 standard bimanual tasks (excluding <code>_random</code> variants) × 5 native layouts on non-reserved <code>dataset_seed=1</code>, reaching <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro (150/163 primary valid; <strong>202/210</strong> total completed as of snapshot, 8 in progress/retry; 28/42 tasks at 5/5; 9/12 Open fails reflect upstream omission of <code>obs["instruction"]</code>). Reference baselines are verbatim from the official RoboDojo simulation leaderboard (<code>robodojo-benchmark.com</code>, 2026-12-21 snapshot, official <code>seed 3</code>, where Generalization averages Standard + Randomized; recomputing their 4-dim average with <code>Gen-Std</code> alone shifts values by ≤0.5pt: HexaShell* 87.7%, KnowinAgent 83.6%, HERON-RUA 82.7%, SOLVE-Base 69.7%, GPT-6-Astra 20.9%). Entries with <code>*</code> are officially starred for task-specific rules/memory; unstarred entries pass strict zero-shot rules. Reserved internal <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
+          <summary>Protocol &amp; Footnotes (<sup>‡</sup> EXP-0146 Snapshot 2026-12-23 · Board as of 2026-12-21)</summary>
+          <p><sup>‡</sup> VEPH (<code>EXP-0146</code>, snapshot as of <strong>2026-12-23</strong>, Pure Coder zero VLA, <code>gpt-6.3-astra</code>, empty episodic memory, zero task-specific recipes) evaluates all 42 standard bimanual tasks (excluding <code>_random</code> variants) × 5 native layouts on non-reserved <code>dataset_seed=1</code>, reaching <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro (150/163 primary valid; <strong>202/210</strong> total completed as of snapshot, 8 in progress/retry; 28/42 tasks at 5/5; 9/12 Open fails reflect upstream omission of <code>obs["instruction"]</code>). Reference baselines are verbatim from the official RoboDojo simulation leaderboard (<code>robodojo-benchmark.com</code>, as of <strong>2026-12-21</strong>, official <code>seed 3</code>, where Generalization averages Standard + Randomized; recomputing their 4-dim average with <code>Gen-Std</code> alone shifts values by ≤0.5pt: HexaShell* 87.7%, KnowinAgent 83.6%, HERON-RUA 82.7%, SOLVE-Base 69.7%, GPT-6-Astra 20.9%). Entries with <code>*</code> are officially starred for task-specific rules/memory; unstarred entries pass strict zero-shot rules. Reserved internal <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
         </details>
       </div>
           </div>
