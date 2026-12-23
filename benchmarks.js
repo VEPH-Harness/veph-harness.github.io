@@ -1,5 +1,5 @@
 /* =========================================================
-   RoboHarness Multi-Benchmark Video & Trace Explorer
+   VEPH Multi-Benchmark Video & Trace Explorer
    Data-driven by site/data/benchmarks*.json with mediaBaseUrl support
    ========================================================= */
 

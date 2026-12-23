@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="RoboHarness 是面向零样本机器人操作的可验证执行框架，提供动作链预演、依据回执交接 Coder 与 VLA，以及可回放的执行轨迹。">
+  <meta name="description" content="VEPH 是面向组合泛化的验证引导策略集成演进框架：融合 Code-Cell 几何原语与通用 VLA，通过接触前预演、步级门控截断与公开回执实现零样本机器人操作。">
   <meta name="theme-color" content="#f5f8f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#08130f" media="(prefers-color-scheme: dark)">
-  <title>RoboHarness: A Verifiable Execution Harness for Zero-Shot Robotic Manipulation</title>
+  <title>VEPH: A Verification-Guided Harness for Evolving Policy Ensembles toward Compositional Generalization</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/mark.svg?v=20261223a" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223a">
-  <link rel="stylesheet" href="steps-theme.css?v=20261223a">
-  <script type="module" src="demos.js?v=20261223a"></script>
+  <link rel="icon" href="assets/mark.svg?v=20261223b" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223b">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223b">
+  <script type="module" src="demos.js?v=20261223b"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -25,7 +25,7 @@
     <div class="wrap-wide">
       <a class="ed-wordmark" href="#top" aria-current="page">
         <span class="ed-brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span lang="en">RoboHa<span class="wordmark-r">r</span>ness</span>
+        <span lang="en">VEP<span class="wordmark-r">H</span></span>
       </a>
       <nav class="ed-nav-links" aria-label="项目页目录" data-segmented-nav>
         <a href="#harness-agent" class="is-active" data-section-link="harness-agent">概览</a>
@@ -111,15 +111,15 @@
 
       <div class="wrap hero-overlay">
         <div class="hero-center" data-reveal>
-          <p class="hero-eyebrow" lang="en">Zero-Shot Manipulation · Verifiable Execution Harness</p>
+          <p class="hero-eyebrow" lang="en">Compositional Generalization · Verification-Guided Policy Harness</p>
           <h1 class="hero-title" id="project-title" lang="en">
-            <span class="hero-wordmark">RoboHa<span class="wordmark-r">r</span>ness<span class="sr-only">:</span></span>
-            <span class="hero-subtitle">A Verifiable Execution Harness for Zero-Shot Robotic Manipulation</span>
+            <span class="hero-wordmark">VEP<span class="wordmark-r">H</span><span class="sr-only">:</span></span>
+            <span class="hero-subtitle">A Verification-Guided Harness for Evolving Policy Ensembles toward Compositional Generalization</span>
           </h1>
-          <p class="lead-desc">面向零样本机器人操作的可验证执行框架：执行前以 3D 抓取探针与运动学预演排除碰撞与锁死，执行中依据公开回执驱动纯几何或 VLA-Coder 协同，执行后沉淀可回放轨迹。</p>
+          <p class="lead-desc">面向组合泛化的验证引导策略演进框架：将 Code-Cell 几何技能与通用 VLA 组合为可演进策略集成，接触前以 3D 探针与运动学预演排除碰撞锁死，执行中以步级门控截断动作余量。</p>
 
           <div class="hero-authors" aria-label="论文作者">
-            <p class="hero-authors-names" lang="en">Ryan Qian<sup>*</sup>, Jincheng Tian<sup>*</sup>, Yuhao Lu, Jiongxu Chen, Zikang Chen, Chengzhi Zhao, Zihao Liu, Zhennan Wang, Sheng Wang<sup>†</sup>, Lin Shao<sup>†</sup></p>
+            <p class="hero-authors-names" lang="en">Ryan Qian<sup>*</sup>, Jincheng Tian<sup>*</sup>, Yuhao Lu, Jiongxu Chen, Zikang Chen, Chengzhi Zhao, Zihao Liu, Zhennan Wang<sup>†</sup>, Sheng Wang<sup>†</sup></p>
             <p class="hero-authors-meta">* 共同一作 · † 通讯作者</p>
           </div>
 
@@ -194,7 +194,7 @@
       </div>
 
       <div class="arch-workbench" data-reveal data-reveal-delay="1">
-        <figure class="arch-diagram" aria-label="RoboHarness 系统架构拓扑" data-specular>
+        <figure class="arch-diagram" aria-label="VEPH 系统架构拓扑" data-specular>
           <figcaption class="arch-caption">
             <span class="arch-caption-title">系统执行拓扑</span>
             <div class="arch-legend" aria-hidden="true">
@@ -812,7 +812,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           <div class="spotlight-hero" data-specular>
             <div class="spotlight-hero-top">
               <span class="spotlight-rank-pill">#1 Agent SOTA</span>
-              <span class="spotlight-hero-label">RoboHarness · 零指南</span>
+              <span class="spotlight-hero-label">VEPH · 零指南</span>
             </div>
             <div class="spotlight-hero-main">
               <strong class="spotlight-hero-val">94.8<small>%</small></strong>
@@ -850,7 +850,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <span class="panel-tag">Y: 70–100%</span>
             </div>
 
-            <div class="agent-chart-wrap" role="img" aria-label="LIBERO-Pro Agent 架构对比：RoboHarness vla 94.8% 排名第一，纯代码 92.4% 领先同类无 VLA 方案 10.4 个百分点">
+            <div class="agent-chart-wrap" role="img" aria-label="LIBERO-Pro Agent 架构对比：VEPH vla 94.8% 排名第一，纯代码 92.4% 领先同类无 VLA 方案 10.4 个百分点">
               <div class="agent-chart-plot">
                 <div class="agent-y-axis" aria-hidden="true">
                   <span>100%</span>
@@ -871,7 +871,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">RoboHarness<sup>‡</sup></span>
+                        <span class="agent-col-name">VEPH<sup>‡</sup></span>
                         <span class="agent-col-sub">vla · 零指南</span>
                       </div>
                     </div>
@@ -907,7 +907,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">RoboHarness<sup>‡</sup></span>
+                        <span class="agent-col-name">VEPH<sup>‡</sup></span>
                         <span class="agent-col-sub">纯代码 · 零VLA</span>
                       </div>
                     </div>
@@ -1132,7 +1132,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
         <details class="pane-protocol-note">
           <summary>协议与口径说明（<sup>‡</sup> 60m 对齐 · <sup>§</sup> PyRUA-Lean）</summary>
-          <p><sup>‡</sup> <code>RoboHarness (GPT-6.1-sol)</code> 采用零人工操作指南设定（<code>knowledge=common@v0</code> + 客观 <code>task_specs</code>），在统一 60 分钟上限下 <code>vla</code> 达 758/800 = 94.8%、纯几何 <code>w/o vla</code> 达 739/800 = 92.4%（LIBERO-10 延至 2h 为 92.9%）。<sup>§</sup> PyRUA-Lean 取自原论文 Table 3 独立批次。</p>
+          <p><sup>‡</sup> <code>VEPH (GPT-6.1-sol)</code> 采用零人工操作指南设定（<code>knowledge=common@v0</code> + 客观 <code>task_specs</code>），在统一 60 分钟上限下 <code>vla</code> 达 758/800 = 94.8%、纯几何 <code>w/o vla</code> 达 739/800 = 92.4%（LIBERO-10 延至 2h 为 92.9%）。<sup>§</sup> PyRUA-Lean 取自原论文 Table 3 独立批次。</p>
         </details>
       </div>
 
@@ -1142,7 +1142,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           <div class="spotlight-hero" data-specular>
             <div class="spotlight-hero-top">
               <span class="spotlight-rank-pill">#1 公开 Agent 架构</span>
-              <span class="spotlight-hero-label">RoboHarness · 纯代码零 VLA</span>
+              <span class="spotlight-hero-label">VEPH · 纯代码零 VLA</span>
             </div>
             <div class="spotlight-hero-main">
               <strong class="spotlight-hero-val">87.2<small>%</small></strong>
@@ -1180,7 +1180,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <span class="panel-tag">纯 Agent 框架</span>
             </div>
 
-            <div class="agent-chart-wrap" role="img" aria-label="RoboLab-120 Agent 架构对比：RoboHarness 纯代码 87.2% 排名第一，领先 AMP1、Embo-Harness、Astranomy、SenseNova 与 VoLo">
+            <div class="agent-chart-wrap" role="img" aria-label="RoboLab-120 Agent 架构对比：VEPH 纯代码 87.2% 排名第一，领先 AMP1、Embo-Harness、Astranomy、SenseNova 与 VoLo">
               <div class="agent-chart-plot">
                 <div class="agent-y-axis" aria-hidden="true">
                   <span>100%</span>
@@ -1202,7 +1202,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">RoboHarness<sup>‡</sup></span>
+                        <span class="agent-col-name">VEPH<sup>‡</sup></span>
                         <span class="agent-col-sub">纯代码 · 零VLA</span>
                       </div>
                     </div>
@@ -1793,20 +1793,20 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
     <section class="section abstract-section" id="paper" aria-labelledby="paper-title">
       <div class="wrap" data-reveal>
         <p class="ed-eyebrow" lang="en">Abstract</p>
-        <h2 id="paper-title">面向零样本机器人操作的可验证执行框架。</h2>
+        <h2 id="paper-title">面向组合泛化的验证引导策略演进框架。</h2>
         <blockquote>
-          零样本机器人操作需要兼顾精细接触控制与毫米级几何推理，但端到端 VLA 动作块缺乏可验证的停止边界，而大模型规划器难以预判后继净空与路径相关运动学锁死。我们提出 <strong>RoboHarness</strong>，一套面向零样本操控的可验证执行框架：（1）严格基于公开 RGB-D 观测的 Code-Cell 运行时，集成 3D 抓取探针与原子级运动门禁；（2）接触前预验证机制，通过后继净空反传（<em>Subgoal Handoff</em>）与零步 CPU 运动学预演（<em>Dream Action</em>）提前排除不可达与碰撞链；（3）步级 <em>VLA-Coder</em> 交叉门控，在确认抓稳当步截断未提交动作余量。作为单一冻结的零样本系统（零逐题指南、零演示），RoboHarness 在 LIBERO-Pro（8 套件、1,600 局）上达到 <strong>94.8%</strong>（配合 π<sub>0.5</sub>）与 <strong>92.4%</strong>（纯代码零 VLA），在 RoboLab-120 正式全量（120 任务、600 局）纯代码零 VLA 达到 <strong>87.2%</strong>，并在双臂 RoboDojo 上验证了 1–2 mm 公开深度拟合与早期动作块截断。
+          零样本组合操作需要兼顾精细视觉运动接触控制与毫米级几何推理，但分块 VLA 策略缺乏可验证的停止边界，而大模型规划器容易遗漏后继净空与路径相关的运动学锁死。我们提出 <strong>VEPH</strong>，一套面向组合泛化的验证引导可执行策略集成演进框架——将 Code-Cell 几何技能与通用 VLA 组合编排，核心包括：（1）公开 RGB-D 观测下的 3D 抓取探针与原子级运动门禁；（2）接触前后继净空反传（<em>Subgoal Handoff</em>）与零步 CPU 运动学预演（<em>Dream Action</em>）；（3）在确认抓稳当步截断动作块余量的步级 <em>VLA-Coder</em> 交叉门控。在零逐题指南、零演示条件下，VEPH 在 LIBERO-Pro（8 套件、1,600 局）上达到 <strong>94.8%</strong>（配合 π<sub>0.5</sub>）与 <strong>92.4%</strong>（无 VLA），在 RoboLab-120（120 任务、600 局）无 VLA 达到 <strong>87.2%</strong>，并在双臂 RoboDojo 上验证了 1–2 mm 公开深度定位与早期动作块截断。
         </blockquote>
 
-        <pre class="ed-bibtex" id="bibtex"><button class="ed-bibtex-copy" id="bibtex-copy" type="button">复制</button>@article{qian2026roboharness,
-  title   = {RoboHarness: A Verifiable Execution Harness for Zero-Shot Robotic Manipulation},
-  author  = {Ryan Qian and Jincheng Tian and Yuhao Lu and Jiongxu Chen and Zikang Chen and Chengzhi Zhao and Zihao Liu and Zhennan Wang and Sheng Wang and Lin Shao},
+        <pre class="ed-bibtex" id="bibtex"><button class="ed-bibtex-copy" id="bibtex-copy" type="button">复制</button>@article{qian2026veph,
+  title   = {VEPH: A Verification-Guided Harness for Evolving Policy Ensembles toward Compositional Generalization},
+  author  = {Ryan Qian and Jincheng Tian and Yuhao Lu and Jiongxu Chen and Zikang Chen and Chengzhi Zhao and Zihao Liu and Zhennan Wang and Sheng Wang},
   year    = {2026},
   url     = {https://github.com/Ryanrenqian/harnessAgent}
 }</pre>
 
         <div class="ed-resource-list">
-          <a href="https://github.com/Ryanrenqian/harnessAgent/blob/main/paper/main.pdf" target="_blank" rel="noopener noreferrer">
+          <a href="assets/VEPH_paper.pdf" target="_blank" rel="noopener noreferrer">
             <span lang="en">PAPER PDF</span>
             <strong>下载完整论文（PDF） ↗</strong>
           </a>
@@ -1826,8 +1826,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <strong><span lang="en">RoboHa<span class="wordmark-r">r</span>ness</span></strong>
-        <span>· 面向零样本机器人操作的可验证执行框架</span>
+        <strong><span lang="en">VEP<span class="wordmark-r">H</span></span></strong>
+        <span>· 面向组合泛化的验证引导策略演进框架</span>
       </div>
       <a class="footer-top-link" href="#top">返回顶部 ↑</a>
     </div>

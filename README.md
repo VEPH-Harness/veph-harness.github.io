@@ -1,4 +1,4 @@
-# RoboHarness: A Verifiable Execution Harness for Zero-Shot Robotic Manipulation
+# VEPH: A Verification-Guided Harness for Evolving Policy Ensembles toward Compositional Generalization
 
 在仓库根目录运行：
 

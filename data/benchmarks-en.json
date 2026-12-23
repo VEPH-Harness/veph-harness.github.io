@@ -87,7 +87,7 @@
         "note": "Without high-frequency visual contact feedback, the yellow mug repeatedly approaches the rack without seating onto the hook."
       },
       "right": {
-        "label": "RoboHarness: VLA-Coder Mixer",
+        "label": "VEPH: VLA-Coder Mixer",
         "verdict": "All 3 mugs hung",
         "verdictTone": "pass",
         "poster": "assets/videos/coder-compare-vla.jpg",
@@ -128,7 +128,7 @@
         "note": "Grasping ignores downstream socket clearance, forcing the left arm to repeatedly reposition and re-grasp the plug mid-task."
       },
       "right": {
-        "label": "RoboHarness: Subgoal Handoff",
+        "label": "VEPH: Subgoal Handoff",
         "verdict": "Clean alignment",
         "verdictTone": "pass",
         "poster": "assets/videos/handoff-with.jpg",

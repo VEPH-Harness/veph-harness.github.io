@@ -87,7 +87,7 @@
         "note": "缺乏高频视觉接触闭环，黄杯多次靠近杯架仍未能挂入，结束时仍留在夹爪中。"
       },
       "right": {
-        "label": "RoboHarness：VLA-Coder Mixer",
+        "label": "VEPH：VLA-Coder Mixer",
         "verdict": "三杯均挂稳",
         "verdictTone": "pass",
         "poster": "assets/videos/coder-compare-vla.jpg",
@@ -128,7 +128,7 @@
         "note": "抓取阶段未考虑后继插入净空，左臂中途多次调整姿态并重新抓取插头。"
       },
       "right": {
-        "label": "RoboHarness：Subgoal Handoff",
+        "label": "VEPH：Subgoal Handoff",
         "verdict": "理顺排插后对准",
         "verdictTone": "pass",
         "poster": "assets/videos/handoff-with.jpg",
