@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/mark.svg?v=20261223c" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223c">
-  <link rel="stylesheet" href="steps-theme.css?v=20261223c">
-  <script type="module" src="demos.js?v=20261223c"></script>
+  <link rel="icon" href="assets/mark.svg?v=20261223d" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223d">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223d">
+  <script type="module" src="demos.js?v=20261223d"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -143,8 +143,8 @@
 
           <div class="hero-stats" aria-label="核心评测成果概览">
             <div><strong>94.8<em>%</em></strong><span>LIBERO-Pro · #1 Agent</span></div>
+            <div><strong>92.6<em>%</em></strong><span>RoboDojo · 42 任务 (w/o Open)</span></div>
             <div><strong>87.2<em>%</em></strong><span>RoboLab-120 · 纯代码零 VLA</span></div>
-            <div><strong>100<em>%</em></strong><span>Spatial &amp; Object 满分</span></div>
             <div><strong>48</strong><span>多基准仿真录像</span></div>
           </div>
         </div>
@@ -801,7 +801,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-results-tab="robodojo">
             <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
             <span>RoboDojo</span>
-            <em class="res-tab-badge is-dev">机制验证</em>
+            <em class="res-tab-badge is-live">92.6%</em>
           </button>
         </div>
       </div>
@@ -1493,142 +1493,281 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
       <!-- Benchmark Pane 3: RoboDojo -->
       <div class="results-pane" data-results-pane="robodojo" hidden>
-        <div class="results-spotlight" aria-label="RoboDojo 核心机制亮点">
+        <div class="results-spotlight" aria-label="RoboDojo 42 任务核心评测亮点">
           <div class="spotlight-hero" data-specular>
             <div class="spotlight-hero-top">
-              <span class="spotlight-rank-pill">双臂精密打通</span>
-              <span class="spotlight-hero-label">纯代码零 VLA · 零真值</span>
+              <span class="spotlight-rank-pill">4 维主均分 (w/o Open)</span>
+              <span class="spotlight-hero-label">VEPH · 纯代码零 VLA</span>
             </div>
             <div class="spotlight-hero-main">
-              <strong class="spotlight-hero-val">2<small> / 2</small></strong>
-              <span class="spotlight-delta-tag">前序基线 0 / 4</span>
+              <strong class="spotlight-hero-val">92.6<small>%</small></strong>
+              <span class="spotlight-delta-tag">150 / 163 有效局</span>
             </div>
-            <span class="spotlight-hero-sub">公开 RGB-D 打通插试管 &amp; 插排精密装配</span>
+            <span class="spotlight-hero-sub">42 项标准双臂任务（EXP-0146 · seed 1 · 202/210 局）· 24/34 主维任务 5/5 满分</span>
           </div>
           <div class="res-kpi-card is-peak" data-glass-surface>
-            <span class="res-kpi-eyebrow">腕部近看拟合</span>
-            <strong class="res-kpi-val">1–2<small> mm</small></strong>
-            <span class="res-kpi-sub">公开深度 · 匹配 13.3mm 槽距</span>
-          </div>
-          <div class="res-kpi-card is-speed" data-glass-surface>
-            <span class="res-kpi-eyebrow">链式预演拦截</span>
-            <strong class="res-kpi-val">T8</strong>
-            <span class="res-kpi-sub">较单点 T60 提前 52 轮</span>
+            <span class="res-kpi-eyebrow">Precision 精度</span>
+            <strong class="res-kpi-val">97.5<small>%</small></strong>
+            <span class="res-kpi-sub">38 / 39 有效 · 6 / 8 任务 5/5</span>
           </div>
           <div class="res-kpi-card is-novla" data-glass-surface>
-            <span class="res-kpi-eyebrow">VLA 块截断</span>
-            <strong class="res-kpi-val">75<small>%</small></strong>
-            <span class="res-kpi-sub">Tick 4 丢弃 12 / 16 尾段</span>
+            <span class="res-kpi-eyebrow">Memory 记忆</span>
+            <strong class="res-kpi-val">96.0<small>%</small></strong>
+            <span class="res-kpi-sub">24 / 25 有效 · 4 / 5 覆盖任务 5/5</span>
+          </div>
+          <div class="res-kpi-card is-speed" data-glass-surface>
+            <span class="res-kpi-eyebrow">5/5 满分任务</span>
+            <strong class="res-kpi-val">28<small> / 42</small></strong>
+            <span class="res-kpi-sub">泛化 90.0% · 长程 86.9% · Open 68.8%</span>
           </div>
         </div>
 
         <div class="results-bento-top">
-          <!-- Left Card: Compact Mechanism Verification Table -->
-          <article class="sota-panel pending-panel" data-glass-surface data-specular>
+          <!-- Left Card: 4-Dim + Open Podium Column Chart -->
+          <article class="sota-panel" data-glass-surface data-specular>
             <div class="sota-head">
               <div class="sota-head-copy">
                 <div class="panel-title-row">
-                  <h3>双臂机制定量验证</h3>
-                  <span class="panel-tag">Dev Split</span>
+                  <h3>42 任务分维度成功率</h3>
+                  <span class="panel-tag">EXP-0146 · 202/210 有效</span>
+                </div>
+              </div>
+              <span class="panel-tag">Y: 50–100%</span>
+            </div>
+
+            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo 42 项标准双臂任务分维度宏观成功率：四维主均分 92.6%，精度 97.5%，记忆 96.0%，泛化 90.0%，长程 86.9%，Open 单列 68.8%">
+              <div class="agent-chart-plot">
+                <div class="agent-y-axis" aria-hidden="true">
+                  <span>100%</span>
+                  <span>83%</span>
+                  <span>67%</span>
+                  <span class="agent-y-break">50%</span>
+                </div>
+                <div class="agent-cols-stage">
+                  <div class="agent-gridlines" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="agent-cols" style="--cols: 6">
+                    <div class="agent-col is-ours-primary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 85.2%">
+                          <span class="agent-col-crown">4-Dim</span>
+                          <span class="agent-col-val">92.6%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Avg. w/o Open</span>
+                        <span class="agent-col-sub">150 / 163 局</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 95.0%">
+                          <span class="agent-col-val">97.5%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Precision</span>
+                        <span class="agent-col-sub">38/39 · 6/8 满分</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 92.0%">
+                          <span class="agent-col-val">96.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Memory</span>
+                        <span class="agent-col-sub">24/25 · 4/5 满分</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 80.0%">
+                          <span class="agent-col-val">90.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Generalization</span>
+                        <span class="agent-col-sub">54/60 · 9/12 满分</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 73.8%">
+                          <span class="agent-col-val">86.9%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Long-Horizon</span>
+                        <span class="agent-col-sub">34/39 · 5/8 满分</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-open-sep">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 37.6%">
+                          <span class="agent-col-val">68.8%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Open (单列)</span>
+                        <span class="agent-col-sub">27/39 · 4/8 满分</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="agent-edge-strip">
+                <span class="agent-edge-pill"><strong>92.0%</strong> 四维 Micro SR (150/163)</span>
+                <span class="agent-edge-pill is-teal"><strong>87.8%</strong> 五维含 Open Macro (202/210)</span>
+                <span class="agent-edge-pill is-green"><strong>0</strong> VLA · 纯几何 CodeCell</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Card: Compact Dimension Matrix Table -->
+          <article class="verify-panel" data-glass-surface data-specular>
+            <div class="verify-head">
+              <div class="verify-head-copy">
+                <div class="panel-title-row">
+                  <h3>分维度明细</h3>
+                  <span class="panel-tag">42 题 × 5 原生布局</span>
                 </div>
               </div>
               <a class="portal-enter-link" href="benchmarks.html?bench=robodojo">6 组录像 →</a>
             </div>
 
             <div class="bench-table-wrap">
-              <table class="bench-matrix-table" aria-label="RoboDojo 双臂机制定量验证表">
+              <table class="bench-matrix-table" aria-label="RoboDojo EXP-0146 42 任务分维度明细表">
                 <thead>
                   <tr>
-                    <th scope="col">机制</th>
-                    <th scope="col">层级</th>
-                    <th scope="col">实测结果</th>
-                    <th scope="col">对照基线</th>
+                    <th scope="col">能力维度</th>
+                    <th scope="col">覆盖</th>
+                    <th scope="col">有效局</th>
+                    <th scope="col" class="is-ours-col">Macro SR</th>
+                    <th scope="col">Micro SR</th>
+                    <th scope="col">5/5 满分</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><span class="suite-name">主动近看拟合</span><span class="suite-sub">cell_obs</span></td>
-                    <td><span class="diag-pillar is-c1">C1</span></td>
-                    <td class="cell-best">1–2 mm</td>
-                    <td class="mech-ctx">13.3 mm 槽距</td>
+                    <td><span class="suite-name">Precision</span><span class="suite-sub">精密装配 · 8 题</span></td>
+                    <td>8/8</td>
+                    <td>39/40</td>
+                    <td class="is-ours-col cell-best">97.5%</td>
+                    <td>97.4%</td>
+                    <td class="cell-teal">6 / 8</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">3D 探针 + 复用</span><span class="suite-sub">probe_grasp</span></td>
-                    <td><span class="diag-pillar is-c1">C1</span></td>
-                    <td class="cell-best">117.3 mm / 100分</td>
-                    <td class="mech-ctx">home 14 → 6 次</td>
+                    <td><span class="suite-name">Memory</span><span class="suite-sub">时序记忆 · 6 题</span></td>
+                    <td>5/6</td>
+                    <td>25/30</td>
+                    <td class="is-ours-col cell-best">96.0%</td>
+                    <td>96.0%</td>
+                    <td class="cell-teal">4 / 5</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">链式运动学预演</span><span class="suite-sub">dream_moves</span></td>
-                    <td><span class="diag-pillar is-c2">C2</span></td>
-                    <td class="cell-best">Turn 8</td>
-                    <td class="mech-ctx">单点 Turn 60</td>
+                    <td><span class="suite-name">Generalization</span><span class="suite-sub">标准泛化 · 12 题</span></td>
+                    <td>12/12</td>
+                    <td>60/60</td>
+                    <td class="is-ours-col cell-best">90.0%</td>
+                    <td>90.0%</td>
+                    <td class="cell-teal">9 / 12</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">L1–L4 批量预演</span><span class="suite-sub">Pure Coder</span></td>
-                    <td><span class="diag-pillar is-c2">C2</span></td>
-                    <td class="cell-best">2 / 2</td>
-                    <td class="mech-ctx">前序 0 / 4</td>
+                    <td><span class="suite-name">Long-Horizon</span><span class="suite-sub">多步长程 · 8 题</span></td>
+                    <td>8/8</td>
+                    <td>39/40</td>
+                    <td class="is-ours-col cell-best">86.9%</td>
+                    <td>87.2%</td>
+                    <td class="cell-teal">5 / 8</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">子任务净空衔接</span><span class="suite-sub">handoff</span></td>
-                    <td><span class="diag-pillar is-c2">C2</span></td>
-                    <td class="cell-best">0 拒绝 / 6 倒推</td>
-                    <td class="mech-ctx">n=3 配对 (1/3 vs 0/3)</td>
-                  </tr>
-                  <tr>
-                    <td><span class="suite-name">VLA-Coder Mixer</span><span class="suite-sub">WALL-X</span></td>
-                    <td><span class="diag-pillar is-c3">C3</span></td>
-                    <td class="cell-best">Tick 4 截断</td>
-                    <td class="mech-ctx">丢弃 12 / 16 尾段</td>
+                    <td><span class="suite-name">Open (单列)</span><span class="suite-sub">开放指令 · 8 题</span></td>
+                    <td>8/8</td>
+                    <td>39/40</td>
+                    <td class="is-ours-col">68.8%</td>
+                    <td>69.2%</td>
+                    <td>4 / 8</td>
                   </tr>
                 </tbody>
+                <tfoot>
+                  <tr class="is-overall-row">
+                    <td><strong>Avg. (w/o Open)</strong></td>
+                    <td><strong>33/34</strong></td>
+                    <td><strong>163/170</strong></td>
+                    <td class="is-ours-col cell-best"><strong>92.6%</strong></td>
+                    <td><strong>92.0%</strong></td>
+                    <td class="cell-teal"><strong>24 / 34</strong></td>
+                  </tr>
+                </tfoot>
               </table>
-            </div>
-          </article>
-
-          <!-- Right Card: Clean Formal Eval Protocol -->
-          <article class="verify-panel pending-panel" data-glass-surface data-specular>
-            <div class="verify-head">
-              <div class="verify-head-copy">
-                <div class="panel-title-row">
-                  <h3>Agent Track 正式评测</h3>
-                  <span class="panel-tag">1,800 局</span>
-                </div>
-              </div>
-              <span class="pending-chip">待归档</span>
-            </div>
-
-            <div class="dojo-dim-grid">
-              <div class="dojo-dim-tile">
-                <div class="dojo-dim-head"><strong>Generalization</strong><span>25%</span></div>
-                <span class="dojo-dim-val">SR / Score —</span>
-              </div>
-              <div class="dojo-dim-tile">
-                <div class="dojo-dim-head"><strong>Precision</strong><span>25%</span></div>
-                <span class="dojo-dim-val">SR / Score —</span>
-              </div>
-              <div class="dojo-dim-tile">
-                <div class="dojo-dim-head"><strong>Long-Horizon</strong><span>25%</span></div>
-                <span class="dojo-dim-val">SR / Score —</span>
-              </div>
-              <div class="dojo-dim-tile">
-                <div class="dojo-dim-head"><strong>Memory</strong><span>25%</span></div>
-                <span class="dojo-dim-val">SR / Score —</span>
-              </div>
-            </div>
-
-            <div class="dojo-proto-strip">
-              <div class="dojo-proto-cell"><span>覆盖</span><strong>42 标准任务 · Open 单列</strong></div>
-              <div class="dojo-proto-cell"><span>输入</span><strong>双臂 X5 · 公开 RGB-D</strong></div>
-              <div class="dojo-proto-cell"><span>切分</span><strong>seed 0 内测 · seed 3 官测</strong></div>
             </div>
           </article>
         </div>
 
+        <!-- Bento Row 2: Bimanual Mechanism Diagnostics Strip -->
+        <article class="sota-panel dojo-diag-panel" data-glass-surface data-specular>
+          <div class="sota-head">
+            <div class="sota-head-copy">
+              <div class="panel-title-row">
+                <h3>双臂核心机制受控验证</h3>
+                <span class="panel-tag">Dev Split · C1–C3</span>
+              </div>
+            </div>
+            <a class="portal-enter-link" href="benchmarks.html?bench=robodojo&amp;item=rd-mugs-ablation">查看消融录像 →</a>
+          </div>
+
+          <div class="dojo-diag-grid" aria-label="RoboDojo 双臂机制受控验证指标">
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c1">C1</span><span class="dojo-diag-fn">cell_obs</span></div>
+              <strong class="dojo-diag-val">1–2 mm</strong>
+              <span class="dojo-diag-name">主动近看拟合</span>
+              <span class="dojo-diag-base">公开深度 · 13.3 mm 槽距</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c1">C1</span><span class="dojo-diag-fn">probe_grasp</span></div>
+              <strong class="dojo-diag-val">117.3 mm</strong>
+              <span class="dojo-diag-name">3D 探针 + 复用</span>
+              <span class="dojo-diag-base">100 分 · home 14 → 6 次</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">dream_moves</span></div>
+              <strong class="dojo-diag-val">Turn 8</strong>
+              <span class="dojo-diag-name">链式运动学预演</span>
+              <span class="dojo-diag-base">较单点 Turn 60 提前 52 轮</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">Pure Coder</span></div>
+              <strong class="dojo-diag-val">2 / 2</strong>
+              <span class="dojo-diag-name">L1–L4 批量预演</span>
+              <span class="dojo-diag-base">插试管 &amp; 插排（前序 0/4）</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">handoff</span></div>
+              <strong class="dojo-diag-val">0 拒绝</strong>
+              <span class="dojo-diag-name">子任务净空衔接</span>
+              <span class="dojo-diag-base">6 次倒推 · n=3 配对 (1/3 vs 0/3)</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c3">C3</span><span class="dojo-diag-fn">WALL-X Mixer</span></div>
+              <strong class="dojo-diag-val">Tick 4 截断</strong>
+              <span class="dojo-diag-name">VLA-Coder 交叉门控</span>
+              <span class="dojo-diag-base">丢弃 12 / 16 尾段（75%）</span>
+            </div>
+          </div>
+        </article>
+
         <details class="pane-protocol-note">
-          <summary>协议与口径说明（开发集诊断边界 · Agent Track 1,800 局）</summary>
-          <p>左表为双臂 X5 公开 RGB-D 下的开发集受控诊断与契约验证（不替代正式全量榜单）。正式评测覆盖 42 个官方标准任务（已排除 <code>_random</code> 变体）、1,800 局原生布局，统一冻结模型与空局内记忆，按四主维等权均值 <code>Avg. (w/o Open)</code> 与原生 Score 分别统计。</p>
+          <summary>协议与口径说明（EXP-0146 seed 1 42 题 · 保留正式 seed 0 / 官测 seed 3）</summary>
+          <p>上表汇总 <code>EXP-0146</code> 在非保留切分 <code>dataset_seed=1</code>、42 项标准双臂任务（已排除 <code>_random</code> 变体）× 5 组原生布局上的纯几何 CodeCell（零 VLA，<code>gpt-6.3-astra</code>，空局内记忆，3,600 s / 5,000 步上限）结果：快照共完成 <strong>202 / 210</strong> 有效局（余 8 局执行/重试中），四维主均分 <code>Avg. (w/o Open)</code> 为 <strong>92.6%</strong>（Macro）/ <strong>92.0%</strong>（Micro，150/163），含 Open 五维为 87.8% Macro / 87.6% Micro（177/202，28/42 题达到 5/5）。Open 维度 12 次失败中有 9 次集中于 <code>pour_by_language</code>（0/5）与 <code>classify_objects_by_language</code>（1/5），系上游 Agent Track 运行时未暴露 <code>obs["instruction"]</code> 所致。内部正式保留集 <code>seed 0</code>（1,800 局）与官方 <code>seed 3</code> 评测独立保持保留。</p>
         </details>
       </div>
           </div>
@@ -1664,10 +1803,10 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
               <h3 lang="en">RoboDojo</h3>
             </div>
-            <span class="portal-scale-pill">42 任务 · 1800 局</span>
+            <span class="portal-scale-pill">42 任务 · 92.6%</span>
           </div>
 
-          <p class="portal-desc">双臂零样本操作基准（Bimanual X5 · SAM3 + CodeCell / WALL-X），覆盖泛化、精度、长程与记忆四维评测。</p>
+          <p class="portal-desc">双臂零样本操作基准（Bimanual X5 · 纯代码零 VLA 42 任务四维均分 92.6%），覆盖泛化、精度、长程与记忆评测及机制消融。</p>
 
           <div class="portal-chips" aria-hidden="true">
             <span>Generalization</span>
@@ -1692,7 +1831,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           </div>
 
           <div class="portal-card-foot">
-            <span class="portal-meta">6 组录像 · 含 3 组机制消融</span>
+            <span class="portal-meta">6 组录像 · 四维 92.6%</span>
             <a class="portal-enter-link" href="benchmarks.html?bench=robodojo">浏览 RoboDojo →</a>
           </div>
         </article>
@@ -1795,7 +1934,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         <p class="ed-eyebrow" lang="en">Abstract</p>
         <h2 id="paper-title">面向组合泛化的验证引导策略演进框架。</h2>
         <blockquote>
-          零样本组合操作需要兼顾精细视觉运动接触控制与毫米级几何推理，但分块 VLA 策略缺乏可验证的停止边界，而大模型规划器容易遗漏后继净空与路径相关的运动学锁死。我们提出 <strong>VEPH</strong>，一套面向组合泛化的验证引导可执行策略集成演进框架——将 Code-Cell 几何技能与通用 VLA 组合编排，核心包括：（1）公开 RGB-D 观测下的 3D 抓取探针与原子级运动门禁；（2）接触前后继净空反传（<em>Subgoal Handoff</em>）与零步 CPU 运动学预演（<em>Dream Action</em>）；（3）在确认抓稳当步截断动作块余量的步级 <em>VLA-Coder</em> 交叉门控。在零逐题指南、零演示条件下，VEPH 在 LIBERO-Pro（8 套件、1,600 局）上达到 <strong>94.8%</strong>（配合 π<sub>0.5</sub>）与 <strong>92.4%</strong>（无 VLA），在 RoboLab-120（120 任务、600 局）无 VLA 达到 <strong>87.2%</strong>，并在双臂 RoboDojo 上验证了 1–2 mm 公开深度定位与早期动作块截断。
+          零样本组合操作需要兼顾精细视觉运动接触控制与毫米级几何推理，但分块 VLA 策略缺乏可验证的停止边界，而大模型规划器容易遗漏后继净空与路径相关的运动学锁死。我们提出 <strong>VEPH</strong>，一套面向组合泛化的验证引导可执行策略集成演进框架——将 Code-Cell 几何技能与通用 VLA 组合编排，核心包括：（1）公开 RGB-D 观测下的 3D 抓取探针与原子级运动门禁；（2）接触前后继净空反传（<em>Subgoal Handoff</em>）与零步 CPU 运动学预演（<em>Dream Action</em>）；（3）在确认抓稳当步截断动作块余量的步级 <em>VLA-Coder</em> 交叉门控。在零逐题指南、零演示条件下，VEPH 在 LIBERO-Pro（8 套件、1,600 局）上达到 <strong>94.8%</strong>（配合 π<sub>0.5</sub>）与 <strong>92.4%</strong>（无 VLA），在 RoboLab-120（120 任务、600 局）无 VLA 达到 <strong>87.2%</strong>，并在 42 项双臂 RoboDojo 标准任务上无 VLA 达到 <strong>92.6%</strong>（w/o Open；202/210 有效局）。
         </blockquote>
 
         <pre class="ed-bibtex" id="bibtex"><button class="ed-bibtex-copy" id="bibtex-copy" type="button">复制</button>@article{qian2026veph,

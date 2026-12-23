@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/mark.svg?v=20261223c" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223c">
-  <link rel="stylesheet" href="steps-theme.css?v=20261223c">
-  <script type="module" src="demos.js?v=20261223c"></script>
+  <link rel="icon" href="assets/mark.svg?v=20261223d" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223d">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223d">
+  <script type="module" src="demos.js?v=20261223d"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -143,8 +143,8 @@
 
           <div class="hero-stats" aria-label="Headline benchmark numbers">
             <div><strong>94.8<em>%</em></strong><span>LIBERO-Pro · #1 Agent</span></div>
+            <div><strong>92.6<em>%</em></strong><span>RoboDojo · 42 Tasks (w/o Open)</span></div>
             <div><strong>87.2<em>%</em></strong><span>RoboLab-120 · Pure Coder</span></div>
-            <div><strong>100<em>%</em></strong><span>Spatial &amp; Object Peak</span></div>
             <div><strong>48</strong><span>Archived Rollouts</span></div>
           </div>
         </div>
@@ -800,7 +800,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-results-tab="robodojo">
             <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
             <span>RoboDojo</span>
-            <em class="res-tab-badge is-dev">Diagnostics</em>
+            <em class="res-tab-badge is-live">92.6%</em>
           </button>
         </div>
       </div>
@@ -1492,142 +1492,281 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
       <!-- Benchmark Pane 3: RoboDojo -->
       <div class="results-pane" data-results-pane="robodojo" hidden>
-        <div class="results-spotlight" aria-label="RoboDojo mechanism highlights">
+        <div class="results-spotlight" aria-label="RoboDojo 42-task evaluation highlights">
           <div class="spotlight-hero" data-specular>
             <div class="spotlight-hero-top">
-              <span class="spotlight-rank-pill">Bimanual Breakthrough</span>
-              <span class="spotlight-hero-label">Pure Coder · Zero GT</span>
+              <span class="spotlight-rank-pill">4-Dim Macro SR (w/o Open)</span>
+              <span class="spotlight-hero-label">VEPH · Pure Coder</span>
             </div>
             <div class="spotlight-hero-main">
-              <strong class="spotlight-hero-val">2<small> / 2</small></strong>
-              <span class="spotlight-delta-tag">vs 0 / 4 Prior</span>
+              <strong class="spotlight-hero-val">92.6<small>%</small></strong>
+              <span class="spotlight-delta-tag">150 / 163 valid</span>
             </div>
-            <span class="spotlight-hero-sub">Zero-VLA precision tube &amp; plug insertion from public RGB-D</span>
+            <span class="spotlight-hero-sub">42 standard bimanual tasks (EXP-0146 · seed 1 · 202/210 valid) · 24/34 primary tasks at 5/5</span>
           </div>
           <div class="res-kpi-card is-peak" data-glass-surface>
-            <span class="res-kpi-eyebrow">Close-Up Fit</span>
-            <strong class="res-kpi-val">1–2<small> mm</small></strong>
-            <span class="res-kpi-sub">Public RGB-D · 13.3mm pitch</span>
-          </div>
-          <div class="res-kpi-card is-speed" data-glass-surface>
-            <span class="res-kpi-eyebrow">Dream Action</span>
-            <strong class="res-kpi-val">T8</strong>
-            <span class="res-kpi-sub">52 turns earlier vs T60</span>
+            <span class="res-kpi-eyebrow">Precision</span>
+            <strong class="res-kpi-val">97.5<small>%</small></strong>
+            <span class="res-kpi-sub">38 / 39 valid · 6 / 8 at 5/5</span>
           </div>
           <div class="res-kpi-card is-novla" data-glass-surface>
-            <span class="res-kpi-eyebrow">VLA Chunk Cut</span>
-            <strong class="res-kpi-val">75<small>%</small></strong>
-            <span class="res-kpi-sub">12 / 16 cut @ Tick 4</span>
+            <span class="res-kpi-eyebrow">Memory</span>
+            <strong class="res-kpi-val">96.0<small>%</small></strong>
+            <span class="res-kpi-sub">24 / 25 valid · 4 / 5 covered at 5/5</span>
+          </div>
+          <div class="res-kpi-card is-speed" data-glass-surface>
+            <span class="res-kpi-eyebrow">5/5 Task Mastery</span>
+            <strong class="res-kpi-val">28<small> / 42</small></strong>
+            <span class="res-kpi-sub">Gen 90.0% · LH 86.9% · Open 68.8%</span>
           </div>
         </div>
 
         <div class="results-bento-top">
-          <!-- Left Card: Compact Mechanism Verification Table -->
-          <article class="sota-panel pending-panel" data-glass-surface data-specular>
+          <!-- Left Card: 4-Dim + Open Podium Column Chart -->
+          <article class="sota-panel" data-glass-surface data-specular>
             <div class="sota-head">
               <div class="sota-head-copy">
                 <div class="panel-title-row">
-                  <h3>Bimanual Diagnostics</h3>
-                  <span class="panel-tag">Dev Split</span>
+                  <h3>42-Task Dimension Breakdown</h3>
+                  <span class="panel-tag">EXP-0146 · 202/210 valid</span>
+                </div>
+              </div>
+              <span class="panel-tag">Y: 50–100%</span>
+            </div>
+
+            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo 42-task dimension macro success rates: 4-dim Avg w/o Open 92.6%, Precision 97.5%, Memory 96.0%, Generalization 90.0%, Long-Horizon 86.9%, Open separate 68.8%">
+              <div class="agent-chart-plot">
+                <div class="agent-y-axis" aria-hidden="true">
+                  <span>100%</span>
+                  <span>83%</span>
+                  <span>67%</span>
+                  <span class="agent-y-break">50%</span>
+                </div>
+                <div class="agent-cols-stage">
+                  <div class="agent-gridlines" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="agent-cols" style="--cols: 6">
+                    <div class="agent-col is-ours-primary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 85.2%">
+                          <span class="agent-col-crown">4-Dim</span>
+                          <span class="agent-col-val">92.6%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Avg. w/o Open</span>
+                        <span class="agent-col-sub">150 / 163 eps</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 95.0%">
+                          <span class="agent-col-val">97.5%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Precision</span>
+                        <span class="agent-col-sub">38/39 · 6/8 5/5</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 92.0%">
+                          <span class="agent-col-val">96.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Memory</span>
+                        <span class="agent-col-sub">24/25 · 4/5 5/5</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 80.0%">
+                          <span class="agent-col-val">90.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Generalization</span>
+                        <span class="agent-col-sub">54/60 · 9/12 5/5</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 73.8%">
+                          <span class="agent-col-val">86.9%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Long-Horizon</span>
+                        <span class="agent-col-sub">34/39 · 5/8 5/5</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-open-sep">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 37.6%">
+                          <span class="agent-col-val">68.8%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Open (Sep.)</span>
+                        <span class="agent-col-sub">27/39 · 4/8 5/5</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="agent-edge-strip">
+                <span class="agent-edge-pill"><strong>92.0%</strong> 4-Dim Micro SR (150/163)</span>
+                <span class="agent-edge-pill is-teal"><strong>87.8%</strong> 5-Dim Macro incl. Open (202/210)</span>
+                <span class="agent-edge-pill is-green"><strong>0</strong> VLA · Pure CodeCell</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Card: Compact Dimension Matrix Table -->
+          <article class="verify-panel" data-glass-surface data-specular>
+            <div class="verify-head">
+              <div class="verify-head-copy">
+                <div class="panel-title-row">
+                  <h3>Per-Dimension Breakdown</h3>
+                  <span class="panel-tag">42 Tasks × 5 Native Layouts</span>
                 </div>
               </div>
               <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo">6 Rollouts →</a>
             </div>
 
             <div class="bench-table-wrap">
-              <table class="bench-matrix-table" aria-label="RoboDojo bimanual mechanism diagnostics table">
+              <table class="bench-matrix-table" aria-label="RoboDojo EXP-0146 42-task dimension breakdown table">
                 <thead>
                   <tr>
-                    <th scope="col">Mechanism</th>
-                    <th scope="col">Tier</th>
-                    <th scope="col">Result</th>
-                    <th scope="col">Baseline</th>
+                    <th scope="col">Dimension</th>
+                    <th scope="col">Cov.</th>
+                    <th scope="col">Valid</th>
+                    <th scope="col" class="is-ours-col">Macro SR</th>
+                    <th scope="col">Micro SR</th>
+                    <th scope="col">5/5 Tasks</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><span class="suite-name">Active Close-Up Fit</span><span class="suite-sub">cell_obs</span></td>
-                    <td><span class="diag-pillar is-c1">C1</span></td>
-                    <td class="cell-best">1–2 mm</td>
-                    <td class="mech-ctx">13.3 mm slot pitch</td>
+                    <td><span class="suite-name">Precision</span><span class="suite-sub">Fine assembly · 8 tasks</span></td>
+                    <td>8/8</td>
+                    <td>39/40</td>
+                    <td class="is-ours-col cell-best">97.5%</td>
+                    <td>97.4%</td>
+                    <td class="cell-teal">6 / 8</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">3D Probe + Reuse</span><span class="suite-sub">probe_grasp</span></td>
-                    <td><span class="diag-pillar is-c1">C1</span></td>
-                    <td class="cell-best">117.3 mm / 100</td>
-                    <td class="mech-ctx">home 14 → 6</td>
+                    <td><span class="suite-name">Memory</span><span class="suite-sub">Temporal recall · 6 tasks</span></td>
+                    <td>5/6</td>
+                    <td>25/30</td>
+                    <td class="is-ours-col cell-best">96.0%</td>
+                    <td>96.0%</td>
+                    <td class="cell-teal">4 / 5</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">Chain Preview</span><span class="suite-sub">dream_moves</span></td>
-                    <td><span class="diag-pillar is-c2">C2</span></td>
-                    <td class="cell-best">Turn 8</td>
-                    <td class="mech-ctx">Single-point Turn 60</td>
+                    <td><span class="suite-name">Generalization</span><span class="suite-sub">Standard · 12 tasks</span></td>
+                    <td>12/12</td>
+                    <td>60/60</td>
+                    <td class="is-ours-col cell-best">90.0%</td>
+                    <td>90.0%</td>
+                    <td class="cell-teal">9 / 12</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">L1–L4 Batch Search</span><span class="suite-sub">Pure Coder</span></td>
-                    <td><span class="diag-pillar is-c2">C2</span></td>
-                    <td class="cell-best">2 / 2</td>
-                    <td class="mech-ctx">Prior 0 / 4</td>
+                    <td><span class="suite-name">Long-Horizon</span><span class="suite-sub">Multi-step · 8 tasks</span></td>
+                    <td>8/8</td>
+                    <td>39/40</td>
+                    <td class="is-ours-col cell-best">86.9%</td>
+                    <td>87.2%</td>
+                    <td class="cell-teal">5 / 8</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">Subgoal Handoff</span><span class="suite-sub">handoff</span></td>
-                    <td><span class="diag-pillar is-c2">C2</span></td>
-                    <td class="cell-best">0 rej / 6 replan</td>
-                    <td class="mech-ctx">n=3 paired (1/3 vs 0/3)</td>
-                  </tr>
-                  <tr>
-                    <td><span class="suite-name">VLA-Coder Mixer</span><span class="suite-sub">WALL-X</span></td>
-                    <td><span class="diag-pillar is-c3">C3</span></td>
-                    <td class="cell-best">Tick 4 Cut</td>
-                    <td class="mech-ctx">12 / 16 tail discarded</td>
+                    <td><span class="suite-name">Open (Sep.)</span><span class="suite-sub">Open language · 8 tasks</span></td>
+                    <td>8/8</td>
+                    <td>39/40</td>
+                    <td class="is-ours-col">68.8%</td>
+                    <td>69.2%</td>
+                    <td>4 / 8</td>
                   </tr>
                 </tbody>
+                <tfoot>
+                  <tr class="is-overall-row">
+                    <td><strong>Avg. (w/o Open)</strong></td>
+                    <td><strong>33/34</strong></td>
+                    <td><strong>163/170</strong></td>
+                    <td class="is-ours-col cell-best"><strong>92.6%</strong></td>
+                    <td><strong>92.0%</strong></td>
+                    <td class="cell-teal"><strong>24 / 34</strong></td>
+                  </tr>
+                </tfoot>
               </table>
-            </div>
-          </article>
-
-          <!-- Right Card: Clean Formal Eval Protocol -->
-          <article class="verify-panel pending-panel" data-glass-surface data-specular>
-            <div class="verify-head">
-              <div class="verify-head-copy">
-                <div class="panel-title-row">
-                  <h3>Agent Track Formal Protocol</h3>
-                  <span class="panel-tag">1,800 eps</span>
-                </div>
-              </div>
-              <span class="pending-chip">Pending</span>
-            </div>
-
-            <div class="dojo-dim-grid">
-              <div class="dojo-dim-tile">
-                <div class="dojo-dim-head"><strong>Generalization</strong><span>25%</span></div>
-                <span class="dojo-dim-val">SR / Score —</span>
-              </div>
-              <div class="dojo-dim-tile">
-                <div class="dojo-dim-head"><strong>Precision</strong><span>25%</span></div>
-                <span class="dojo-dim-val">SR / Score —</span>
-              </div>
-              <div class="dojo-dim-tile">
-                <div class="dojo-dim-head"><strong>Long-Horizon</strong><span>25%</span></div>
-                <span class="dojo-dim-val">SR / Score —</span>
-              </div>
-              <div class="dojo-dim-tile">
-                <div class="dojo-dim-head"><strong>Memory</strong><span>25%</span></div>
-                <span class="dojo-dim-val">SR / Score —</span>
-              </div>
-            </div>
-
-            <div class="dojo-proto-strip">
-              <div class="dojo-proto-cell"><span>Scope</span><strong>42 Standard Tasks · Open Separate</strong></div>
-              <div class="dojo-proto-cell"><span>Input</span><strong>Bimanual X5 · Public RGB-D</strong></div>
-              <div class="dojo-proto-cell"><span>Split</span><strong>seed 0 Internal · seed 3 Official</strong></div>
             </div>
           </article>
         </div>
 
+        <!-- Bento Row 2: Bimanual Mechanism Diagnostics Strip -->
+        <article class="sota-panel dojo-diag-panel" data-glass-surface data-specular>
+          <div class="sota-head">
+            <div class="sota-head-copy">
+              <div class="panel-title-row">
+                <h3>Bimanual Mechanism Diagnostics</h3>
+                <span class="panel-tag">Dev Split · C1–C3</span>
+              </div>
+            </div>
+            <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo&amp;item=rd-mugs-ablation">View Ablations →</a>
+          </div>
+
+          <div class="dojo-diag-grid" aria-label="RoboDojo bimanual mechanism diagnostics">
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c1">C1</span><span class="dojo-diag-fn">cell_obs</span></div>
+              <strong class="dojo-diag-val">1–2 mm</strong>
+              <span class="dojo-diag-name">Active Close-Up Fit</span>
+              <span class="dojo-diag-base">Public depth · 13.3 mm pitch</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c1">C1</span><span class="dojo-diag-fn">probe_grasp</span></div>
+              <strong class="dojo-diag-val">117.3 mm</strong>
+              <span class="dojo-diag-name">3D Probe + Reuse</span>
+              <span class="dojo-diag-base">Score 100 · home 14 → 6</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">dream_moves</span></div>
+              <strong class="dojo-diag-val">Turn 8</strong>
+              <span class="dojo-diag-name">Chain Preview</span>
+              <span class="dojo-diag-base">52 turns earlier vs Turn 60</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">Pure Coder</span></div>
+              <strong class="dojo-diag-val">2 / 2</strong>
+              <span class="dojo-diag-name">L1–L4 Batch Search</span>
+              <span class="dojo-diag-base">Tube &amp; plug (prior 0 / 4)</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">handoff</span></div>
+              <strong class="dojo-diag-val">0 rej</strong>
+              <span class="dojo-diag-name">Subgoal Handoff</span>
+              <span class="dojo-diag-base">6 replans · n=3 paired (1/3 vs 0/3)</span>
+            </div>
+            <div class="dojo-diag-card">
+              <div class="dojo-diag-top"><span class="diag-pillar is-c3">C3</span><span class="dojo-diag-fn">WALL-X Mixer</span></div>
+              <strong class="dojo-diag-val">Tick 4 Cut</strong>
+              <span class="dojo-diag-name">VLA-Coder Mixer</span>
+              <span class="dojo-diag-base">12 / 16 tail discarded (75%)</span>
+            </div>
+          </div>
+        </article>
+
         <details class="pane-protocol-note">
-          <summary>Protocol &amp; Footnotes (Dev Diagnostics · 1,800-ep Agent Track)</summary>
-          <p>The left table summarizes controlled dev-split diagnostics on bimanual X5 using public RGB-D only (separate from the formal leaderboard). Formal evaluation covers 42 standard tasks (excluding <code>_random</code> variants) across 1,800 native-layout episodes with a single frozen system and empty episodic memory, reporting equal-weight 4-dim <code>Avg. (w/o Open)</code> and native 0–100 Score.</p>
+          <summary>Protocol &amp; Footnotes (EXP-0146 seed 1 42 tasks · Reserved seed 0 / Official seed 3)</summary>
+          <p>The table above reports <code>EXP-0146</code> on non-reserved <code>dataset_seed=1</code> across all 42 standard bimanual tasks (excluding <code>_random</code> variants) × 5 native layouts using Pure Coder (zero VLA, <code>gpt-6.3-astra</code>, empty episodic memory, 3,600 s / 5,000-action cap): <strong>202 / 210</strong> valid episodes completed as of snapshot (8 in progress/retry), reaching <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro (150/163) on the primary 4-dim <code>Avg. (w/o Open)</code> and 87.8% Macro / 87.6% Micro (177/202; 28/42 tasks at 5/5) incl. Open. In Open, 9/12 failures occur on <code>pour_by_language</code> (0/5) and <code>classify_objects_by_language</code> (1/5) where upstream Agent Track omits runtime <code>obs["instruction"]</code>. Reserved internal formal <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
         </details>
       </div>
           </div>
@@ -1663,10 +1802,10 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
               <h3>RoboDojo</h3>
             </div>
-            <span class="portal-scale-pill">42 tasks · 1,800 eps</span>
+            <span class="portal-scale-pill">42 tasks · 92.6%</span>
           </div>
 
-          <p class="portal-desc">Zero-shot bimanual benchmark (Bimanual X5 · SAM3 + CodeCell / WALL-X) spanning Generalization, Precision, Long-Horizon, and Memory.</p>
+          <p class="portal-desc">Zero-shot bimanual benchmark (Bimanual X5 · 92.6% 4-dim macro SR across 42 tasks without VLA), spanning Generalization, Precision, Long-Horizon, and Memory.</p>
 
           <div class="portal-chips" aria-hidden="true">
             <span>Generalization</span>
@@ -1691,7 +1830,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           </div>
 
           <div class="portal-card-foot">
-            <span class="portal-meta">6 rollouts · 3 mechanism ablations</span>
+            <span class="portal-meta">6 rollouts · 92.6% (w/o Open)</span>
             <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo">Explore RoboDojo →</a>
           </div>
         </article>
@@ -1794,7 +1933,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         <p class="ed-eyebrow">Abstract</p>
         <h2 id="paper-title">Verification-guided policy ensembles for compositional generalization.</h2>
         <blockquote>
-          Zero-shot compositional manipulation requires uniting visuomotor contact control with geometric reasoning, yet chunked Vision-Language-Action (VLA) policies lack verifiable stop boundaries while LLM planners miss downstream clearance and kinematic locks. We present <strong>VEPH</strong>, a verification-guided harness for evolving executable policy ensembles—composing Code-Cell geometric skills and a generic VLA—via: (1) public-observation RGB-D probing and atomic actuation locks; (2) pre-contact backward clearance propagation (<em>Subgoal Handoff</em>) and CPU kinematic simulation (<em>Dream Action</em>); and (3) tick-level <em>VLA-Coder</em> interleaving that truncates chunk tails upon grasp confirmation. Without task-specific guides or demonstrations, VEPH reaches <strong>94.8%</strong> with π<sub>0.5</sub> and <strong>92.4%</strong> without VLA on LIBERO-Pro (8 suites, 1,600 episodes), <strong>87.2%</strong> without VLA on RoboLab-120 (120 tasks, 600 episodes), and validates 1–2 mm grounding and early chunk cutoff on bimanual RoboDojo.
+          Zero-shot compositional manipulation requires uniting visuomotor contact control with geometric reasoning, yet chunked Vision-Language-Action (VLA) policies lack verifiable stop boundaries while LLM planners miss downstream clearance and kinematic locks. We present <strong>VEPH</strong>, a verification-guided harness for evolving executable policy ensembles—composing Code-Cell geometric skills and a generic VLA—via: (1) public-observation RGB-D probing and atomic actuation locks; (2) pre-contact backward clearance propagation (<em>Subgoal Handoff</em>) and CPU kinematic simulation (<em>Dream Action</em>); and (3) tick-level <em>VLA-Coder</em> interleaving that truncates chunk tails upon grasp confirmation. Without task-specific guides or demonstrations, VEPH reaches <strong>94.8%</strong> with π<sub>0.5</sub> and <strong>92.4%</strong> without VLA on LIBERO-Pro (8 suites, 1,600 episodes), <strong>87.2%</strong> without VLA on RoboLab-120 (120 tasks, 600 episodes), and <strong>92.6%</strong> (w/o Open; 202/210 valid) without VLA across 42 bimanual RoboDojo tasks.
         </blockquote>
 
         <pre class="ed-bibtex" id="bibtex"><button class="ed-bibtex-copy" id="bibtex-copy" type="button">Copy</button>@article{qian2026veph,
