@@ -1,4 +1,4 @@
-import { initArchitectureWorkbench } from './arch-sim.js?v=20261220a';
+import { initArchitectureWorkbench } from './arch-sim.js?v=20261223c';
 import { initInferenceScalingChart } from './libero-pro-charts.js?v=20261207j';
 
 const IS_EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');

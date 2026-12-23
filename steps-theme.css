@@ -174,15 +174,18 @@ h2 {
   pointer-events: none;
 }
 
-.ed-nav {
+.ed-nav,
+.ed-nav.masthead {
   position: fixed;
   inset: 0 0 auto;
   height: var(--nav-h);
+  padding: 0 !important;
   z-index: 70;
   display: flex;
   align-items: center;
   color: #ffffff;
   border-bottom: 1px solid transparent;
+  pointer-events: auto !important;
   transition: background 0.3s ease, border-color 0.3s ease;
 }
 .ed-nav.solid,
@@ -602,13 +605,27 @@ h2 {
 }
 
 /* ==========================================================================
-   Section 2: Architecture Workbench (Editorial Light Surface)
+   Section 2: Architecture Workbench (Editorial Light Surface — Always Crisp)
    ========================================================================== */
 .arch-diagram,
+:root[data-theme="dark"] .arch-diagram,
+:root[data-theme="auto"] .arch-diagram,
 .arch-inspector {
   background: #fcfdfc !important;
+  background-image: none !important;
+  color: var(--ink) !important;
   border: 1px solid var(--line) !important;
   border-radius: 16px !important;
+  box-shadow: none !important;
+  --arch-surface: #ffffff;
+  --arch-surface-hover: #f5f8f5;
+  --arch-node-bg: #f5f8f5;
+  --arch-border: #d8e1dc;
+  --arch-sub: #56665f;
+  --arch-tag-color: #087b70;
+  --arch-rail: rgba(8, 123, 112, 0.28);
+  --arch-rail-return: rgba(0, 143, 126, 0.36);
+  --arch-rsi-accent: #087b70;
 }
 .arch-tier,
 .arch-node,
@@ -617,12 +634,146 @@ h2 {
   border-color: var(--line) !important;
   border-radius: 12px !important;
 }
+.arch-tier {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+}
+.arch-node,
+.infra-box {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+.arch-bridge-btn {
+  background: rgba(0, 143, 126, 0.06) !important;
+  color: var(--ink) !important;
+}
+.arch-rsi {
+  background: linear-gradient(180deg, rgba(8, 123, 112, 0.08), rgba(183, 224, 91, 0.09)) !important;
+  border: 1px dashed rgba(8, 123, 112, 0.44) !important;
+  color: var(--ink) !important;
+}
+.arch-rsi .rsi-core-pill {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--lime) !important;
+}
+.arch-rsi .rsi-core-pill strong {
+  color: var(--lime) !important;
+}
+.arch-rsi .rsi-tap-tag {
+  background: #ffffff !important;
+  border-color: rgba(8, 123, 112, 0.34) !important;
+  color: var(--teal) !important;
+}
+.arch-diagram .tier-idx {
+  background: rgba(8, 123, 112, 0.12) !important;
+  color: var(--teal) !important;
+}
+.arch-diagram .node-pill,
+.arch-diagram .bridge-gate-pill {
+  background: rgba(8, 123, 112, 0.1) !important;
+  color: var(--teal) !important;
+  border-color: rgba(8, 123, 112, 0.24) !important;
+}
+.arch-diagram .brain-chips span,
+.arch-diagram .node-chips span {
+  background: #ffffff !important;
+  border-color: var(--line) !important;
+  color: var(--ink-2) !important;
+}
+.arch-diagram .bus-pill-down {
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-2) !important;
+}
+.arch-diagram .bus-pill-up {
+  background: rgba(8, 123, 112, 0.1) !important;
+  border-color: rgba(8, 123, 112, 0.26) !important;
+  color: var(--teal) !important;
+}
+.arch-diagram .leg-down i,
+.arch-diagram .infra-dot.dot-down {
+  background: var(--ink-2) !important;
+}
+.arch-diagram .leg-up i,
+.arch-diagram .leg-rsi i,
+.arch-diagram .infra-dot.dot-up {
+  background: var(--teal) !important;
+}
+.arch-diagram .flow-beam-down,
+.arch-diagram .flow-arrow {
+  stroke: var(--teal) !important;
+}
 .arch-tier.is-selected,
 .arch-node.is-selected,
 .arch-bridge-btn[aria-pressed="true"],
 .arch-bridge-btn.is-selected {
   border-color: var(--teal) !important;
   box-shadow: 0 0 0 1px var(--teal) inset !important;
+}
+.arch-section[data-arch-mode="rsi"] .arch-rsi {
+  border-color: var(--teal) !important;
+  box-shadow: 0 0 0 1px var(--teal) inset !important;
+}
+
+/* 3D Simulator Chrome & Playback Controls (Forest Teal, Zero Apple Blue) */
+.sim-viewport {
+  background: radial-gradient(ellipse 90% 75% at 50% 0%, #163028 0%, #0e1d19 65%, #08130f 100%) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+.sim-hud-badge,
+.sim-orbit-pill {
+  background: rgba(8, 19, 15, 0.8) !important;
+  border-color: rgba(183, 224, 91, 0.28) !important;
+  color: #e8f0ec !important;
+}
+.sim-play-btn {
+  background: var(--teal) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.sim-play-btn:hover {
+  background: var(--s-ours-deep) !important;
+}
+.ios-range::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--teal) 0 var(--range-pct, 0%), var(--line) var(--range-pct, 0%) 100%) !important;
+}
+.ios-range::-moz-range-progress {
+  background: var(--teal) !important;
+}
+.ios-range::-webkit-slider-thumb,
+.ios-range::-moz-range-thumb {
+  border-color: var(--teal) !important;
+}
+.media-switch-btn.is-active {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.dot-mixer,
+.dot-coder {
+  background: var(--teal) !important;
+  box-shadow: none !important;
+}
+.dot-rsi {
+  background: var(--s-ours) !important;
+  box-shadow: none !important;
+}
+.dot-robodojo { background: #008f7e !important; box-shadow: none !important; }
+.dot-robolab  { background: #b7e05b !important; box-shadow: none !important; }
+.dot-libero   { background: #2a78d6 !important; box-shadow: none !important; }
+.tel-receipt {
+  background: rgba(8, 123, 112, 0.1) !important;
+}
+.tel-receipt code {
+  color: var(--teal) !important;
+}
+.tel-receipt[data-status="rsi"] {
+  background: rgba(0, 143, 126, 0.12) !important;
+}
+.tel-receipt[data-status="rsi"] code {
+  color: var(--s-ours-deep) !important;
 }
 .inspector-badge,
 .inspector-sync-pill.is-live {

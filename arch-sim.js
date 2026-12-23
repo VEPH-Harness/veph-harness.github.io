@@ -455,8 +455,8 @@ function drawCalloutPill(ctx, cam, worldPos, text, style = 'pass') {
   const colors = style === 'block'
     ? { bg: 'rgba(153, 27, 27, 0.84)', border: '#ff6961', fg: '#fee2e2' }
     : style === 'blue'
-      ? { bg: 'rgba(15, 45, 98, 0.86)', border: '#60a5fa', fg: '#dbeafe' }
-      : { bg: 'rgba(6, 78, 59, 0.86)', border: '#34d399', fg: '#d1fae5' };
+      ? { bg: 'rgba(8, 60, 52, 0.90)', border: '#b7e05b', fg: '#e8f0ec' }
+      : { bg: 'rgba(6, 78, 59, 0.88)', border: '#34d399', fg: '#d1fae5' };
 
   ctx.beginPath();
   ctx.roundRect(x, y, boxW, boxH, 12);
@@ -824,7 +824,7 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
       obsHeight: 0.145,
       obsColor: [239, 98, 98],
       obsEdge: 'rgba(254, 165, 165, 0.72)',
-      ledColor: '#38bdf8',
+      ledColor: '#b7e05b',
       visionCone: false,
       ghostIk: null,
       ghostOk: true,
@@ -843,12 +843,12 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
     if (currentMode === 'mixer') {
       const failGrasp = variant === 1;
       state.obsHeight = 0.145;
-      state.ledColor = '#3898ff';
+      state.ledColor = '#0b9384';
 
       if (p < 20) {
         const t = ease(p / 20);
         state.eef = vec3(lerp(HOME_EEF.x, PICK.x, t), lerp(HOME_EEF.y, PICK.y, t), lerp(HOME_EEF.z, 0.19, t));
-        state.paths.push({ pts: sampleArc(pickTop, highWp, placeTop), color: 'rgba(96,165,250,0.75)', dash: [6, 5], bead: t });
+        state.paths.push({ pts: sampleArc(pickTop, highWp, placeTop), color: 'rgba(183,224,91,0.78)', dash: [6, 5], bead: t });
         state.receipt = 'dispatch: VLA_pick → MoveTo';
         state.stepIdx = 0;
         state.activeNode = 'brain';
@@ -862,7 +862,7 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
         );
         state.jaw = t > 0.7 ? lerp(0.036, failGrasp ? 0.013 : 0.025, (t - 0.7) / 0.3) : 0.036;
         state.visionCone = true;
-        state.ledColor = '#38bdf8';
+        state.ledColor = '#b7e05b';
         state.receipt = failGrasp ? 'vla_pick: slip_detected' : 'vla_pick: visual_servo';
         state.stepIdx = 1;
         state.activeNode = 'vla';
@@ -893,8 +893,8 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
           const release = t > 0.86;
           state.jaw = release ? lerp(0.025, 0.04, (t - 0.86) / 0.14) : 0.025;
           state.mug = release ? vec3(PLACE.x, PLACE.y, PLACE.z) : vec3(arc.x, arc.y, arc.z - 0.018);
-          state.paths.push({ pts: sampleArc(vec3(PICK.x, PICK.y, 0.11), highWp, vec3(PLACE.x, PLACE.y, 0.064)), color: '#60a5fa', dash: [6, 4], bead: t });
-          state.ledColor = '#60a5fa';
+          state.paths.push({ pts: sampleArc(vec3(PICK.x, PICK.y, 0.11), highWp, vec3(PLACE.x, PLACE.y, 0.064)), color: '#b7e05b', dash: [6, 4], bead: t });
+          state.ledColor = '#b7e05b';
           if (release) state.callout = { pos: vec3(PLACE.x - 0.04, PLACE.y, 0.26), text: IS_EN ? 'MoveTo complete · trace saved' : 'MoveTo 越障完成 · 轨迹已存', style: 'pass' };
           state.receipt = release ? 'move_to: done · verified' : 'move_to: clearing obstacle';
           state.receiptStatus = 'pass';
@@ -993,7 +993,7 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
           state.mug = release ? vec3(PLACE.x, PLACE.y, PLACE.z) : vec3(pt.x, pt.y, pt.z - 0.018);
           state.paths.push({ pts: goodArc, color: '#38bdf8', dash: [6, 4], bead: Math.min(1, t * 1.12) });
           state.waypoint = vec3(OBS_X, OBS_Y, 0.305);
-          state.ledColor = '#38bdf8';
+          state.ledColor = '#b7e05b';
           if (release) state.callout = { pos: vec3(PLACE.x - 0.04, PLACE.y, 0.27), text: IS_EN ? 'Cleared & placed · trace logged' : '协同越障安放完成 · 轨迹留存', style: 'pass' };
           state.receipt = release ? 'handoff_chain: verified' : 'coder_exec: B1 waypoint';
           state.receiptStatus = 'pass';
@@ -1051,8 +1051,8 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
     const disturbed = variant === 1;
     const perturbAlpha = disturbed ? clamp((p - 40) / 8, 0, 1) : 0;
     state.obsHeight = lerp(0.095, 0.215, perturbAlpha);
-    state.obsColor = perturbAlpha > 0.2 ? [249, 115, 22] : [100, 140, 210];
-    state.obsEdge = perturbAlpha > 0.2 ? 'rgba(253, 186, 116, 0.85)' : 'rgba(147, 197, 253, 0.65)';
+    state.obsColor = perturbAlpha > 0.2 ? [249, 115, 22] : [46, 138, 122];
+    state.obsEdge = perturbAlpha > 0.2 ? 'rgba(253, 186, 116, 0.85)' : 'rgba(183, 224, 91, 0.58)';
     state.ledColor = '#10b981';
     state.eef = vec3(PICK.x, PICK.y, 0.095);
     state.jaw = 0.025;
@@ -1143,15 +1143,15 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
 
     const cam = makeCamera(camYaw, camPitch, 1.28, vec3(0.02, 0.02, 0.16), w, h);
 
-    // 1. Classic MuJoCo Studio Atmospheric Sky
+    // 1. Deep Botanical Forest Studio Sky
     const sky = ctx.createRadialGradient(w * 0.42, h * 0.08, 12, w * 0.5, h * 0.45, Math.max(w, h) * 0.85);
-    sky.addColorStop(0, '#273d63');
-    sky.addColorStop(0.5, '#15223a');
-    sky.addColorStop(1, '#0b1220');
+    sky.addColorStop(0, '#18332a');
+    sky.addColorStop(0.5, '#0e1d19');
+    sky.addColorStop(1, '#08130f');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, w, h);
 
-    // 2. MuJoCo Perspective Checkered Studio Floor (z = -0.05)
+    // 2. Perspective Checkered Studio Floor (z = -0.05)
     const floorZ = -0.048;
     const tileS = 0.22;
     for (let gx = -4; gx <= 4; gx++) {
@@ -1161,8 +1161,8 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
         const distFade = clamp(1 - Math.hypot(x0, y0 - 0.1) * 0.58, 0.08, 0.9);
         const lightTile = (gx + gy) % 2 === 0;
         const fill = lightTile
-          ? `rgba(116, 152, 206, ${(0.16 * distFade).toFixed(3)})`
-          : `rgba(28, 44, 74, ${(0.28 * distFade).toFixed(3)})`;
+          ? `rgba(157, 177, 168, ${(0.14 * distFade).toFixed(3)})`
+          : `rgba(14, 34, 28, ${(0.32 * distFade).toFixed(3)})`;
         const corners = [
           cam.project(vec3(x0, y0, floorZ)),
           cam.project(vec3(x0 + tileS, y0, floorZ)),
@@ -1173,12 +1173,12 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
       }
     }
 
-    // 3. Elevated Sculpted Manipulation Table (MuJoCo / RoboDojo Hybrid Matte Slate-Wood)
-    draw3DBox(ctx, cam, 0.0, 0.02, -0.042, 0.90, 0.46, 0.042, [46, 62, 92], 'rgba(173, 203, 255, 0.28)', 0.96);
+    // 3. Elevated Sculpted Manipulation Table (Deep Botanical Pine-Slate)
+    draw3DBox(ctx, cam, 0.0, 0.02, -0.042, 0.90, 0.46, 0.042, [26, 48, 41], 'rgba(183, 224, 91, 0.22)', 0.96);
 
     // Subtle tabletop calibration grid lines
     ctx.save();
-    ctx.strokeStyle = 'rgba(180, 212, 255, 0.09)';
+    ctx.strokeStyle = 'rgba(183, 224, 91, 0.08)';
     ctx.lineWidth = 0.8;
     for (let x = -0.36; x <= 0.361; x += 0.12) {
       const a = cam.project(vec3(x, -0.19, 0.001));
@@ -1199,8 +1199,8 @@ export function initArchitectureWorkbench({ setText, setRangePct, reducedMotion 
     ctx.restore();
 
     // 4. Target Pedestal Reticle on Table
-    drawGroundEllipse(ctx, cam, vec3(PLACE.x, PLACE.y, 0.002), 0.056, 0.056, 'rgba(56, 189, 248, 0.14)', 'rgba(96, 165, 250, 0.72)', 1.3, [4, 3]);
-    drawGroundEllipse(ctx, cam, vec3(PLACE.x, PLACE.y, 0.002), 0.032, 0.032, 'rgba(56, 189, 248, 0.18)', 'rgba(147, 197, 253, 0.85)', 1.1);
+    drawGroundEllipse(ctx, cam, vec3(PLACE.x, PLACE.y, 0.002), 0.056, 0.056, 'rgba(0, 143, 126, 0.16)', 'rgba(183, 224, 91, 0.72)', 1.3, [4, 3]);
+    drawGroundEllipse(ctx, cam, vec3(PLACE.x, PLACE.y, 0.002), 0.032, 0.032, 'rgba(0, 143, 126, 0.22)', 'rgba(183, 224, 91, 0.88)', 1.1);
 
     // 5. Soft Ground Contact Shadows on Tabletop (z = 0.002)
     const ik = solve3DIK(state.eef);
