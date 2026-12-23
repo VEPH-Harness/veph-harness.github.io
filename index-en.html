@@ -1,0 +1,1842 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="RoboHarness is a verifiable execution harness for zero-shot robotic manipulation: preview action chains before contact, hand off between Coder and VLA on verified receipts, and record replayable traces.">
+  <meta name="theme-color" content="#f5f8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08130f" media="(prefers-color-scheme: dark)">
+  <title>RoboHarness: A Verifiable Execution Harness for Zero-Shot Robotic Manipulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/mark.svg?v=20261223a" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223a">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223a">
+  <script type="module" src="demos.js?v=20261223a"></script>
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-edge-mask" aria-hidden="true"></div>
+
+  <div class="progress" id="progress"></div>
+
+  <header class="ed-nav masthead" id="top">
+    <div class="wrap-wide">
+      <a class="ed-wordmark" href="#top" aria-current="page">
+        <span class="ed-brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>RoboHa<span class="wordmark-r">r</span>ness</span>
+      </a>
+      <nav class="ed-nav-links" aria-label="Sections" data-segmented-nav>
+        <a href="#harness-agent" class="is-active" data-section-link="harness-agent">Overview</a>
+        <a href="#architecture" data-section-link="architecture">Architecture</a>
+        <a href="#mechanisms" data-section-link="mechanisms">Mechanisms</a>
+        <a href="#results" data-section-link="results">Benchmarks</a>
+        <a href="#benchmarks" data-section-link="benchmarks">Rollouts</a>
+        <a class="ed-nav-cta" href="#paper" data-section-link="paper">Paper</a>
+        <a href="https://github.com/Ryanrenqian/harnessAgent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="ed-nav-lang" href="index.html" data-lang-switch="zh" title="切换为中文">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-lead project-lead-fullbleed" id="harness-agent" aria-labelledby="project-title" data-mosaic-stage>
+      <div class="hero-video-wall" id="hero-simulations" data-hero-mosaic aria-hidden="true">
+        <div class="mosaic-tile" data-platform="robodojo" data-slot="robodojo-hang-mugs">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robodojo-hang-mugs.jpg">
+            <source src="assets/videos/hero/robodojo-hang-mugs.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">Hang Mugs</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robolab" data-slot="robolab-block-stacking">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robolab-block-stacking.jpg">
+            <source src="assets/videos/hero/robolab-block-stacking.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">Block Stacking</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="libero" data-slot="libero-task4-mugs-plates">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/libero-task4-mugs-plates.jpg">
+            <source src="assets/videos/hero/libero-task4-mugs-plates.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">Mugs on Plates</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robolab" data-slot="robolab-reorient-jug">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robolab-reorient-jug.jpg">
+            <source src="assets/videos/hero/robolab-reorient-jug.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">Reorient Jug</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="libero" data-slot="libero-task7">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/libero-task7.jpg">
+            <source src="assets/videos/hero/libero-task7.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">Long-Horizon Sequence</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robodojo" data-slot="robodojo-insert-tubes">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robodojo-insert-tubes.jpg">
+            <source src="assets/videos/hero/robodojo-insert-tubes.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">Insert Tubes</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="libero" data-slot="libero-task0-basket">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/libero-task0-basket.jpg">
+            <source src="assets/videos/hero/libero-task0-basket.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">Items to Basket</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robodojo" data-slot="robodojo-arrange-numbers">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robodojo-arrange-numbers.jpg">
+            <source src="assets/videos/hero/robodojo-arrange-numbers.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">Arrange Numbers</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robolab" data-slot="robolab-fruits-plate">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robolab-fruits-plate.jpg">
+            <source src="assets/videos/hero/robolab-fruits-plate.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">Fruits to Plate</span>
+        </div>
+      </div>
+
+      <div class="hero-video-veil" aria-hidden="true"></div>
+
+      <div class="wrap hero-overlay">
+        <div class="hero-center" data-reveal>
+          <p class="hero-eyebrow">Zero-Shot Manipulation · Verifiable Execution Harness</p>
+          <h1 class="hero-title" id="project-title">
+            <span class="hero-wordmark">RoboHa<span class="wordmark-r">r</span>ness<span class="sr-only">:</span></span>
+            <span class="hero-subtitle">A Verifiable Execution Harness for Zero-Shot Robotic Manipulation</span>
+          </h1>
+          <p class="lead-desc">A verifiable execution harness for zero-shot manipulation: validate 3D grasps and kinematic chains before contact, drive pure-geometric or VLA-Coder execution on public receipts, and archive replayable traces.</p>
+
+          <div class="hero-authors" aria-label="Paper authors">
+            <p class="hero-authors-names">Ryan Qian<sup>*</sup>, Jincheng Tian<sup>*</sup>, Yuhao Lu, Jiongxu Chen, Zikang Chen, Chengzhi Zhao, Zihao Liu, Zhennan Wang, Sheng Wang<sup>†</sup>, Lin Shao<sup>†</sup></p>
+            <p class="hero-authors-meta">* Equal contribution · † Corresponding authors</p>
+          </div>
+
+          <div class="lead-actions">
+            <a class="ios-btn ios-btn-primary" href="#results">
+              <span>See the benchmarks</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9m-4-4 4 4-4 4"/>
+              </svg>
+            </a>
+            <a class="ios-btn ios-btn-glass" href="#paper">
+              <span>Paper &amp; BibTeX</span>
+            </a>
+            <a class="ios-btn ios-btn-glass" href="#benchmarks">
+              <span>Browse 48 rollouts</span>
+            </a>
+            <a class="ios-btn ios-btn-glass" href="#architecture">
+              <span>Architecture</span>
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Headline benchmark numbers">
+            <div><strong>94.8<em>%</em></strong><span>LIBERO-Pro · #1 Agent</span></div>
+            <div><strong>87.2<em>%</em></strong><span>RoboLab-120 · Pure Coder</span></div>
+            <div><strong>100<em>%</em></strong><span>Spatial &amp; Object Peak</span></div>
+            <div><strong>48</strong><span>Archived Rollouts</span></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#architecture">Scroll</a>
+
+      <div class="hero-dock">
+        <div class="mosaic-platform-bar" data-glass-surface role="group" aria-label="Highlight simulation platform">
+          <button type="button" class="platform-pill" data-platform-filter="robodojo" aria-pressed="false" aria-controls="hero-simulations">
+            <i class="tile-dot dot-robodojo" aria-hidden="true"></i>RoboDojo
+          </button>
+          <button type="button" class="platform-pill" data-platform-filter="robolab" aria-pressed="false" aria-controls="hero-simulations">
+            <i class="tile-dot dot-robolab" aria-hidden="true"></i>RoboLab
+          </button>
+          <button type="button" class="platform-pill" data-platform-filter="libero" aria-pressed="false" aria-controls="hero-simulations">
+            <i class="tile-dot dot-libero" aria-hidden="true"></i>LIBERO-Pro
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Interactive System Architecture Workbench -->
+    <section class="section arch-section" id="architecture" aria-labelledby="architecture-title" data-arch-workbench data-arch-mode="mixer">
+      <div class="wrap">
+      <div class="arch-header" data-reveal>
+        <div class="arch-header-copy">
+          <span class="arch-eyebrow-pill">Architecture</span>
+          <h2 id="architecture-title">Interleaved VLA &amp; Coder Execution</h2>
+        </div>
+
+        <div class="arch-mode-bar" data-glass-surface data-specular role="tablist" aria-label="Switch execution stage" data-arch-tabs>
+          <span class="arch-mode-thumb" aria-hidden="true" data-arch-thumb></span>
+          <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-arch-mode-btn="handoff">
+            <span class="mode-dot dot-coder" aria-hidden="true"></span>
+            <span>Preview</span>
+          </button>
+          <button type="button" class="arch-mode-btn is-active" role="tab" aria-selected="true" data-arch-mode-btn="mixer">
+            <span class="mode-dot dot-mixer" aria-hidden="true"></span>
+            <span>Gated Handoff</span>
+          </button>
+          <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-arch-mode-btn="rsi">
+            <span class="mode-dot dot-rsi" aria-hidden="true"></span>
+            <span>Distillation</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="arch-workbench" data-reveal data-reveal-delay="1">
+        <figure class="arch-diagram" aria-label="RoboHarness layered execution topology" data-specular>
+          <figcaption class="arch-caption">
+            <span class="arch-caption-title">Execution Topology</span>
+            <div class="arch-legend" aria-hidden="true">
+              <span class="leg-item leg-down"><i></i>Command</span>
+              <span class="leg-item leg-up"><i></i>Receipt</span>
+              <span class="leg-item leg-rsi"><i></i>Feedback</span>
+            </div>
+          </figcaption>
+
+          <div class="arch-body">
+            <div class="arch-stack">
+              <!-- Tier 1: Brain -->
+              <button type="button" class="arch-tier arch-tier-brain" data-arch-node="brain" aria-pressed="false">
+                <div class="tier-bar">
+                  <span class="tier-idx">01</span>
+                  <span class="tier-label">Brain · Planner</span>
+                </div>
+                <div class="brain-row">
+                  <strong>Segmented code orchestration with bounded memory</strong>
+                  <div class="brain-chips" aria-hidden="true">
+                    <span>Task Plan</span>
+                    <span>Code Reuse</span>
+                    <span>Placement Review</span>
+                  </div>
+                </div>
+              </button>
+
+              <!-- Dual-Channel Bus 1: Brain <-> Execution -->
+              <div class="arch-bus-row" data-flow="brain-exec" aria-hidden="true">
+                <div class="bus-lane bus-lane-down">
+                  <svg class="bus-svg" viewBox="0 0 18 32" width="18" height="32" fill="none">
+                    <path class="flow-rail" d="M9 0v27"/>
+                    <path class="flow-beam flow-beam-down" d="M9 0v27"/>
+                    <path class="flow-arrow" d="M4.5 22.5L9 28l4.5-5.5"/>
+                  </svg>
+                  <span class="bus-pill bus-pill-down">Python Cell &amp; Anchors</span>
+                </div>
+                <div class="bus-lane bus-lane-up">
+                  <span class="bus-pill bus-pill-up">Public Frames &amp; Receipts</span>
+                  <svg class="bus-svg" viewBox="0 0 18 32" width="18" height="32" fill="none">
+                    <path class="flow-rail flow-rail-return" d="M9 32V5"/>
+                    <path class="flow-beam flow-beam-up" d="M9 32V5"/>
+                    <path class="flow-arrow flow-arrow-return" d="M4.5 9.5L9 4l4.5 5.5"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Tier 2: Dual-System Interleaved Execution -->
+              <div class="arch-tier arch-tier-exec" data-exec-group>
+                <div class="tier-bar">
+                  <span class="tier-idx">02</span>
+                  <span class="tier-label">Dual-System Execution</span>
+                </div>
+
+                <div class="arch-exec-grid">
+                  <button type="button" class="arch-node arch-node-coder" data-arch-node="coder" aria-pressed="false">
+                    <div class="arch-node-head">
+                      <strong>Coder</strong>
+                      <span class="node-pill">System 2</span>
+                    </div>
+                    <p>3D grasp probing, corridor arch &amp; chain preview</p>
+                    <div class="node-chips" aria-hidden="true">
+                      <span>Grasp Probe</span>
+                      <span>Dream Action</span>
+                      <span>MoveTo v3</span>
+                    </div>
+                  </button>
+
+                  <div class="exec-collab-hub" aria-hidden="true">
+                    <span>⇄</span>
+                  </div>
+
+                  <button type="button" class="arch-node arch-node-vla" data-arch-node="vla" aria-pressed="false">
+                    <div class="arch-node-head">
+                      <strong>VLA</strong>
+                      <span class="node-pill node-pill-vla">System 1</span>
+                    </div>
+                    <p>Multi-view visual contact &amp; action chunks</p>
+                    <div class="node-chips" aria-hidden="true">
+                      <span>Contact Servo</span>
+                      <span>Action Chunk</span>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="mixer-pins" aria-hidden="true">
+                  <span class="mixer-pin"></span>
+                  <span class="mixer-pin"></span>
+                </div>
+
+                <button type="button" class="arch-bridge-btn" data-arch-node="mixer" aria-pressed="true">
+                  <div class="arch-bridge-head">
+                    <span class="mixer-title-wrap">
+                      <span class="mixer-hub-dot" aria-hidden="true"></span>
+                      <strong>VLA-Coder Mixer</strong>
+                    </span>
+                    <span class="bridge-gate-pill"><code>completed</code> ∧ <code>handoff_ready</code></span>
+                  </div>
+                  <p>Truncates uncommitted chunk ticks at verified boundaries and preserves gripper closure on handoff</p>
+                </button>
+              </div>
+
+              <!-- Dual-Channel Bus 2: Execution <-> Harness -->
+              <div class="arch-bus-row" data-flow="exec-harness" aria-hidden="true">
+                <div class="bus-lane bus-lane-down">
+                  <svg class="bus-svg" viewBox="0 0 18 32" width="18" height="32" fill="none">
+                    <path class="flow-rail" d="M9 0v27"/>
+                    <path class="flow-beam flow-beam-down delay" d="M9 0v27"/>
+                    <path class="flow-arrow" d="M4.5 22.5L9 28l4.5-5.5"/>
+                  </svg>
+                  <span class="bus-pill bus-pill-down">Tick-Level Action Commit</span>
+                </div>
+                <div class="bus-lane bus-lane-up">
+                  <span class="bus-pill bus-pill-up">RGB-D &amp; Pose Telemetry</span>
+                  <svg class="bus-svg" viewBox="0 0 18 32" width="18" height="32" fill="none">
+                    <path class="flow-rail flow-rail-return" d="M9 32V5"/>
+                    <path class="flow-beam flow-beam-up delay" d="M9 32V5"/>
+                    <path class="flow-arrow flow-arrow-return" d="M4.5 9.5L9 4l4.5 5.5"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Tier 3: Harness Infrastructure -->
+              <button type="button" class="arch-tier arch-tier-infra" data-arch-node="harness" aria-pressed="false">
+                <div class="tier-bar">
+                  <span class="tier-idx">03</span>
+                  <span class="tier-label">Execution Base · Harness</span>
+                </div>
+                <div class="arch-infra-grid">
+                  <span class="infra-box">
+                    <strong class="infra-head"><i class="infra-dot dot-down" aria-hidden="true"></i>Actuation Guard</strong>
+                    <small>Native Horizon · Cut · Arm Lock</small>
+                  </span>
+                  <span class="infra-box">
+                    <strong class="infra-head"><i class="infra-dot dot-up" aria-hidden="true"></i>Perception &amp; Trace</strong>
+                    <small>Seat/Release · Snapshots · Logs</small>
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Right Closed-Loop RSI Feedback Conduit -->
+            <button type="button" class="arch-rsi" data-arch-node="rsi" aria-pressed="false" aria-label="Inspect RSI closed-loop distillation">
+              <span class="rsi-conduit" aria-hidden="true">
+                <span class="rsi-spine-track"></span>
+                <span class="rsi-spine-beam"></span>
+              </span>
+
+              <span class="rsi-tap rsi-tap-top">
+                <i class="rsi-tap-line rsi-tap-in" aria-hidden="true"></i>
+                <span class="rsi-tap-tag">To Planner</span>
+              </span>
+
+              <span class="rsi-core-pill">
+                <strong>RSI Loop</strong>
+              </span>
+
+              <span class="rsi-tap rsi-tap-mid">
+                <i class="rsi-tap-line rsi-tap-in" aria-hidden="true"></i>
+                <span class="rsi-tap-tag">Distill VLA</span>
+              </span>
+
+              <span class="rsi-tap rsi-tap-bot">
+                <i class="rsi-tap-line rsi-tap-out" aria-hidden="true"></i>
+                <span class="rsi-tap-tag">Traces</span>
+              </span>
+            </button>
+          </div>
+        </figure>
+
+        <!-- Right Panel: Live Tick-Level Kinematic Sandbox -->
+        <aside class="arch-inspector" data-glass-surface data-specular aria-live="polite" data-arch-inspector>
+          <div class="inspector-head">
+            <div class="inspector-head-top">
+              <div class="inspector-title-row">
+                <span class="inspector-badge" data-inspector-badge>VLA-Coder Mixer</span>
+                <h3 class="inspector-title" data-inspector-title>Tick-Level Evidence Gate &amp; Truncation</h3>
+              </div>
+              <span class="inspector-sync-pill is-live" data-inspector-sync>
+                <span class="sync-dot" aria-hidden="true"></span>
+                <span data-sync-label>Mixer Gate</span>
+              </span>
+            </div>
+            <p class="inspector-summary" data-inspector-summary>Checks lift and gripper closure on every tick; discards uncommitted VLA steps on confirmation and hands off to MoveTo.</p>
+          </div>
+
+          <!-- Interactive 3D MuJoCo-Style Kinematic & Action-Receipt Sandbox -->
+          <div class="inspector-sim" data-inspector-sim>
+            <div class="sim-top-bar">
+              <span class="sim-eyebrow" data-sim-eyebrow>Tabletop Obstacle Transfer</span>
+              <div class="sim-variant-switch" role="group" aria-label="Switch comparison condition" data-sim-variants>
+                <button type="button" class="media-switch-btn is-active" data-sim-variant="0" aria-pressed="true">Gated Cut</button>
+                <button type="button" class="media-switch-btn" data-sim-variant="1" aria-pressed="false">Slip Blocked</button>
+              </div>
+            </div>
+
+            <div class="sim-viewport" data-sim-viewport>
+              <canvas class="sim-canvas-3d" data-sim-stage aria-label="Interactive 3D kinematic simulation"></canvas>
+              <div class="sim-hud-badge" data-sim-hud-badge>16-step VLA chunk → verified at tick 4 → MoveTo takes over</div>
+              <button type="button" class="sim-orbit-pill" data-sim-reset-cam title="Drag to orbit, click to reset">
+                <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 8a5 5 0 1 1-1.46-3.54M13 3.2v2.9h-2.9"/>
+                </svg>
+                <span>3D Orbit</span>
+              </button>
+            </div>
+
+            <div class="sim-controls">
+              <button type="button" class="sim-play-btn" data-sim-play aria-label="Pause simulation">
+                <span class="sim-play-icon" aria-hidden="true"></span>
+              </button>
+              <label class="sr-only" for="arch-sim-progress">Simulation progress</label>
+              <input id="arch-sim-progress" class="ios-range sim-range" type="range" min="0" max="100" step="0.2" value="0" data-sim-range>
+              <span class="sim-phase-tag" data-sim-phase>01 · Dispatch</span>
+            </div>
+
+            <div class="sim-telemetry" data-sim-telemetry aria-label="Execution receipt and 3D kinematics">
+              <span class="tel-item"><span class="tel-k">EEF</span> <code data-tel-eef>(-0.06, 0.02, 0.24)</code></span>
+              <span class="tel-item"><span class="tel-k">IK</span> <code data-tel-q>q₀ 0° · q₁ 48° · q₂ -74°</code></span>
+              <span class="tel-item tel-receipt" data-tel-receipt-wrap><code data-tel-receipt>ticks: 4 · discarded: 12</code></span>
+            </div>
+          </div>
+
+          <div class="inspector-block">
+            <ol class="inspector-steps" data-inspector-steps>
+              <li>
+                <button type="button" class="step-btn is-current-step" data-step-index="0" data-step-node="brain">
+                  <span class="step-num">1</span>
+                  <span>Dispatch segmented code cell</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="step-btn" data-step-index="1" data-step-node="vla">
+                  <span class="step-num">2</span>
+                  <span>VLA closes contact, samples lift</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="step-btn" data-step-index="2" data-step-node="mixer">
+                  <span class="step-num">3</span>
+                  <span>Truncate tail <code>discarded:12</code></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="step-btn" data-step-index="3" data-step-node="coder">
+                  <span class="step-num">4</span>
+                  <span>Preserve grip, MoveTo clears obstacle</span>
+                </button>
+              </li>
+            </ol>
+          </div>
+
+          <div class="inspector-bottom">
+            <p class="inspector-contract-inline">
+              <span data-contract-verify>Eliminates blind transfers and VLA tail overshoot</span>
+              <span class="sr-only" data-contract-out>Verified gripper command, handoff snapshot, and full trace</span>
+            </p>
+            <a class="inspector-link" href="benchmarks-en.html?bench=robodojo&amp;item=rd-mugs-ablation" data-inspector-link>
+              <span data-inspector-link-text>Hang Mugs Ablation</span>
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9m-4-4 4 4-4 4"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+          </div>
+    </section>
+
+    <!-- Page 3: Core Mechanisms Workbench -->
+    <section class="mech-section" id="mechanisms" aria-labelledby="mechanisms-title" data-mech-workbench data-mech-active="contract">
+      <span id="built" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="hierarchical-dream-action" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="vla-coder-mixer" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="mechanisms-trace" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="mechanisms-evolve" class="mech-anchor-alias" aria-hidden="true"></span>
+
+      <div class="wrap mech-inner">
+        <div class="mech-header" data-reveal>
+          <div class="mech-header-copy">
+            <span class="mech-eyebrow-pill">Core Mechanisms</span>
+            <h2 id="mechanisms-title">Execution Primitives &amp; Contracts</h2>
+          </div>
+
+          <div class="mech-tab-bar" role="tablist" aria-label="Switch core mechanism" data-mech-tabs>
+            <span class="mech-tab-thumb" aria-hidden="true" data-mech-thumb></span>
+            <button type="button" class="mech-tab-btn" role="tab" aria-selected="false" data-mech-tab="preview">
+              <span class="mech-tab-idx">01</span>
+              <span>Preview</span>
+            </button>
+            <button type="button" class="mech-tab-btn is-active" role="tab" aria-selected="true" data-mech-tab="contract">
+              <span class="mech-tab-idx">02</span>
+              <span>Handoff</span>
+            </button>
+            <button type="button" class="mech-tab-btn" role="tab" aria-selected="false" data-mech-tab="trace">
+              <span class="mech-tab-idx">03</span>
+              <span>Trace</span>
+            </button>
+            <button type="button" class="mech-tab-btn" role="tab" aria-selected="false" data-mech-tab="evolve">
+              <span class="mech-tab-idx">04</span>
+              <span>Evolution</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mech-workbench" data-reveal data-reveal-delay="1">
+          <!-- Left Column: Technical Spec + Code Terminal -->
+          <div class="mech-spec-card" data-specular>
+            <div class="mech-spec-head">
+              <div class="mech-spec-top">
+                <span class="mech-pillar-badge" data-mech-badge>VLA-Coder Mixer</span>
+                <span class="mech-file-tag" data-mech-file>segmented_handoff.py</span>
+              </div>
+              <h3 class="mech-spec-title" data-mech-title>Tick-Level Stop Gates &amp; Action Truncation</h3>
+              <p class="mech-spec-desc" data-mech-desc>Verifies carry evidence on every control tick; truncates uncommitted VLA steps upon confirmation so MoveTo takes over cleanly.</p>
+            </div>
+
+            <div class="mech-terminal" aria-label="Interface example">
+              <div class="terminal-bar" aria-hidden="true">
+                <span class="term-dots"><i></i><i></i><i></i></span>
+                <span class="term-title" data-mech-term-label>segmented_handoff.py</span>
+              </div>
+              <pre class="terminal-pre"><code data-mech-code>grasp = robo.vla(prompt=inst, segment={
+    "target_id": obj_id, "arm": "left",
+    "stop_when": "grasp_verified", "max_steps": 16,
+})
+if grasp.status == "completed" and grasp.data["handoff_ready"]:
+    # Verified at tick 4 -> drop remaining 12 ticks, preserve gripper closure
+    result = robo.move_to(arm="left", xyz=dest_xyz, segment={
+        "target_id": obj_id, "stop_when": "target_reached",
+    })</code></pre>
+            </div>
+
+            <div class="mech-spec-foot">
+              <div class="mech-pills" data-mech-pills>
+                <span>Hold ≥ 2 ticks</span>
+                <span>Lift ≥ 0.05 m</span>
+                <span>TCP tol 0.012 m</span>
+              </div>
+              <a class="mech-jump-link" href="benchmarks-en.html?bench=robodojo&amp;item=rd-mugs-ablation" data-mech-link>
+                <span data-mech-link-text>Hang Mugs Ablation</span>
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9m-4-4 4 4-4 4"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: 4 Engineering Schematics -->
+          <div class="mech-visual-stage" data-specular>
+            <!-- Pane 1: Subgoal Handoff + L1-L4 Search Pyramid & Dream Action -->
+            <div class="mech-pane" data-mech-pane="preview" hidden>
+              <div class="pane-top-banner">
+                <span class="banner-tag">Subgoal Handoff</span>
+                <div class="backprop-flow" aria-label="Propagate downstream clearance to upstream grasp">
+                  <span class="bp-node bp-target">Upstream: Top-edge grasp</span>
+                  <span class="bp-arrow">◀── Clearance backprop ──</span>
+                  <span class="bp-node bp-source">Downstream: Vertical insert</span>
+                </div>
+              </div>
+
+              <div class="preview-split-grid">
+                <div class="pyramid-panel">
+                  <div class="subpanel-head">
+                    <strong>4-Tier Search Strategy</strong>
+                  </div>
+                  <ol class="search-pyramid">
+                    <li class="pyr-tier pyr-l1"><span class="pyr-k">L1</span><span>Refine grasp &amp; target pose</span></li>
+                    <li class="pyr-tier pyr-l2 is-selected"><span class="pyr-k">L2</span><span>Insert open-space waypoint</span></li>
+                    <li class="pyr-tier pyr-l3"><span class="pyr-k">L3</span><span>Switch arm or bimanual relay</span></li>
+                    <li class="pyr-tier pyr-l4"><span class="pyr-k">L4</span><span>Relocate movable obstacle</span></li>
+                  </ol>
+                </div>
+
+                <div class="dream-panel">
+                  <div class="subpanel-head">
+                    <strong><code>dream_moves</code> Chain Verification</strong>
+                  </div>
+                  <div class="chain-eval-list">
+                    <div class="chain-row is-rejected">
+                      <span class="chain-id">A1 · L1</span>
+                      <div class="chain-segs">
+                        <span class="seg-ok">Low grip ✓</span>
+                        <span class="seg-fail">Hits strip ✗</span>
+                      </div>
+                      <span class="chain-verdict verdict-bad">Rejected</span>
+                    </div>
+                    <div class="chain-row is-rejected">
+                      <span class="chain-id">A2 · L1</span>
+                      <div class="chain-segs">
+                        <span class="seg-ok">Side grip ✓</span>
+                        <span class="seg-fail">No IK ✗</span>
+                      </div>
+                      <span class="chain-verdict verdict-bad">Rejected</span>
+                    </div>
+                    <div class="chain-row is-winner">
+                      <span class="chain-id">B1 · L2</span>
+                      <div class="chain-segs">
+                        <span class="seg-ok">Top grip ✓</span>
+                        <span class="seg-ok">Waypoint ✓</span>
+                        <span class="seg-ok">Insert ✓</span>
+                      </div>
+                      <span class="chain-verdict verdict-good">Min Δq</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 2: 16-Tick Chunk Truncation & Segmented Handoff Timeline -->
+            <div class="mech-pane is-active" data-mech-pane="contract">
+              <div class="pane-top-banner">
+                <span class="banner-tag">Tick Timeline · <code>dp-1</code></span>
+                <span class="banner-meta">16-step action chunk</span>
+              </div>
+
+              <div class="timeline-board">
+                <div class="tl-track">
+                  <div class="tl-label">
+                    <strong>VLA Chunk</strong>
+                    <span><code>max_steps: 16</code></span>
+                  </div>
+                  <div class="tick-strip" aria-label="First 4 ticks executed, remaining 12 discarded">
+                    <span class="tick-cell is-exec">t1</span>
+                    <span class="tick-cell is-exec">t2</span>
+                    <span class="tick-cell is-exec">t3</span>
+                    <span class="tick-cell is-exec is-gate-tick">t4</span>
+                    <span class="tick-gate-line" title="grasp_verified true">Cut</span>
+                    <span class="tick-cell is-drop">t5</span>
+                    <span class="tick-cell is-drop">t6</span>
+                    <span class="tick-cell is-drop">t7</span>
+                    <span class="tick-cell is-drop">t8</span>
+                    <span class="tick-cell is-drop">···</span>
+                    <span class="tick-cell is-drop">t16</span>
+                  </div>
+                  <span class="tl-stat stat-blue">4 exec · 12 drop</span>
+                </div>
+
+                <div class="gate-criteria-grid">
+                  <div class="crit-box">
+                    <span class="crit-k">RGB-D Lift</span>
+                    <p>Matched surface rises ≥ <code>0.05m</code> off support</p>
+                  </div>
+                  <div class="crit-box">
+                    <span class="crit-k">Stable Carry</span>
+                    <p><code>2</code> consecutive ticks carried with tracked offset</p>
+                  </div>
+                  <div class="crit-box">
+                    <span class="crit-k">Safe Abort</span>
+                    <p>Returns <code>missing_evidence</code> with zero transport</p>
+                  </div>
+                </div>
+
+                <div class="tl-track">
+                  <div class="tl-label">
+                    <strong>Coder MoveTo</strong>
+                    <span><code>gripper: 0.35</code></span>
+                  </div>
+                  <div class="moveto-bar">
+                    <span class="mt-node">Start from t4 TCP pose</span>
+                    <span class="mt-arrow">──▶</span>
+                    <span class="mt-node">Lock confirmed closure</span>
+                    <span class="mt-arrow">──▶</span>
+                    <span class="mt-node is-done">t8 Target reached ✓</span>
+                  </div>
+                  <span class="tl-stat stat-green">4-tick handoff</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 3: Evidence Firewall + Shared Experience Tree -->
+            <div class="mech-pane" data-mech-pane="trace" hidden>
+              <div class="pane-top-banner">
+                <span class="banner-tag">Observation Firewall</span>
+                <span class="banner-meta">Public Observation Only</span>
+              </div>
+
+              <div class="trace-layout">
+                <div class="firewall-box">
+                  <div class="fw-source">
+                    <strong>EnvAdapter</strong>
+                    <span>Step Boundary</span>
+                  </div>
+                  <div class="fw-lanes">
+                    <div class="fw-lane lane-public">
+                      <span class="lane-badge badge-ok">Public Lane</span>
+                      <p>Multi-view RGB-D · Proprioception · Indexed execution receipts</p>
+                    </div>
+                    <div class="fw-lane lane-private">
+                      <span class="lane-badge badge-lock">Private Sidecar</span>
+                      <p>Simulator ground-truth &amp; grading · Isolated until episode end</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tree-box">
+                  <div class="subpanel-head">
+                    <strong>Experience Tree &amp; Snapshot Rollback</strong>
+                  </div>
+                  <div class="exp-tree-diagram">
+                    <div class="tree-node node-root">
+                      <code>dp-0</code> <span>Segment &amp; bind <code>target_id</code></span>
+                    </div>
+                    <div class="tree-branches">
+                      <div class="tree-branch branch-fail">
+                        <code>dp-1a</code> <span>Tracking lost → <code>snapshot</code> rollback</span>
+                      </div>
+                      <div class="tree-branch branch-ok">
+                        <code>dp-1b</code> <span>Re-grasp verified → <code>dp-2</code> complete ✓</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 4: Dual-System Harness RL & Trajectory Distillation Matrix -->
+            <div class="mech-pane" data-mech-pane="evolve" hidden>
+              <div class="pane-top-banner">
+                <span class="banner-tag">Online Mixing → Policy Internalization</span>
+                <div class="evolve-pipe" aria-hidden="true">
+                  <span>Receipts</span><span>→</span>
+                  <span>Dual RL</span><span>→</span>
+                  <span>Distill VLA</span><span>→</span>
+                  <span>Direct / Fallback</span>
+                </div>
+              </div>
+
+              <div class="matrix-wrap">
+                <table class="capability-matrix" aria-label="Capability comparison across execution paradigms">
+                  <thead>
+                    <tr>
+                      <th scope="col">Paradigm</th>
+                      <th scope="col">Contact Control</th>
+                      <th scope="col">Obstacle Clearance</th>
+                      <th scope="col">Nominal Latency</th>
+                      <th scope="col">Perturbation Recovery</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">VLA Only</th>
+                      <td><span class="mat-pill pill-good">High-freq servo</span></td>
+                      <td><span class="mat-pill pill-weak">No geometry bound</span></td>
+                      <td><span class="mat-pill pill-good">Single-pass</span></td>
+                      <td><span class="mat-pill pill-weak">Local loops</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Pure Coder (3D Probe)</th>
+                      <td><span class="mat-pill pill-mid">3D grasp &amp; contact probe</span></td>
+                      <td><span class="mat-pill pill-good">Kinematics + corridor arch</span></td>
+                      <td><span class="mat-pill pill-mid">Cell reuse + auto-settle</span></td>
+                      <td><span class="mat-pill pill-good">Public-receipt recovery</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Online Mixer</th>
+                      <td><span class="mat-pill pill-good">VLA segments</span></td>
+                      <td><span class="mat-pill pill-good">Coder handoff</span></td>
+                      <td><span class="mat-pill pill-mid">On-demand plan</span></td>
+                      <td><span class="mat-pill pill-good">Receipt replan</span></td>
+                    </tr>
+                    <tr class="is-target-row">
+                      <th scope="row">RL + Distilled</th>
+                      <td><span class="mat-pill pill-best">RL-hardened</span></td>
+                      <td><span class="mat-pill pill-best">Learned corridors</span></td>
+                      <td><span class="mat-pill pill-best">Direct execution</span></td>
+                      <td><span class="mat-pill pill-best">Coder fallback</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Multi-Benchmark Quantitative Evaluation Results (#results) -->
+    <section class="section results-section" id="results" aria-labelledby="results-title" data-results-workbench data-results-active="libero">
+      <div class="wrap">
+      <span id="results-libero" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="results-robodojo" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="results-robolab" class="mech-anchor-alias" aria-hidden="true"></span>
+
+      <div class="cases-header results-header" data-reveal>
+        <div class="cases-header-copy">
+          <span class="arch-eyebrow-pill">Evaluation Results</span>
+          <h2 id="results-title">Multi-Benchmark Results</h2>
+        </div>
+
+        <div class="arch-mode-bar results-bench-tabs" data-glass-surface data-specular role="tablist" aria-label="Switch benchmark results" data-results-tabs>
+          <span class="arch-mode-thumb" aria-hidden="true" data-results-thumb></span>
+          <button type="button" class="arch-mode-btn is-active" role="tab" aria-selected="true" data-results-tab="libero">
+            <i class="tile-dot dot-libero" aria-hidden="true"></i>
+            <span>LIBERO-Pro</span>
+            <em class="res-tab-badge is-live">94.8%</em>
+          </button>
+          <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-results-tab="robolab">
+            <i class="tile-dot dot-robolab" aria-hidden="true"></i>
+            <span>RoboLab</span>
+            <em class="res-tab-badge is-live">87.2%</em>
+          </button>
+          <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-results-tab="robodojo">
+            <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
+            <span>RoboDojo</span>
+            <em class="res-tab-badge is-dev">Diagnostics</em>
+          </button>
+        </div>
+      </div>
+
+      <!-- Benchmark Pane 1: LIBERO-Pro -->
+      <div class="results-pane is-active" data-results-pane="libero">
+        <div class="results-spotlight" data-reveal data-reveal-delay="1" aria-label="LIBERO-Pro headline highlights">
+          <div class="spotlight-hero" data-specular>
+            <div class="spotlight-hero-top">
+              <span class="spotlight-rank-pill">#1 Agent SOTA</span>
+              <span class="spotlight-hero-label">RoboHarness · Zero Guides</span>
+            </div>
+            <div class="spotlight-hero-main">
+              <strong class="spotlight-hero-val">94.8<small>%</small></strong>
+              <span class="spotlight-delta-tag">+6.8pt vs Zero-Guide Agent</span>
+            </div>
+            <span class="spotlight-hero-sub">758 / 800 eps · 60m aligned · Beats PyRUA-Lean (+Guides) with zero guides</span>
+          </div>
+          <div class="res-kpi-card is-novla" data-glass-surface>
+            <span class="res-kpi-eyebrow">Pure Coder · Zero VLA</span>
+            <strong class="res-kpi-val">92.4<small>%</small></strong>
+            <span class="res-kpi-sub">+10.4pt vs PyRUA-Lean No-VLA</span>
+          </div>
+          <div class="res-kpi-card is-peak" data-glass-surface>
+            <span class="res-kpi-eyebrow">Spatial &amp; Object</span>
+            <strong class="res-kpi-val">100<small>%</small></strong>
+            <span class="res-kpi-sub">4 / 4 suites perfect (7/8 combos)</span>
+          </div>
+          <div class="res-kpi-card is-speed" data-glass-surface>
+            <span class="res-kpi-eyebrow">Median Time</span>
+            <strong class="res-kpi-val">2.3<small>m</small></strong>
+            <span class="res-kpi-sub">28% faster than Pure Coder</span>
+          </div>
+        </div>
+
+        <div class="results-bento-top" data-reveal data-reveal-delay="1">
+          <!-- Left Card: Agent-Only Podium Column Chart -->
+          <article class="sota-panel" data-glass-surface data-specular>
+            <div class="sota-head">
+              <div class="sota-head-copy">
+                <div class="panel-title-row">
+                  <h3>Agent Architecture Comparison</h3>
+                  <span class="panel-tag">60m · 800 eps</span>
+                </div>
+              </div>
+              <span class="panel-tag">Y: 70–100%</span>
+            </div>
+
+            <div class="agent-chart-wrap" role="img" aria-label="LIBERO-Pro agent comparison: RoboHarness vla leads at 94.8%, Pure Coder reaches 92.4% (+10.4pt over PyRUA-Lean No-VLA)">
+              <div class="agent-chart-plot">
+                <div class="agent-y-axis" aria-hidden="true">
+                  <span>100%</span>
+                  <span>90%</span>
+                  <span>80%</span>
+                  <span class="agent-y-break">70%</span>
+                </div>
+                <div class="agent-cols-stage">
+                  <div class="agent-gridlines" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="agent-cols" style="--cols: 6">
+                    <div class="agent-col is-ours-primary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 82.7%">
+                          <span class="agent-col-crown">#1 SOTA</span>
+                          <span class="agent-col-val">94.8%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">RoboHarness<sup>‡</sup></span>
+                        <span class="agent-col-sub">vla · Zero Guides</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 80.0%">
+                          <span class="agent-col-val">94.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">PyRUA-Lean<sup>§</sup></span>
+                        <span class="agent-col-sub">VLA + Guides</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 75.3%">
+                          <span class="agent-col-val">92.6%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Harness VLA</span>
+                        <span class="agent-col-sub">GPT-6 Astra</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 74.7%">
+                          <span class="agent-col-val">92.4%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">RoboHarness<sup>‡</sup></span>
+                        <span class="agent-col-sub">Pure Coder</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 60.0%">
+                          <span class="agent-col-val">88.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">PyRUA-Lean<sup>§</sup></span>
+                        <span class="agent-col-sub">VLA · No Guides</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 40.0%">
+                          <span class="agent-col-val">82.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">PyRUA-Lean<sup>§</sup></span>
+                        <span class="agent-col-sub">No VLA · No Guides</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="agent-edge-strip">
+                <span class="agent-edge-pill"><strong>+6.8pt</strong> Zero-Guide vs PyRUA-Lean</span>
+                <span class="agent-edge-pill is-teal"><strong>+10.4pt</strong> Pure Coder Lead</span>
+                <span class="agent-edge-pill is-green"><strong>+2.2pt</strong> vs Harness (GPT-6 Astra)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Card: Compact 8-Suite Academic Matrix -->
+          <article class="verify-panel" data-glass-surface data-specular>
+            <div class="verify-head">
+              <div class="verify-head-copy">
+                <div class="panel-title-row">
+                  <h3>Per-Suite Breakdown</h3>
+                  <span class="panel-tag">Wins or Ties 7 / 8</span>
+                </div>
+              </div>
+              <a class="portal-enter-link" href="benchmarks-en.html?bench=libero">24 Rollouts →</a>
+            </div>
+
+            <div class="bench-table-wrap">
+              <table class="bench-matrix-table" aria-label="LIBERO-Pro 8-suite success rate matrix">
+                <thead>
+                  <tr>
+                    <th scope="col">Suite</th>
+                    <th scope="col" class="is-ours-col">Ours (vla)</th>
+                    <th scope="col">w/o vla</th>
+                    <th scope="col">GPT-6 Astra</th>
+                    <th scope="col">Clip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="suite-name">Spatial</span><span class="suite-sub">Task</span></td>
+                    <td class="is-ours-col"><span class="cell-perfect">100</span></td>
+                    <td class="cell-teal">100</td>
+                    <td>100</td>
+                    <td><a class="verify-vid-link" href="benchmarks-en.html?bench=libero&amp;item=lib-pro-spatial-success" title="Spatial-Task clip">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Spatial</span><span class="suite-sub">Swap</span></td>
+                    <td class="is-ours-col"><span class="cell-perfect">100</span></td>
+                    <td class="cell-teal">99</td>
+                    <td>98</td>
+                    <td><a class="verify-vid-link" href="benchmarks-en.html?bench=libero&amp;item=lib-pro-spatial-swap" title="Spatial-Swap clip">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Object</span><span class="suite-sub">Task</span></td>
+                    <td class="is-ours-col"><span class="cell-perfect">100</span></td>
+                    <td class="cell-teal">100</td>
+                    <td>100</td>
+                    <td><a class="verify-vid-link" href="benchmarks-en.html?bench=libero&amp;item=lib-pro-object-task" title="Object-Task clip">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Object</span><span class="suite-sub">Swap</span></td>
+                    <td class="is-ours-col"><span class="cell-perfect">100</span></td>
+                    <td class="cell-teal">100</td>
+                    <td>99</td>
+                    <td><a class="verify-vid-link" href="benchmarks-en.html?bench=libero&amp;item=lib-pro-object-swap" title="Object-Swap clip">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Goal</span><span class="suite-sub">Task</span></td>
+                    <td class="is-ours-col cell-best">91</td>
+                    <td class="cell-teal">89</td>
+                    <td>88</td>
+                    <td><a class="verify-vid-link" href="benchmarks-en.html?bench=libero&amp;item=lib-pro-goal-task" title="Goal-Task clip">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Goal</span><span class="suite-sub">Swap</span></td>
+                    <td class="is-ours-col">97</td>
+                    <td>91</td>
+                    <td class="cell-best">99</td>
+                    <td><a class="verify-vid-link" href="benchmarks-en.html?bench=libero&amp;item=lib-pro-goal-swap" title="Goal-Swap clip">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Long (10)</span><span class="suite-sub">Task</span></td>
+                    <td class="is-ours-col cell-best">90</td>
+                    <td>82</td>
+                    <td>85</td>
+                    <td><a class="verify-vid-link" href="benchmarks-en.html?bench=libero&amp;item=lib-task0-basket" title="Long-Task clip">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Long (10)</span><span class="suite-sub">Swap</span></td>
+                    <td class="is-ours-col cell-best">80</td>
+                    <td class="cell-teal">78</td>
+                    <td>72</td>
+                    <td><a class="verify-vid-link" href="benchmarks-en.html?bench=libero&amp;item=lib-task7-long" title="Long-Swap clip">▶</a></td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>Task Avg</td>
+                    <td class="is-ours-col cell-best">95.3</td>
+                    <td class="cell-teal">92.8</td>
+                    <td>93.3</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Swap Avg</td>
+                    <td class="is-ours-col cell-best">94.3</td>
+                    <td class="cell-teal">92.0</td>
+                    <td>92.0</td>
+                    <td></td>
+                  </tr>
+                  <tr class="is-overall-row">
+                    <td>Overall</td>
+                    <td class="is-ours-col cell-best">94.8%</td>
+                    <td class="cell-teal">92.4%</td>
+                    <td>92.6%</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bento Row 2: Interactive Inference-Time Scaling Curve -->
+        <article class="scaling-panel" data-scaling-panel data-glass-surface data-specular data-reveal data-reveal-delay="2">
+          <div class="scaling-head">
+            <div class="scaling-head-copy">
+              <div class="panel-title-row">
+                <h3>Inference-Time Scaling</h3>
+                <span class="panel-tag">Ours (GPT-6.1-sol)</span>
+              </div>
+            </div>
+
+            <div class="scaling-legend" role="group" aria-label="Toggle curves">
+              <button type="button" class="scaling-legend-btn is-active" data-scaling-series="vla" aria-pressed="true">
+                <i class="sc-swatch-line series-vla" aria-hidden="true"></i>vla
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-scaling-series="novla" aria-pressed="true">
+                <i class="sc-swatch-line series-novla" aria-hidden="true"></i>w/o vla
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-scaling-series="vla_nospec" aria-pressed="true">
+                <i class="sc-swatch-line is-dashed series-vla-nospec" aria-hidden="true"></i>vla (w/o spec)
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-scaling-series="novla_nospec" aria-pressed="true">
+                <i class="sc-swatch-line is-dashed series-novla-nospec" aria-hidden="true"></i>w/o vla (w/o spec)
+              </button>
+            </div>
+          </div>
+
+          <div class="scaling-toolbar">
+            <div class="scaling-scope-group" role="group" aria-label="Filter by task family">
+              <button type="button" class="scaling-pill-btn is-active" data-scaling-scope="all" aria-pressed="true">All 8 Suites</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="spatial" aria-pressed="false">Spatial</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="object" aria-pressed="false">Object</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="goal" aria-pressed="false">Goal</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="long" aria-pressed="false">Long (10)</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="task" aria-pressed="false">Task</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="swap" aria-pressed="false">Swap</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="grid" aria-pressed="false">8-Plot Grid</button>
+            </div>
+
+            <div class="scaling-axis-group" role="group" aria-label="Toggle time axis scale">
+              <button type="button" class="scaling-pill-btn is-active" data-scaling-axis="log" aria-pressed="true">Log</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-axis="linear" aria-pressed="false">Linear</button>
+            </div>
+          </div>
+
+          <div class="scaling-chart-stage" data-scaling-single-stage>
+            <div data-scaling-svg></div>
+            <div class="scaling-tooltip" data-scaling-tooltip hidden></div>
+          </div>
+          <div class="scaling-grid-stage" data-scaling-grid-stage hidden></div>
+
+          <div class="scaling-kpis" aria-label="Key scaling metrics for selected scope">
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">Final SR</span>
+              <strong class="scaling-kpi-val" data-kpi-final>94.8% / 92.9%</strong>
+              <span class="scaling-kpi-sub" data-kpi-final-sub>vla vs w/o vla</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">Median Time</span>
+              <strong class="scaling-kpi-val" data-kpi-median>2.3m / 3.2m</strong>
+              <span class="scaling-kpi-sub" data-kpi-median-sub>vla vs w/o vla</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">SR @ 5m</span>
+              <strong class="scaling-kpi-val" data-kpi-5m>66.9% / 57.3%</strong>
+              <span class="scaling-kpi-sub" data-kpi-5m-sub>t = 5m</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">SR @ 10m</span>
+              <strong class="scaling-kpi-val" data-kpi-10m>83.5% / 73.8%</strong>
+              <span class="scaling-kpi-sub" data-kpi-10m-sub>t = 10m</span>
+            </div>
+          </div>
+        </article>
+
+        <details class="pane-protocol-note">
+          <summary>Protocol &amp; Footnotes (<sup>‡</sup> 60m Aligned · <sup>§</sup> PyRUA-Lean)</summary>
+          <p><sup>‡</sup> <code>RoboHarness (GPT-6.1-sol)</code> uses zero task guides (<code>knowledge=common@v0</code> + objective <code>task_specs</code>); under a uniform 60m cap, <code>vla</code> achieves 758/800 = 94.8% and pure geometric <code>w/o vla</code> achieves 739/800 = 92.4% (92.9% at 2h on LIBERO-10). <sup>§</sup> PyRUA-Lean figures are from its Table 3 batch.</p>
+        </details>
+      </div>
+
+      <!-- Benchmark Pane 2: RoboLab-120 -->
+      <div class="results-pane" data-results-pane="robolab" hidden>
+        <div class="results-spotlight" aria-label="RoboLab-120 formal headline highlights">
+          <div class="spotlight-hero" data-specular>
+            <div class="spotlight-hero-top">
+              <span class="spotlight-rank-pill">#1 Published Agent</span>
+              <span class="spotlight-hero-label">RoboHarness · Pure Coder</span>
+            </div>
+            <div class="spotlight-hero-main">
+              <strong class="spotlight-hero-val">87.2<small>%</small></strong>
+              <span class="spotlight-delta-tag">+30.5pt Gen Leap</span>
+            </div>
+            <span class="spotlight-hero-sub">523 / 600 valid eps · Zero VLA · Leads AMP1, Embo-Harness &amp; SenseNova</span>
+          </div>
+          <div class="res-kpi-card is-peak" data-glass-surface>
+            <span class="res-kpi-eyebrow">Task Coverage</span>
+            <strong class="res-kpi-val">95.8<small>%</small></strong>
+            <span class="res-kpi-sub">115 / 120 solved · 89 at 5/5</span>
+          </div>
+          <div class="res-kpi-card is-novla" data-glass-surface>
+            <span class="res-kpi-eyebrow">All 12 Skills</span>
+            <strong class="res-kpi-val">&gt;80<small>%</small></strong>
+            <span class="res-kpi-sub">Counting 100% · Zero weak spots</span>
+          </div>
+          <div class="res-kpi-card is-speed" data-glass-surface>
+            <span class="res-kpi-eyebrow">Median Time</span>
+            <strong class="res-kpi-val">6.7<small>m</small></strong>
+            <span class="res-kpi-sub">9 turns · 0 early stops · 0 FP</span>
+          </div>
+        </div>
+
+        <div class="results-bento-top">
+          <!-- Left Card: Agent-Only Podium Column Chart -->
+          <article class="sota-panel" data-glass-surface data-specular>
+            <div class="sota-head">
+              <div class="sota-head-copy">
+                <div class="panel-title-row">
+                  <h3>Agent Architecture Leaderboard</h3>
+                  <span class="panel-tag">RoboLab-120</span>
+                </div>
+              </div>
+              <span class="panel-tag">Agentic Only</span>
+            </div>
+
+            <div class="agent-chart-wrap" role="img" aria-label="RoboLab-120 agent comparison: RoboHarness leads at 87.2% ahead of AMP1, Embo-Harness, Astranomy, SenseNova, and VoLo">
+              <div class="agent-chart-plot">
+                <div class="agent-y-axis" aria-hidden="true">
+                  <span>100%</span>
+                  <span>75%</span>
+                  <span>50%</span>
+                  <span>25%</span>
+                  <span>0%</span>
+                </div>
+                <div class="agent-cols-stage">
+                  <div class="agent-gridlines" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="agent-cols" style="--cols: 7">
+                    <div class="agent-col is-ours-primary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 87.2%">
+                          <span class="agent-col-crown">#1 Agent</span>
+                          <span class="agent-col-val">87.2%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">RoboHarness<sup>‡</sup></span>
+                        <span class="agent-col-sub">Pure Coder</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 85.6%">
+                          <span class="agent-col-val">85.6%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">AMP1</span>
+                        <span class="agent-col-sub">Gemini 4</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 83.3%">
+                          <span class="agent-col-val">83.3%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Embo-Harness</span>
+                        <span class="agent-col-sub">GPT-6 Astra</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 82.8%">
+                          <span class="agent-col-val">82.8%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">AMP1</span>
+                        <span class="agent-col-sub">Opus 5.5</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 74.8%">
+                          <span class="agent-col-val">74.8%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Astranomy</span>
+                        <span class="agent-col-sub">GPT-6 Astra</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 57.1%">
+                          <span class="agent-col-val">57.1%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">SenseNova</span>
+                        <span class="agent-col-sub">RoboRSI</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 28.2%">
+                          <span class="agent-col-val">28.2%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">VoLo</span>
+                        <span class="agent-col-sub">Agentic</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="agent-edge-strip">
+                <span class="agent-edge-pill"><strong>+3.9pt</strong> vs Embo-Harness</span>
+                <span class="agent-edge-pill is-teal"><strong>+12.4pt</strong> vs Astranomy</span>
+                <span class="agent-edge-pill is-green"><strong>+30.1pt</strong> vs SenseNova</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Card: Difficulty Tiers & Stability -->
+          <article class="verify-panel pending-panel" data-glass-surface data-specular>
+            <div class="verify-head">
+              <div class="verify-head-copy">
+                <div class="panel-title-row">
+                  <h3>Tiers &amp; Consistency</h3>
+                  <span class="panel-tag">600 eps</span>
+                </div>
+              </div>
+              <div class="verify-inline-legend" aria-label="Legend: SR and Subtask Score">
+                <span><i class="v-dot is-vla"></i>SR</span>
+                <span><i class="v-dot is-novla"></i>Subtask</span>
+              </div>
+            </div>
+
+            <div class="robolab-tier-slots">
+              <div class="verify-group">
+                <div class="tier-slot-head">
+                  <span class="verify-group-label">Simple · 64</span>
+                  <span class="tier-slot-meta">
+                    <span class="tier-slot-ep">281 / 320 · <em class="tier-delta-pill">+29.4pt</em></span>
+                    <a class="verify-vid-link" href="benchmarks-en.html?bench=robolab&amp;item=rl-deb254-pick-orange" title="Play Simple rollout">▶ Clip</a>
+                  </span>
+                </div>
+                <div class="verify-group-rows">
+                  <div class="verify-bar-row is-pi05">
+                    <span class="verify-bar-tag">SR</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 87.8%"></div></div>
+                    <span class="verify-bar-value">87.8%</span>
+                  </div>
+                  <div class="verify-bar-row is-novla">
+                    <span class="verify-bar-tag">Subtask</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 89.2%"></div></div>
+                    <span class="verify-bar-value">89.2%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="verify-group">
+                <div class="tier-slot-head">
+                  <span class="verify-group-label">Moderate · 39</span>
+                  <span class="tier-slot-meta">
+                    <span class="tier-slot-ep">170 / 195 · <em class="tier-delta-pill">+31.2pt</em></span>
+                    <a class="verify-vid-link" href="benchmarks-en.html?bench=robolab&amp;item=rl-deb254-reorient-mugs" title="Play Moderate rollout">▶ Clip</a>
+                  </span>
+                </div>
+                <div class="verify-group-rows">
+                  <div class="verify-bar-row is-pi05">
+                    <span class="verify-bar-tag">SR</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 87.2%"></div></div>
+                    <span class="verify-bar-value">87.2%</span>
+                  </div>
+                  <div class="verify-bar-row is-novla">
+                    <span class="verify-bar-tag">Subtask</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 91.3%"></div></div>
+                    <span class="verify-bar-value">91.3%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="verify-group">
+                <div class="tier-slot-head">
+                  <span class="verify-group-label">Complex · 17</span>
+                  <span class="tier-slot-meta">
+                    <span class="tier-slot-ep">72 / 85 · <em class="tier-delta-pill">+32.9pt</em></span>
+                    <a class="verify-vid-link" href="benchmarks-en.html?bench=robolab&amp;item=rl-deb254-cubes-in-bin" title="Play Complex rollout">▶ Clip</a>
+                  </span>
+                </div>
+                <div class="verify-group-rows">
+                  <div class="verify-bar-row is-pi05">
+                    <span class="verify-bar-tag">SR</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 84.7%"></div></div>
+                    <span class="verify-bar-value">84.7%</span>
+                  </div>
+                  <div class="verify-bar-row is-novla">
+                    <span class="verify-bar-tag">Subtask</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 95.9%"></div></div>
+                    <span class="verify-bar-value">95.9%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="robolab-compact-stats">
+              <div class="rl-stat-box">
+                <div class="rl-stat-head"><span>Episode Stability</span><span>ep 0–4</span></div>
+                <div class="rl-ep-pills">
+                  <div class="rl-ep-pill"><span>ep0</span><strong>85.8</strong></div>
+                  <div class="rl-ep-pill"><span>ep1</span><strong>90.0</strong></div>
+                  <div class="rl-ep-pill"><span>ep2</span><strong>85.0</strong></div>
+                  <div class="rl-ep-pill"><span>ep3</span><strong>88.3</strong></div>
+                  <div class="rl-ep-pill"><span>ep4</span><strong>86.7</strong></div>
+                </div>
+              </div>
+              <div class="rl-stat-box">
+                <div class="rl-stat-head"><span>120-Task Spread</span><span>5 eps/task</span></div>
+                <div class="rl-dist-bar" role="img" aria-label="89 tasks at 5/5, 26 tasks at 1-4/5, 5 tasks at 0/5">
+                  <span class="rl-dist-seg is-full" style="width: 74.2%"></span>
+                  <span class="rl-dist-seg is-part" style="width: 21.6%"></span>
+                  <span class="rl-dist-seg is-zero" style="width: 4.2%"></span>
+                </div>
+                <div class="rl-dist-legend">
+                  <span>89 <em>5/5</em></span>
+                  <span>26 <em>1–4/5</em></span>
+                  <span>5 <em>0/5</em></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bento Row 2: 12 Skill Attributes -->
+        <article class="sota-panel pending-panel robolab-attr-panel" data-glass-surface data-specular>
+          <div class="sota-head">
+            <div class="sota-head-copy">
+              <div class="panel-title-row">
+                <h3>12 Skill Attributes</h3>
+                <span class="panel-tag">80.7% – 100.0% · All &gt;80%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="attr-bars" role="img" aria-label="RoboLab-120 success rates across 12 skill attributes">
+            <div class="attr-row is-high" title="Counting: 35/35 (+17.1pt)">
+              <span class="attr-label">Counting</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 100.0%"></div></div>
+              <span class="attr-val">100.0%</span>
+            </div>
+            <div class="attr-row is-high" title="Conjunction: 39/40 (+7.5pt)">
+              <span class="attr-label">Conjunction</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 97.5%"></div></div>
+              <span class="attr-val">97.5%</span>
+            </div>
+            <div class="attr-row is-high" title="Size: 29/30 (+20.0pt)">
+              <span class="attr-label">Size</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 96.7%"></div></div>
+              <span class="attr-val">96.7%</span>
+            </div>
+            <div class="attr-row is-high" title="Stacking: 29/30 (+13.9pt)">
+              <span class="attr-label">Stacking</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 96.7%"></div></div>
+              <span class="attr-val">96.7%</span>
+            </div>
+            <div class="attr-row is-high" title="Affordance: 56/60 (+41.6pt)">
+              <span class="attr-label">Affordance</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 93.3%"></div></div>
+              <span class="attr-val">93.3%</span>
+            </div>
+            <div class="attr-row is-mid" title="Sorting: 52/60 (+31.7pt)">
+              <span class="attr-label">Sorting</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 86.7%"></div></div>
+              <span class="attr-val">86.7%</span>
+            </div>
+            <div class="attr-row is-mid" title="Untagged: 13/15 (+6.7pt)">
+              <span class="attr-label">Untagged</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 86.7%"></div></div>
+              <span class="attr-val">86.7%</span>
+            </div>
+            <div class="attr-row is-mid" title="Vague: 30/35 (+41.6pt)">
+              <span class="attr-label">Vague</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 85.7%"></div></div>
+              <span class="attr-val">85.7%</span>
+            </div>
+            <div class="attr-row is-mid" title="Semantics: 252/300 (+33.8pt)">
+              <span class="attr-label">Semantics</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 84.0%"></div></div>
+              <span class="attr-val">84.0%</span>
+            </div>
+            <div class="attr-row is-mid" title="Color: 109/130 (+46.6pt)">
+              <span class="attr-label">Color</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 83.8%"></div></div>
+              <span class="attr-val">83.8%</span>
+            </div>
+            <div class="attr-row is-mid" title="Reorientation: 25/30 (+40.0pt)">
+              <span class="attr-label">Reorientation</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 83.3%"></div></div>
+              <span class="attr-val">83.3%</span>
+            </div>
+            <div class="attr-row is-mid" title="Spatial: 117/145 (+33.1pt)">
+              <span class="attr-label">Spatial</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 80.7%"></div></div>
+              <span class="attr-val">80.7%</span>
+            </div>
+          </div>
+
+          <div class="attr-foot-bar">
+            <div class="attr-chip-group">
+              <span class="attr-stat-chip">Failed <strong>77 / 600</strong></span>
+              <span class="attr-stat-chip">67 Step-Limit · 10 Timeout</span>
+              <span class="attr-stat-chip is-good"><strong>0</strong> Early-Stop · <strong>0</strong> False-Pos</span>
+            </div>
+            <a class="portal-enter-link" href="benchmarks-en.html?bench=robolab">Browse 18 Rollouts →</a>
+          </div>
+        </article>
+
+        <details class="pane-protocol-note">
+          <summary>Protocol &amp; Footnotes (<sup>‡</sup> deb254ed 600 eps · Reference Batches)</summary>
+          <p><sup>‡</sup> <code>RLB-formal-deb254ed-120x5</code> (frozen <code>main deb254ed</code>) evaluates 120 × 5 = 600/600 valid original-layout episodes (<code>seed 0</code>, 0 unresolved tech errors) using <code>gpt-6.3-astra</code> pure geometric CodeCell (zero VLA / zero task guides) at 15 Hz pose-IK (95% CI 84.3–89.6%). Published agent references typically run 10 eps/task (live leaderboard #1 also includes <code>silos-0</code> at 89.2%); prior <code>EXP-0131</code> scored 56.7%.</p>
+        </details>
+      </div>
+
+      <!-- Benchmark Pane 3: RoboDojo -->
+      <div class="results-pane" data-results-pane="robodojo" hidden>
+        <div class="results-spotlight" aria-label="RoboDojo mechanism highlights">
+          <div class="spotlight-hero" data-specular>
+            <div class="spotlight-hero-top">
+              <span class="spotlight-rank-pill">Bimanual Breakthrough</span>
+              <span class="spotlight-hero-label">Pure Coder · Zero GT</span>
+            </div>
+            <div class="spotlight-hero-main">
+              <strong class="spotlight-hero-val">2<small> / 2</small></strong>
+              <span class="spotlight-delta-tag">vs 0 / 4 Prior</span>
+            </div>
+            <span class="spotlight-hero-sub">Zero-VLA precision tube &amp; plug insertion from public RGB-D</span>
+          </div>
+          <div class="res-kpi-card is-peak" data-glass-surface>
+            <span class="res-kpi-eyebrow">Close-Up Fit</span>
+            <strong class="res-kpi-val">1–2<small> mm</small></strong>
+            <span class="res-kpi-sub">Public RGB-D · 13.3mm pitch</span>
+          </div>
+          <div class="res-kpi-card is-speed" data-glass-surface>
+            <span class="res-kpi-eyebrow">Dream Action</span>
+            <strong class="res-kpi-val">T8</strong>
+            <span class="res-kpi-sub">52 turns earlier vs T60</span>
+          </div>
+          <div class="res-kpi-card is-novla" data-glass-surface>
+            <span class="res-kpi-eyebrow">VLA Chunk Cut</span>
+            <strong class="res-kpi-val">75<small>%</small></strong>
+            <span class="res-kpi-sub">12 / 16 cut @ Tick 4</span>
+          </div>
+        </div>
+
+        <div class="results-bento-top">
+          <!-- Left Card: Compact Mechanism Verification Table -->
+          <article class="sota-panel pending-panel" data-glass-surface data-specular>
+            <div class="sota-head">
+              <div class="sota-head-copy">
+                <div class="panel-title-row">
+                  <h3>Bimanual Diagnostics</h3>
+                  <span class="panel-tag">Dev Split</span>
+                </div>
+              </div>
+              <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo">6 Rollouts →</a>
+            </div>
+
+            <div class="bench-table-wrap">
+              <table class="bench-matrix-table" aria-label="RoboDojo bimanual mechanism diagnostics table">
+                <thead>
+                  <tr>
+                    <th scope="col">Mechanism</th>
+                    <th scope="col">Tier</th>
+                    <th scope="col">Result</th>
+                    <th scope="col">Baseline</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="suite-name">Active Close-Up Fit</span><span class="suite-sub">cell_obs</span></td>
+                    <td><span class="diag-pillar is-c1">C1</span></td>
+                    <td class="cell-best">1–2 mm</td>
+                    <td class="mech-ctx">13.3 mm slot pitch</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">3D Probe + Reuse</span><span class="suite-sub">probe_grasp</span></td>
+                    <td><span class="diag-pillar is-c1">C1</span></td>
+                    <td class="cell-best">117.3 mm / 100</td>
+                    <td class="mech-ctx">home 14 → 6</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Chain Preview</span><span class="suite-sub">dream_moves</span></td>
+                    <td><span class="diag-pillar is-c2">C2</span></td>
+                    <td class="cell-best">Turn 8</td>
+                    <td class="mech-ctx">Single-point Turn 60</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">L1–L4 Batch Search</span><span class="suite-sub">Pure Coder</span></td>
+                    <td><span class="diag-pillar is-c2">C2</span></td>
+                    <td class="cell-best">2 / 2</td>
+                    <td class="mech-ctx">Prior 0 / 4</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Subgoal Handoff</span><span class="suite-sub">handoff</span></td>
+                    <td><span class="diag-pillar is-c2">C2</span></td>
+                    <td class="cell-best">0 rej / 6 replan</td>
+                    <td class="mech-ctx">n=3 paired (1/3 vs 0/3)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">VLA-Coder Mixer</span><span class="suite-sub">WALL-X</span></td>
+                    <td><span class="diag-pillar is-c3">C3</span></td>
+                    <td class="cell-best">Tick 4 Cut</td>
+                    <td class="mech-ctx">12 / 16 tail discarded</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Right Card: Clean Formal Eval Protocol -->
+          <article class="verify-panel pending-panel" data-glass-surface data-specular>
+            <div class="verify-head">
+              <div class="verify-head-copy">
+                <div class="panel-title-row">
+                  <h3>Agent Track Formal Protocol</h3>
+                  <span class="panel-tag">1,800 eps</span>
+                </div>
+              </div>
+              <span class="pending-chip">Pending</span>
+            </div>
+
+            <div class="dojo-dim-grid">
+              <div class="dojo-dim-tile">
+                <div class="dojo-dim-head"><strong>Generalization</strong><span>25%</span></div>
+                <span class="dojo-dim-val">SR / Score —</span>
+              </div>
+              <div class="dojo-dim-tile">
+                <div class="dojo-dim-head"><strong>Precision</strong><span>25%</span></div>
+                <span class="dojo-dim-val">SR / Score —</span>
+              </div>
+              <div class="dojo-dim-tile">
+                <div class="dojo-dim-head"><strong>Long-Horizon</strong><span>25%</span></div>
+                <span class="dojo-dim-val">SR / Score —</span>
+              </div>
+              <div class="dojo-dim-tile">
+                <div class="dojo-dim-head"><strong>Memory</strong><span>25%</span></div>
+                <span class="dojo-dim-val">SR / Score —</span>
+              </div>
+            </div>
+
+            <div class="dojo-proto-strip">
+              <div class="dojo-proto-cell"><span>Scope</span><strong>42 Standard Tasks · Open Separate</strong></div>
+              <div class="dojo-proto-cell"><span>Input</span><strong>Bimanual X5 · Public RGB-D</strong></div>
+              <div class="dojo-proto-cell"><span>Split</span><strong>seed 0 Internal · seed 3 Official</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <details class="pane-protocol-note">
+          <summary>Protocol &amp; Footnotes (Dev Diagnostics · 1,800-ep Agent Track)</summary>
+          <p>The left table summarizes controlled dev-split diagnostics on bimanual X5 using public RGB-D only (separate from the formal leaderboard). Formal evaluation covers 42 standard tasks (excluding <code>_random</code> variants) across 1,800 native-layout episodes with a single frozen system and empty episodic memory, reporting equal-weight 4-dim <code>Avg. (w/o Open)</code> and native 0–100 Score.</p>
+        </details>
+      </div>
+          </div>
+    </section>
+
+    <!-- Page 5: Multi-Benchmark Simulation Rollout Portal -->
+    <section class="section portal-section" id="benchmarks" aria-labelledby="benchmarks-title">
+      <div class="wrap">
+      <span id="cases" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="coder-vla-comparison" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="handoff-demo" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="coder-demo" class="mech-anchor-alias" aria-hidden="true"></span>
+
+      <div class="cases-header" data-reveal>
+        <div class="cases-header-copy">
+          <span class="arch-eyebrow-pill">Rollout Library</span>
+          <h2 id="benchmarks-title">Multi-Benchmark Simulation Rollouts</h2>
+        </div>
+
+        <a class="ios-btn ios-btn-primary portal-all-btn" href="benchmarks-en.html" data-specular>
+          <span>All Rollout Videos</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 8h9m-4-4 4 4-4 4"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="bench-portal-grid" data-reveal data-reveal-delay="1">
+        <!-- Portal Card 1: RoboDojo -->
+        <article class="bench-portal-card portal-robodojo" data-glass-surface data-specular>
+          <div class="portal-card-head">
+            <div class="portal-brand">
+              <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
+              <h3>RoboDojo</h3>
+            </div>
+            <span class="portal-scale-pill">42 tasks · 1,800 eps</span>
+          </div>
+
+          <p class="portal-desc">Zero-shot bimanual benchmark (Bimanual X5 · SAM3 + CodeCell / WALL-X) spanning Generalization, Precision, Long-Horizon, and Memory.</p>
+
+          <div class="portal-chips" aria-hidden="true">
+            <span>Generalization</span>
+            <span>Precision</span>
+            <span>Long-Horizon</span>
+            <span>Memory</span>
+          </div>
+
+          <div class="portal-thumbs" aria-label="Featured RoboDojo rollouts">
+            <a class="portal-thumb" href="benchmarks-en.html?bench=robodojo&amp;item=rd-mugs-ablation" title="Hang Mugs ablation">
+              <img src="assets/videos/coder-compare-vla.jpg" alt="Hang Mugs ablation preview" loading="lazy">
+              <span>Hang Mugs</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks-en.html?bench=robodojo&amp;item=rd-insert-tubes" title="Insert Tubes rollout">
+              <img src="assets/videos/hero/robodojo-insert-tubes.jpg" alt="Insert Tubes preview" loading="lazy">
+              <span>Insert Tubes</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks-en.html?bench=robodojo&amp;item=rd-arrange-numbers" title="Arrange Numbers rollout">
+              <img src="assets/videos/hero/robodojo-arrange-numbers.jpg" alt="Arrange Numbers preview" loading="lazy">
+              <span>Numbers</span>
+            </a>
+          </div>
+
+          <div class="portal-card-foot">
+            <span class="portal-meta">6 rollouts · 3 mechanism ablations</span>
+            <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo">Explore RoboDojo →</a>
+          </div>
+        </article>
+
+        <!-- Portal Card 2: RoboLab -->
+        <article class="bench-portal-card portal-robolab" data-glass-surface data-specular>
+          <div class="portal-card-head">
+            <div class="portal-brand">
+              <i class="tile-dot dot-robolab" aria-hidden="true"></i>
+              <h3>RoboLab</h3>
+            </div>
+            <span class="portal-scale-pill">120 tasks · 600 eps</span>
+          </div>
+
+          <p class="portal-desc">Photorealistic Isaac Sim 5.1 tabletop suite (DROID Franka + 2F-85 · Pure Coder 87.2%), featuring 10 dual-camera rollouts and cross-version progression.</p>
+
+          <div class="portal-chips" aria-hidden="true">
+            <span>Simple · 64</span>
+            <span>Moderate · 39</span>
+            <span>Complex · 17</span>
+          </div>
+
+          <div class="portal-thumbs is-wide" aria-label="Featured RoboLab rollouts">
+            <a class="portal-thumb" href="benchmarks-en.html?bench=robolab&amp;item=rl-deb254-reorient-mugs" title="Reorient White Mugs latest dual-camera rollout">
+              <img src="assets/videos/robolab/deb254-reorient-mugs.jpg" alt="Reorient White Mugs preview" loading="lazy">
+              <span>Reorient Mugs</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks-en.html?bench=robolab&amp;item=rl-deb254-fruits-plate3" title="3 Fruits to Plate latest dual-camera rollout">
+              <img src="assets/videos/robolab/deb254-fruits-plate3.jpg" alt="3 Fruits to Plate preview" loading="lazy">
+              <span>3 Fruits Plate</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks-en.html?bench=robolab&amp;item=rl-deb254-cubes-in-bin" title="Sort Rubik's Cubes to Bin latest dual-camera rollout">
+              <img src="assets/videos/robolab/deb254-cubes-in-bin.jpg" alt="Sort Rubik's Cubes to Bin preview" loading="lazy">
+              <span>Sort Cubes</span>
+            </a>
+          </div>
+
+          <div class="portal-card-foot">
+            <span class="portal-meta">18 rollouts · 87.2% formal</span>
+            <a class="portal-enter-link" href="benchmarks-en.html?bench=robolab">Explore RoboLab →</a>
+          </div>
+        </article>
+
+        <!-- Portal Card 3: LIBERO-Pro -->
+        <article class="bench-portal-card portal-libero" data-glass-surface data-specular>
+          <div class="portal-card-head">
+            <div class="portal-brand">
+              <i class="tile-dot dot-libero" aria-hidden="true"></i>
+              <h3>LIBERO-Pro</h3>
+            </div>
+            <span class="portal-scale-pill">8 Suites · 1,600 eps</span>
+          </div>
+
+          <p class="portal-desc">Four task families under T &amp; S perturbations, featuring zero-shot successes and failure diagnoses.</p>
+
+          <div class="portal-chips" aria-hidden="true">
+            <span>Spatial</span>
+            <span>Object</span>
+            <span>Goal</span>
+            <span>Long (10)</span>
+          </div>
+
+          <div class="portal-thumbs" aria-label="Featured LIBERO-Pro rollouts">
+            <a class="portal-thumb" href="benchmarks-en.html?bench=libero&amp;item=lib-pro-spatial-swap" title="View Spatial-Swap zero-shot success rollout">
+              <img src="assets/videos/libero-pro/pro-spatial-swap.jpg" alt="Spatial-Swap center bowl to plate preview" loading="lazy">
+              <span>Spatial-Swap</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks-en.html?bench=libero&amp;item=lib-pro-object-task" title="View Object-Task orange juice to basket rollout">
+              <img src="assets/videos/libero-pro/pro-object-task.jpg" alt="Object-Task orange juice to basket preview" loading="lazy">
+              <span>Object-Task</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks-en.html?bench=libero&amp;item=lib-pro-goal-swap" title="View Goal-Swap wine bottle onto rack rollout">
+              <img src="assets/videos/libero-pro/pro-goal-swap.jpg" alt="Goal-Swap wine bottle onto rack preview" loading="lazy">
+              <span>Goal-Swap</span>
+            </a>
+          </div>
+
+          <div class="portal-card-foot">
+            <span class="portal-meta">24 rollouts · 8 suites × 3 · 94.8%</span>
+            <a class="portal-enter-link" href="benchmarks-en.html?bench=libero">Explore LIBERO-Pro →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Direct Mechanism Ablation Shortcuts -->
+      <div class="portal-ablation-bar" data-glass-surface data-reveal data-reveal-delay="2">
+        <span class="ablation-bar-label">Ablations:</span>
+        <div class="ablation-bar-links">
+          <a href="benchmarks-en.html?bench=robodojo&amp;item=rd-mugs-ablation">Hang Mugs · Mixer vs No VLA →</a>
+          <a href="benchmarks-en.html?bench=robodojo&amp;item=rd-plug-handoff">Plug · Subgoal Handoff Clearance →</a>
+          <a href="benchmarks-en.html?bench=robodojo&amp;item=rd-eggs-recovery">Eggs · Mirrored Layout Recovery →</a>
+        </div>
+      </div>
+          </div>
+    </section>
+
+    <!-- Page 6: Paper, Abstract & BibTeX (#paper — Matching STEPS #paper) -->
+    <section class="section abstract-section" id="paper" aria-labelledby="paper-title">
+      <div class="wrap" data-reveal>
+        <p class="ed-eyebrow">Abstract</p>
+        <h2 id="paper-title">A verifiable execution harness for zero-shot manipulation.</h2>
+        <blockquote>
+          Zero-shot robotic manipulation requires uniting visuomotor contact control with geometric reasoning, yet chunked Vision-Language-Action (VLA) policies lack verifiable stop boundaries while LLM planners miss downstream clearance and kinematic locks. We present <strong>RoboHarness</strong>, a verifiable execution harness combining: (1) a public-observation Code-Cell runtime with RGB-D grasp probing and atomic actuation locks; (2) pre-contact verification via backward clearance propagation (<em>Subgoal Handoff</em>) and CPU kinematic simulation (<em>Dream Action</em>); and (3) tick-level <em>VLA-Coder</em> interleaving that truncates uncommitted chunk tails upon grasp confirmation. As a single frozen zero-shot system without task-specific guides or demonstrations, RoboHarness reaches <strong>94.8%</strong> with π<sub>0.5</sub> and <strong>92.4%</strong> without VLA on LIBERO-Pro (8 suites, 1,600 episodes), <strong>87.2%</strong> without VLA on formal RoboLab-120 (120 tasks, 600 episodes), and validates 1–2 mm grounding and early chunk truncation on bimanual RoboDojo.
+        </blockquote>
+
+        <pre class="ed-bibtex" id="bibtex"><button class="ed-bibtex-copy" id="bibtex-copy" type="button">Copy</button>@article{qian2026roboharness,
+  title   = {RoboHarness: A Verifiable Execution Harness for Zero-Shot Robotic Manipulation},
+  author  = {Ryan Qian and Jincheng Tian and Yuhao Lu and Jiongxu Chen and Zikang Chen and Chengzhi Zhao and Zihao Liu and Zhennan Wang and Sheng Wang and Lin Shao},
+  year    = {2026},
+  url     = {https://github.com/Ryanrenqian/harnessAgent}
+}</pre>
+
+        <div class="ed-resource-list">
+          <a href="https://github.com/Ryanrenqian/harnessAgent/blob/main/paper/main.pdf" target="_blank" rel="noopener noreferrer">
+            <span>PAPER PDF</span>
+            <strong>Read the full paper (PDF) ↗</strong>
+          </a>
+          <a href="https://github.com/Ryanrenqian/harnessAgent" target="_blank" rel="noopener noreferrer">
+            <span>CODE &amp; HARNESS</span>
+            <strong>GitHub repository ↗</strong>
+          </a>
+          <a href="benchmarks-en.html">
+            <span>ROLLOUT LIBRARY</span>
+            <strong>Explore 48 simulation rollouts →</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>RoboHa<span class="wordmark-r">r</span>ness</strong>
+        <span>· Verifiable execution harness for zero-shot robotic manipulation</span>
+      </div>
+      <a class="footer-top-link" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <a class="floating-top-pill" href="#top" aria-label="Back to top" data-glass-surface data-specular data-floating-top>
+    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 12.5v-9M4 7.5 8 3.5l4 4"/>
+    </svg>
+    <span>Top</span>
+  </a>
+</body>
+</html>

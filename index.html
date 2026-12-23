@@ -1,0 +1,1843 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="RoboHarness 是面向零样本机器人操作的可验证执行框架，提供动作链预演、依据回执交接 Coder 与 VLA，以及可回放的执行轨迹。">
+  <meta name="theme-color" content="#f5f8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08130f" media="(prefers-color-scheme: dark)">
+  <title>RoboHarness: A Verifiable Execution Harness for Zero-Shot Robotic Manipulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/mark.svg?v=20261223a" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223a">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223a">
+  <script type="module" src="demos.js?v=20261223a"></script>
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scroll-edge-mask" aria-hidden="true"></div>
+
+  <div class="progress" id="progress"></div>
+
+  <header class="ed-nav masthead" id="top">
+    <div class="wrap-wide">
+      <a class="ed-wordmark" href="#top" aria-current="page">
+        <span class="ed-brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span lang="en">RoboHa<span class="wordmark-r">r</span>ness</span>
+      </a>
+      <nav class="ed-nav-links" aria-label="项目页目录" data-segmented-nav>
+        <a href="#harness-agent" class="is-active" data-section-link="harness-agent">概览</a>
+        <a href="#architecture" data-section-link="architecture">架构</a>
+        <a href="#mechanisms" data-section-link="mechanisms">核心机制</a>
+        <a href="#results" data-section-link="results">实验结果</a>
+        <a href="#benchmarks" data-section-link="benchmarks">仿真视频</a>
+        <a class="ed-nav-cta" href="#paper" data-section-link="paper">论文</a>
+        <a href="https://github.com/Ryanrenqian/harnessAgent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="ed-nav-lang" href="index-en.html" data-lang-switch="en" title="Switch to English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-lead project-lead-fullbleed" id="harness-agent" aria-labelledby="project-title" data-mosaic-stage>
+      <div class="hero-video-wall" id="hero-simulations" data-hero-mosaic aria-hidden="true">
+        <div class="mosaic-tile" data-platform="robodojo" data-slot="robodojo-hang-mugs">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robodojo-hang-mugs.jpg">
+            <source src="assets/videos/hero/robodojo-hang-mugs.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">挂杯子</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robolab" data-slot="robolab-block-stacking">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robolab-block-stacking.jpg">
+            <source src="assets/videos/hero/robolab-block-stacking.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">按序叠积木</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="libero" data-slot="libero-task4-mugs-plates">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/libero-task4-mugs-plates.jpg">
+            <source src="assets/videos/hero/libero-task4-mugs-plates.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">双杯分盘</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robolab" data-slot="robolab-reorient-jug">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robolab-reorient-jug.jpg">
+            <source src="assets/videos/hero/robolab-reorient-jug.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">翻转水壶</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="libero" data-slot="libero-task7">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/libero-task7.jpg">
+            <source src="assets/videos/hero/libero-task7.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">番茄酱瓶与奶酪入篮</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robodojo" data-slot="robodojo-insert-tubes">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robodojo-insert-tubes.jpg">
+            <source src="assets/videos/hero/robodojo-insert-tubes.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">插试管</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="libero" data-slot="libero-task0-basket">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/libero-task0-basket.jpg">
+            <source src="assets/videos/hero/libero-task0-basket.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">番茄酱罐与奶酪入篮</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robodojo" data-slot="robodojo-arrange-numbers">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robodojo-arrange-numbers.jpg">
+            <source src="assets/videos/hero/robodojo-arrange-numbers.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">排数字</span>
+        </div>
+
+        <div class="mosaic-tile" data-platform="robolab" data-slot="robolab-fruits-plate">
+          <video muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/videos/hero/robolab-fruits-plate.jpg">
+            <source src="assets/videos/hero/robolab-fruits-plate.mp4" type="video/mp4">
+          </video>
+          <span class="sr-only">水果装盘</span>
+        </div>
+      </div>
+
+      <div class="hero-video-veil" aria-hidden="true"></div>
+
+      <div class="wrap hero-overlay">
+        <div class="hero-center" data-reveal>
+          <p class="hero-eyebrow" lang="en">Zero-Shot Manipulation · Verifiable Execution Harness</p>
+          <h1 class="hero-title" id="project-title" lang="en">
+            <span class="hero-wordmark">RoboHa<span class="wordmark-r">r</span>ness<span class="sr-only">:</span></span>
+            <span class="hero-subtitle">A Verifiable Execution Harness for Zero-Shot Robotic Manipulation</span>
+          </h1>
+          <p class="lead-desc">面向零样本机器人操作的可验证执行框架：执行前以 3D 抓取探针与运动学预演排除碰撞与锁死，执行中依据公开回执驱动纯几何或 VLA-Coder 协同，执行后沉淀可回放轨迹。</p>
+
+          <div class="hero-authors" aria-label="论文作者">
+            <p class="hero-authors-names" lang="en">Ryan Qian<sup>*</sup>, Jincheng Tian<sup>*</sup>, Yuhao Lu, Jiongxu Chen, Zikang Chen, Chengzhi Zhao, Zihao Liu, Zhennan Wang, Sheng Wang<sup>†</sup>, Lin Shao<sup>†</sup></p>
+            <p class="hero-authors-meta">* 共同一作 · † 通讯作者</p>
+          </div>
+
+          <div class="lead-actions">
+            <a class="ios-btn ios-btn-primary" href="#results">
+              <span>查看实验结果</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9m-4-4 4 4-4 4"/>
+              </svg>
+            </a>
+            <a class="ios-btn ios-btn-glass" href="#paper">
+              <span>论文与引用</span>
+            </a>
+            <a class="ios-btn ios-btn-glass" href="#benchmarks">
+              <span>浏览 48 组录像</span>
+            </a>
+            <a class="ios-btn ios-btn-glass" href="#architecture">
+              <span>系统架构</span>
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="核心评测成果概览">
+            <div><strong>94.8<em>%</em></strong><span>LIBERO-Pro · #1 Agent</span></div>
+            <div><strong>87.2<em>%</em></strong><span>RoboLab-120 · 纯代码零 VLA</span></div>
+            <div><strong>100<em>%</em></strong><span>Spatial &amp; Object 满分</span></div>
+            <div><strong>48</strong><span>多基准仿真录像</span></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#architecture">Scroll</a>
+
+      <div class="hero-dock">
+        <div class="mosaic-platform-bar" data-glass-surface role="group" aria-label="按仿真平台突出播放录像">
+          <button type="button" class="platform-pill" data-platform-filter="robodojo" aria-pressed="false" aria-controls="hero-simulations">
+            <i class="tile-dot dot-robodojo" aria-hidden="true"></i>RoboDojo
+          </button>
+          <button type="button" class="platform-pill" data-platform-filter="robolab" aria-pressed="false" aria-controls="hero-simulations">
+            <i class="tile-dot dot-robolab" aria-hidden="true"></i>RoboLab
+          </button>
+          <button type="button" class="platform-pill" data-platform-filter="libero" aria-pressed="false" aria-controls="hero-simulations">
+            <i class="tile-dot dot-libero" aria-hidden="true"></i>LIBERO-Pro
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Interactive System Architecture Workbench (Plan 1) -->
+    <section class="section arch-section" id="architecture" aria-labelledby="architecture-title" data-arch-workbench data-arch-mode="mixer">
+      <div class="wrap">
+      <div class="arch-header" data-reveal>
+        <div class="arch-header-copy">
+          <span class="arch-eyebrow-pill" lang="en">Architecture</span>
+          <h2 id="architecture-title">VLA 与 Coder 分段协同架构</h2>
+        </div>
+
+        <div class="arch-mode-bar" data-glass-surface data-specular role="tablist" aria-label="切换执行阶段" data-arch-tabs>
+          <span class="arch-mode-thumb" aria-hidden="true" data-arch-thumb></span>
+          <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-arch-mode-btn="handoff">
+            <span class="mode-dot dot-coder" aria-hidden="true"></span>
+            <span>预演约束</span>
+          </button>
+          <button type="button" class="arch-mode-btn is-active" role="tab" aria-selected="true" data-arch-mode-btn="mixer">
+            <span class="mode-dot dot-mixer" aria-hidden="true"></span>
+            <span>门控交接</span>
+          </button>
+          <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-arch-mode-btn="rsi">
+            <span class="mode-dot dot-rsi" aria-hidden="true"></span>
+            <span>蒸馏演进</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="arch-workbench" data-reveal data-reveal-delay="1">
+        <figure class="arch-diagram" aria-label="RoboHarness 系统架构拓扑" data-specular>
+          <figcaption class="arch-caption">
+            <span class="arch-caption-title">系统执行拓扑</span>
+            <div class="arch-legend" aria-hidden="true">
+              <span class="leg-item leg-down"><i></i>指令 / 约束</span>
+              <span class="leg-item leg-up"><i></i>回执证据</span>
+              <span class="leg-item leg-rsi"><i></i>轨迹反哺</span>
+            </div>
+          </figcaption>
+
+          <div class="arch-body">
+            <div class="arch-stack">
+              <!-- Tier 1: Brain -->
+              <button type="button" class="arch-tier arch-tier-brain" data-arch-node="brain" aria-pressed="false">
+                <div class="tier-bar">
+                  <span class="tier-idx">01</span>
+                  <span class="tier-label">大脑层 · Planner</span>
+                </div>
+                <div class="brain-row">
+                  <strong>基于公开观测与有界记忆编排分段代码</strong>
+                  <div class="brain-chips" aria-hidden="true">
+                    <span>任务分解</span>
+                    <span>代码复用</span>
+                    <span>落位复核</span>
+                  </div>
+                </div>
+              </button>
+
+              <!-- Dual-Channel Bus 1: Brain <-> Execution -->
+              <div class="arch-bus-row" data-flow="brain-exec" aria-hidden="true">
+                <div class="bus-lane bus-lane-down">
+                  <svg class="bus-svg" viewBox="0 0 18 32" width="18" height="32" fill="none">
+                    <path class="flow-rail" d="M9 0v27"/>
+                    <path class="flow-beam flow-beam-down" d="M9 0v27"/>
+                    <path class="flow-arrow" d="M4.5 22.5L9 28l4.5-5.5"/>
+                  </svg>
+                  <span class="bus-pill bus-pill-down">Python Cell 与目标锚点</span>
+                </div>
+                <div class="bus-lane bus-lane-up">
+                  <span class="bus-pill bus-pill-up">公开证据与执行回执</span>
+                  <svg class="bus-svg" viewBox="0 0 18 32" width="18" height="32" fill="none">
+                    <path class="flow-rail flow-rail-return" d="M9 32V5"/>
+                    <path class="flow-beam flow-beam-up" d="M9 32V5"/>
+                    <path class="flow-arrow flow-arrow-return" d="M4.5 9.5L9 4l4.5 5.5"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Tier 2: Dual-System Interleaved Execution -->
+              <div class="arch-tier arch-tier-exec" data-exec-group>
+                <div class="tier-bar">
+                  <span class="tier-idx">02</span>
+                  <span class="tier-label">双系统交叉层</span>
+                </div>
+
+                <div class="arch-exec-grid">
+                  <button type="button" class="arch-node arch-node-coder" data-arch-node="coder" aria-pressed="false">
+                    <div class="arch-node-head">
+                      <strong>Coder</strong>
+                      <span class="node-pill">System 2</span>
+                    </div>
+                    <p>3D 抓取探针、走廊避障与候选预演</p>
+                    <div class="node-chips" aria-hidden="true">
+                      <span>Grasp Probe</span>
+                      <span>Dream Action</span>
+                      <span>MoveTo v3</span>
+                    </div>
+                  </button>
+
+                  <div class="exec-collab-hub" aria-hidden="true">
+                    <span>⇄</span>
+                  </div>
+
+                  <button type="button" class="arch-node arch-node-vla" data-arch-node="vla" aria-pressed="false">
+                    <div class="arch-node-head">
+                      <strong>VLA</strong>
+                      <span class="node-pill node-pill-vla">System 1</span>
+                    </div>
+                    <p>多视角高频接触与动作块推理</p>
+                    <div class="node-chips" aria-hidden="true">
+                      <span>接触闭合</span>
+                      <span>动作块</span>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="mixer-pins" aria-hidden="true">
+                  <span class="mixer-pin"></span>
+                  <span class="mixer-pin"></span>
+                </div>
+
+                <button type="button" class="arch-bridge-btn" data-arch-node="mixer" aria-pressed="true">
+                  <div class="arch-bridge-head">
+                    <span class="mixer-title-wrap">
+                      <span class="mixer-hub-dot" aria-hidden="true"></span>
+                      <strong>VLA-Coder Mixer</strong>
+                    </span>
+                    <span class="bridge-gate-pill"><code>completed</code> ∧ <code>handoff_ready</code></span>
+                  </div>
+                  <p>在步边界截断未提交动作余量，继承实测夹爪状态交接控制权</p>
+                </button>
+              </div>
+
+              <!-- Dual-Channel Bus 2: Execution <-> Harness -->
+              <div class="arch-bus-row" data-flow="exec-harness" aria-hidden="true">
+                <div class="bus-lane bus-lane-down">
+                  <svg class="bus-svg" viewBox="0 0 18 32" width="18" height="32" fill="none">
+                    <path class="flow-rail" d="M9 0v27"/>
+                    <path class="flow-beam flow-beam-down delay" d="M9 0v27"/>
+                    <path class="flow-arrow" d="M4.5 22.5L9 28l4.5-5.5"/>
+                  </svg>
+                  <span class="bus-pill bus-pill-down">步级受控动作提交</span>
+                </div>
+                <div class="bus-lane bus-lane-up">
+                  <span class="bus-pill bus-pill-up">RGB-D 观测与位姿回执</span>
+                  <svg class="bus-svg" viewBox="0 0 18 32" width="18" height="32" fill="none">
+                    <path class="flow-rail flow-rail-return" d="M9 32V5"/>
+                    <path class="flow-beam flow-beam-up delay" d="M9 32V5"/>
+                    <path class="flow-arrow flow-arrow-return" d="M4.5 9.5L9 4l4.5 5.5"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Tier 3: Harness Infrastructure -->
+              <button type="button" class="arch-tier arch-tier-infra" data-arch-node="harness" aria-pressed="false">
+                <div class="tier-bar">
+                  <span class="tier-idx">03</span>
+                  <span class="tier-label">执行底座 · Harness</span>
+                </div>
+                <div class="arch-infra-grid">
+                  <span class="infra-box">
+                    <strong class="infra-head"><i class="infra-dot dot-down" aria-hidden="true"></i>运动门禁 · Actuation</strong>
+                    <small>原生步限 · 动作截断 · 双臂互斥</small>
+                  </span>
+                  <span class="infra-box">
+                    <strong class="infra-head"><i class="infra-dot dot-up" aria-hidden="true"></i>感知留存 · Trace</strong>
+                    <small>持物释物核验 · 快照 · 轨迹归档</small>
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Right Closed-Loop RSI Feedback Conduit -->
+            <button type="button" class="arch-rsi" data-arch-node="rsi" aria-pressed="false" aria-label="查看轨迹回流与演进">
+              <span class="rsi-conduit" aria-hidden="true">
+                <span class="rsi-spine-track"></span>
+                <span class="rsi-spine-beam"></span>
+              </span>
+
+              <span class="rsi-tap rsi-tap-top">
+                <i class="rsi-tap-line rsi-tap-in" aria-hidden="true"></i>
+                <span class="rsi-tap-tag">反哺大脑</span>
+              </span>
+
+              <span class="rsi-core-pill">
+                <strong>RSI 闭环</strong>
+              </span>
+
+              <span class="rsi-tap rsi-tap-mid">
+                <i class="rsi-tap-line rsi-tap-in" aria-hidden="true"></i>
+                <span class="rsi-tap-tag">蒸馏至 VLA</span>
+              </span>
+
+              <span class="rsi-tap rsi-tap-bot">
+                <i class="rsi-tap-line rsi-tap-out" aria-hidden="true"></i>
+                <span class="rsi-tap-tag">验证轨迹</span>
+              </span>
+            </button>
+          </div>
+        </figure>
+
+        <!-- Right Panel: Live Tick-Level Kinematic Sandbox -->
+        <aside class="arch-inspector" data-glass-surface data-specular aria-live="polite" data-arch-inspector>
+          <div class="inspector-head">
+            <div class="inspector-head-top">
+              <div class="inspector-title-row">
+                <span class="inspector-badge" data-inspector-badge>VLA-Coder Mixer</span>
+                <h3 class="inspector-title" data-inspector-title>步级证据门控与动作截断</h3>
+              </div>
+              <span class="inspector-sync-pill is-live" data-inspector-sync>
+                <span class="sync-dot" aria-hidden="true"></span>
+                <span data-sync-label>Mixer 门控</span>
+              </span>
+            </div>
+            <p class="inspector-summary" data-inspector-summary>逐帧核对目标抬升与夹爪闭合；达标当步截断 VLA 剩余动作块，由 MoveTo 保持夹持力接管越障。</p>
+          </div>
+
+          <!-- Interactive 3D MuJoCo-Style Kinematic & Action-Receipt Sandbox -->
+          <div class="inspector-sim" data-inspector-sim>
+            <div class="sim-top-bar">
+              <span class="sim-eyebrow" data-sim-eyebrow>桌面越障搬运</span>
+              <div class="sim-variant-switch" role="group" aria-label="切换对照条件" data-sim-variants>
+                <button type="button" class="media-switch-btn is-active" data-sim-variant="0" aria-pressed="true">有门控截断</button>
+                <button type="button" class="media-switch-btn" data-sim-variant="1" aria-pressed="false">抓空拦截</button>
+              </div>
+            </div>
+
+            <div class="sim-viewport" data-sim-viewport>
+              <canvas class="sim-canvas-3d" data-sim-stage aria-label="可拖拽旋转的 3D 机械臂运动学与架构联动仿真"></canvas>
+              <div class="sim-hud-badge" data-sim-hud-badge>VLA 预测 16 步 → 第 4 步达标截断 → MoveTo 接管</div>
+              <button type="button" class="sim-orbit-pill" data-sim-reset-cam title="拖拽旋转视角，点击复位">
+                <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 8a5 5 0 1 1-1.46-3.54M13 3.2v2.9h-2.9"/>
+                </svg>
+                <span>3D 视角</span>
+              </button>
+            </div>
+
+            <div class="sim-controls">
+              <button type="button" class="sim-play-btn" data-sim-play aria-label="暂停交互仿真">
+                <span class="sim-play-icon" aria-hidden="true"></span>
+              </button>
+              <label class="sr-only" for="arch-sim-progress">架构仿真进度</label>
+              <input id="arch-sim-progress" class="ios-range sim-range" type="range" min="0" max="100" step="0.2" value="0" data-sim-range>
+              <span class="sim-phase-tag" data-sim-phase>01 · 代码下发</span>
+            </div>
+
+            <div class="sim-telemetry" data-sim-telemetry aria-label="执行回执与 3D 运动学遥测">
+              <span class="tel-item"><span class="tel-k">EEF</span> <code data-tel-eef>(-0.06, 0.02, 0.24)</code></span>
+              <span class="tel-item"><span class="tel-k">IK</span> <code data-tel-q>q₀ 0° · q₁ 48° · q₂ -74°</code></span>
+              <span class="tel-item tel-receipt" data-tel-receipt-wrap><code data-tel-receipt>ticks: 4 · discarded: 12</code></span>
+            </div>
+          </div>
+
+          <div class="inspector-block">
+            <ol class="inspector-steps" data-inspector-steps>
+              <li>
+                <button type="button" class="step-btn is-current-step" data-step-index="0" data-step-node="brain">
+                  <span class="step-num">1</span>
+                  <span>下发同单元分段执行代码</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="step-btn" data-step-index="1" data-step-node="vla">
+                  <span class="step-num">2</span>
+                  <span>VLA 接触闭合，逐帧采样抬升</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="step-btn" data-step-index="2" data-step-node="mixer">
+                  <span class="step-num">3</span>
+                  <span>达标截断余量动作 <code>discarded:12</code></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="step-btn" data-step-index="3" data-step-node="coder">
+                  <span class="step-num">4</span>
+                  <span>继承夹爪开度，MoveTo 越障落位</span>
+                </button>
+              </li>
+            </ol>
+          </div>
+
+          <div class="inspector-bottom">
+            <p class="inspector-contract-inline">
+              <span data-contract-verify>消除未抓稳强行搬运与尾段动作过冲</span>
+              <span class="sr-only" data-contract-out>已确认夹爪命令、交接节点快照与完整执行轨迹</span>
+            </p>
+            <a class="inspector-link" href="benchmarks.html?bench=robodojo&amp;item=rd-mugs-ablation" data-inspector-link>
+              <span data-inspector-link-text>挂杯消融录像</span>
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9m-4-4 4 4-4 4"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+          </div>
+    </section>
+
+    <!-- Page 3: Core Mechanisms & Protocol Deep-Dive Workbench (Dark Spatial Band) -->
+    <section class="mech-section" id="mechanisms" aria-labelledby="mechanisms-title" data-mech-workbench data-mech-active="contract">
+      <!-- Semantic Anchor Aliases for Cross-Section Deep-Linking -->
+      <span id="built" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="hierarchical-dream-action" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="vla-coder-mixer" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="mechanisms-trace" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="mechanisms-evolve" class="mech-anchor-alias" aria-hidden="true"></span>
+
+      <div class="wrap mech-inner">
+        <div class="mech-header" data-reveal>
+          <div class="mech-header-copy">
+            <span class="mech-eyebrow-pill" lang="en">Core Mechanisms</span>
+            <h2 id="mechanisms-title">核心执行机制</h2>
+          </div>
+
+          <div class="mech-tab-bar" role="tablist" aria-label="切换核心执行机制" data-mech-tabs>
+            <span class="mech-tab-thumb" aria-hidden="true" data-mech-thumb></span>
+            <button type="button" class="mech-tab-btn" role="tab" aria-selected="false" data-mech-tab="preview">
+              <span class="mech-tab-idx">01</span>
+              <span>分层预演</span>
+            </button>
+            <button type="button" class="mech-tab-btn is-active" role="tab" aria-selected="true" data-mech-tab="contract">
+              <span class="mech-tab-idx">02</span>
+              <span>分段交接</span>
+            </button>
+            <button type="button" class="mech-tab-btn" role="tab" aria-selected="false" data-mech-tab="trace">
+              <span class="mech-tab-idx">03</span>
+              <span>证据底座</span>
+            </button>
+            <button type="button" class="mech-tab-btn" role="tab" aria-selected="false" data-mech-tab="evolve">
+              <span class="mech-tab-idx">04</span>
+              <span>策略演进</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mech-workbench" data-reveal data-reveal-delay="1">
+          <!-- Left Column: Technical Spec + Authentic Code / Protocol Terminal -->
+          <div class="mech-spec-card" data-specular>
+            <div class="mech-spec-head">
+              <div class="mech-spec-top">
+                <span class="mech-pillar-badge" data-mech-badge lang="en">VLA-Coder Mixer</span>
+                <span class="mech-file-tag" data-mech-file>segmented_handoff.py</span>
+              </div>
+              <h3 class="mech-spec-title" data-mech-title>步级停止判据与动作截断</h3>
+              <p class="mech-spec-desc" data-mech-desc>动作块按控制步逐帧核验持物证据；达标当步截断未执行余量，由 MoveTo 继承实测位姿与夹爪闭合度接管。</p>
+            </div>
+
+            <div class="mech-terminal" aria-label="核心接口示例">
+              <div class="terminal-bar" aria-hidden="true">
+                <span class="term-dots"><i></i><i></i><i></i></span>
+                <span class="term-title" data-mech-term-label>segmented_handoff.py</span>
+              </div>
+              <pre class="terminal-pre"><code data-mech-code>grasp = robo.vla(prompt=inst, segment={
+    "target_id": obj_id, "arm": "left",
+    "stop_when": "grasp_verified", "max_steps": 16,
+})
+if grasp.status == "completed" and grasp.data["handoff_ready"]:
+    # 第 4 步确认抓稳 -> 丢弃剩余 12 步，恢复已确认夹爪闭合度
+    result = robo.move_to(arm="left", xyz=dest_xyz, segment={
+        "target_id": obj_id, "stop_when": "target_reached",
+    })</code></pre>
+            </div>
+
+            <div class="mech-spec-foot">
+              <div class="mech-pills" data-mech-pills>
+                <span>持物稳定 ≥ 2 ticks</span>
+                <span>表面抬升 ≥ 0.05 m</span>
+                <span>TCP 容差 0.012 m</span>
+              </div>
+              <a class="mech-jump-link" href="benchmarks.html?bench=robodojo&amp;item=rd-mugs-ablation" data-mech-link>
+                <span data-mech-link-text>挂杯消融录像</span>
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9m-4-4 4 4-4 4"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: 4 Height-Locked Bespoke Engineering Schematics -->
+          <div class="mech-visual-stage" data-specular>
+            <!-- Pane 1: Subgoal Handoff + L1-L4 Search Pyramid & Dream Action -->
+            <div class="mech-pane" data-mech-pane="preview" hidden>
+              <div class="pane-top-banner">
+                <span class="banner-tag">Subgoal Handoff</span>
+                <div class="backprop-flow" aria-label="将后继插入净空反传至当前抓取姿态">
+                  <span class="bp-node bp-target">当前：夹持插头上缘</span>
+                  <span class="bp-arrow">◀── 净空约束反传 ──</span>
+                  <span class="bp-node bp-source">后继：垂直对准插孔</span>
+                </div>
+              </div>
+
+              <div class="preview-split-grid">
+                <div class="pyramid-panel">
+                  <div class="subpanel-head">
+                    <strong>四级搜索策略</strong>
+                  </div>
+                  <ol class="search-pyramid">
+                    <li class="pyr-tier pyr-l1"><span class="pyr-k">L1</span><span>微调抓姿与末端姿态</span></li>
+                    <li class="pyr-tier pyr-l2 is-selected"><span class="pyr-k">L2</span><span>插入开阔过渡航点</span></li>
+                    <li class="pyr-tier pyr-l3"><span class="pyr-k">L3</span><span>换臂或双臂中途接力</span></li>
+                    <li class="pyr-tier pyr-l4"><span class="pyr-k">L4</span><span>重定位可动障碍物</span></li>
+                  </ol>
+                </div>
+
+                <div class="dream-panel">
+                  <div class="subpanel-head">
+                    <strong><code>dream_moves</code> 候选链验算</strong>
+                  </div>
+                  <div class="chain-eval-list">
+                    <div class="chain-row is-rejected">
+                      <span class="chain-id">A1 · L1</span>
+                      <div class="chain-segs">
+                        <span class="seg-ok">下缘抓 ✓</span>
+                        <span class="seg-fail">直移碰排插 ✗</span>
+                      </div>
+                      <span class="chain-verdict verdict-bad">淘汰</span>
+                    </div>
+                    <div class="chain-row is-rejected">
+                      <span class="chain-id">A2 · L1</span>
+                      <div class="chain-segs">
+                        <span class="seg-ok">侧倾抓 ✓</span>
+                        <span class="seg-fail">IK 无解 ✗</span>
+                      </div>
+                      <span class="chain-verdict verdict-bad">淘汰</span>
+                    </div>
+                    <div class="chain-row is-winner">
+                      <span class="chain-id">B1 · L2</span>
+                      <div class="chain-segs">
+                        <span class="seg-ok">上缘抓 ✓</span>
+                        <span class="seg-ok">航点 ✓</span>
+                        <span class="seg-ok">插入 ✓</span>
+                      </div>
+                      <span class="chain-verdict verdict-good">最优 Δq</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 2: 16-Tick Chunk Truncation & Segmented Handoff Timeline (Default Visible) -->
+            <div class="mech-pane is-active" data-mech-pane="contract">
+              <div class="pane-top-banner">
+                <span class="banner-tag">步级交接时间轴 · <code>dp-1</code></span>
+                <span class="banner-meta">16-step action chunk</span>
+              </div>
+
+              <div class="timeline-board">
+                <div class="tl-track">
+                  <div class="tl-label">
+                    <strong>VLA 动作块</strong>
+                    <span><code>max_steps: 16</code></span>
+                  </div>
+                  <div class="tick-strip" aria-label="前4步真实执行，第4步达标后截断丢弃剩余12步">
+                    <span class="tick-cell is-exec">t1</span>
+                    <span class="tick-cell is-exec">t2</span>
+                    <span class="tick-cell is-exec">t3</span>
+                    <span class="tick-cell is-exec is-gate-tick">t4</span>
+                    <span class="tick-gate-line" title="grasp_verified 成立">门控截断</span>
+                    <span class="tick-cell is-drop">t5</span>
+                    <span class="tick-cell is-drop">t6</span>
+                    <span class="tick-cell is-drop">t7</span>
+                    <span class="tick-cell is-drop">t8</span>
+                    <span class="tick-cell is-drop">···</span>
+                    <span class="tick-cell is-drop">t16</span>
+                  </div>
+                  <span class="tl-stat stat-blue">执行 4 · 丢弃 12</span>
+                </div>
+
+                <div class="gate-criteria-grid">
+                  <div class="crit-box">
+                    <span class="crit-k">RGB-D 抬升</span>
+                    <p>匹配表面抬升 ≥ <code>0.05m</code> 且原位腾空</p>
+                  </div>
+                  <div class="crit-box">
+                    <span class="crit-k">连续持物</span>
+                    <p>连续 <code>2</code> 步有效持物并记录夹爪偏移</p>
+                  </div>
+                  <div class="crit-box">
+                    <span class="crit-k">未达标中止</span>
+                    <p>返回 <code>missing_evidence</code>，零搬运交回重算</p>
+                  </div>
+                </div>
+
+                <div class="tl-track">
+                  <div class="tl-label">
+                    <strong>Coder MoveTo</strong>
+                    <span><code>gripper: 0.35</code></span>
+                  </div>
+                  <div class="moveto-bar">
+                    <span class="mt-node">t4 实测位姿起算</span>
+                    <span class="mt-arrow">──▶</span>
+                    <span class="mt-node">锁定已确认夹爪开度</span>
+                    <span class="mt-arrow">──▶</span>
+                    <span class="mt-node is-done">t8 到达目标 ✓</span>
+                  </div>
+                  <span class="tl-stat stat-green">接管 4 步</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 3: Evidence Firewall + Shared Experience Tree -->
+            <div class="mech-pane" data-mech-pane="trace" hidden>
+              <div class="pane-top-banner">
+                <span class="banner-tag">观测隔离边界</span>
+                <span class="banner-meta">Public Observation Only</span>
+              </div>
+
+              <div class="trace-layout">
+                <div class="firewall-box">
+                  <div class="fw-source">
+                    <strong>EnvAdapter</strong>
+                    <span>步级边界</span>
+                  </div>
+                  <div class="fw-lanes">
+                    <div class="fw-lane lane-public">
+                      <span class="lane-badge badge-ok">公开通道</span>
+                      <p>多视角 RGB-D · 实测本体与夹爪 · 带编号结构化回执</p>
+                    </div>
+                    <div class="fw-lane lane-private">
+                      <span class="lane-badge badge-lock">私有侧车</span>
+                      <p>仿真内部真值与判分状态 · 终局前严格隔离</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tree-box">
+                  <div class="subpanel-head">
+                    <strong>经验树与快照回溯</strong>
+                  </div>
+                  <div class="exp-tree-diagram">
+                    <div class="tree-node node-root">
+                      <code>dp-0</code> <span>分割定位确认 <code>target_id</code></span>
+                    </div>
+                    <div class="tree-branches">
+                      <div class="tree-branch branch-fail">
+                        <code>dp-1a</code> <span>失跟触发 <code>snapshot</code> 回退</span>
+                      </div>
+                      <div class="tree-branch branch-ok">
+                        <code>dp-1b</code> <span>修正抓稳 → <code>dp-2</code> 完成 ✓</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 4: Dual-System Harness RL & Trajectory Distillation Matrix -->
+            <div class="mech-pane" data-mech-pane="evolve" hidden>
+              <div class="pane-top-banner">
+                <span class="banner-tag">在线协同 → 策略内化</span>
+                <div class="evolve-pipe" aria-hidden="true">
+                  <span>验证回执</span><span>→</span>
+                  <span>双系统 RL</span><span>→</span>
+                  <span>轨迹蒸馏 VLA</span><span>→</span>
+                  <span>常态直执 / 扰动兜底</span>
+                </div>
+              </div>
+
+              <div class="matrix-wrap">
+                <table class="capability-matrix" aria-label="不同执行范式的能力对比">
+                  <thead>
+                    <tr>
+                      <th scope="col">执行范式</th>
+                      <th scope="col">精细接触</th>
+                      <th scope="col">几何避障</th>
+                      <th scope="col">常态延迟</th>
+                      <th scope="col">扰动恢复</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">纯 VLA</th>
+                      <td><span class="mat-pill pill-good">高频适应</span></td>
+                      <td><span class="mat-pill pill-weak">缺几何边界</span></td>
+                      <td><span class="mat-pill pill-good">单模型直推</span></td>
+                      <td><span class="mat-pill pill-weak">易局部循环</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">纯 Coder (3D 探针)</th>
+                      <td><span class="mat-pill pill-mid">3D 抓取探针 + 接触试探</span></td>
+                      <td><span class="mat-pill pill-good">显式运动学 + 走廊避障</span></td>
+                      <td><span class="mat-pill pill-mid">按需规划 + 代码复用</span></td>
+                      <td><span class="mat-pill pill-good">公开回执在线重算</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">在线交叉 (Mixer)</th>
+                      <td><span class="mat-pill pill-good">VLA 分段负责</span></td>
+                      <td><span class="mat-pill pill-good">Coder 接管</span></td>
+                      <td><span class="mat-pill pill-mid">按需规划</span></td>
+                      <td><span class="mat-pill pill-good">回执重算</span></td>
+                    </tr>
+                    <tr class="is-target-row">
+                      <th scope="row">RL + 蒸馏协同</th>
+                      <td><span class="mat-pill pill-best">强化接触鲁棒</span></td>
+                      <td><span class="mat-pill pill-best">内化安全走廊</span></td>
+                      <td><span class="mat-pill pill-best">免规划直执</span></td>
+                      <td><span class="mat-pill pill-best">Coder 兜底</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Multi-Benchmark Quantitative Evaluation Results (#results) -->
+    <section class="section results-section" id="results" aria-labelledby="results-title" data-results-workbench data-results-active="libero">
+      <div class="wrap">
+      <span id="results-libero" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="results-robodojo" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="results-robolab" class="mech-anchor-alias" aria-hidden="true"></span>
+
+      <div class="cases-header results-header" data-reveal>
+        <div class="cases-header-copy">
+          <span class="arch-eyebrow-pill" lang="en">Evaluation Results</span>
+          <h2 id="results-title">多基准实验结果</h2>
+        </div>
+
+        <div class="arch-mode-bar results-bench-tabs" data-glass-surface data-specular role="tablist" aria-label="按评测基准切换实验结果" data-results-tabs>
+          <span class="arch-mode-thumb" aria-hidden="true" data-results-thumb></span>
+          <button type="button" class="arch-mode-btn is-active" role="tab" aria-selected="true" data-results-tab="libero">
+            <i class="tile-dot dot-libero" aria-hidden="true"></i>
+            <span>LIBERO-Pro</span>
+            <em class="res-tab-badge is-live">94.8%</em>
+          </button>
+          <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-results-tab="robolab">
+            <i class="tile-dot dot-robolab" aria-hidden="true"></i>
+            <span>RoboLab</span>
+            <em class="res-tab-badge is-live">87.2%</em>
+          </button>
+          <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-results-tab="robodojo">
+            <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
+            <span>RoboDojo</span>
+            <em class="res-tab-badge is-dev">机制验证</em>
+          </button>
+        </div>
+      </div>
+
+      <!-- Benchmark Pane 1: LIBERO-Pro -->
+      <div class="results-pane is-active" data-results-pane="libero">
+        <div class="results-spotlight" data-reveal data-reveal-delay="1" aria-label="LIBERO-Pro 核心亮点">
+          <div class="spotlight-hero" data-specular>
+            <div class="spotlight-hero-top">
+              <span class="spotlight-rank-pill">#1 Agent SOTA</span>
+              <span class="spotlight-hero-label">RoboHarness · 零指南</span>
+            </div>
+            <div class="spotlight-hero-main">
+              <strong class="spotlight-hero-val">94.8<small>%</small></strong>
+              <span class="spotlight-delta-tag">+6.8pt vs 同口径零指南</span>
+            </div>
+            <span class="spotlight-hero-sub">758 / 800 局 · 60m 对齐 · 无人工指南仍胜 PyRUA-Lean (+Guides)</span>
+          </div>
+          <div class="res-kpi-card is-novla" data-glass-surface>
+            <span class="res-kpi-eyebrow">纯代码零 VLA</span>
+            <strong class="res-kpi-val">92.4<small>%</small></strong>
+            <span class="res-kpi-sub">+10.4pt vs PyRUA-Lean 无 VLA</span>
+          </div>
+          <div class="res-kpi-card is-peak" data-glass-surface>
+            <span class="res-kpi-eyebrow">Spatial &amp; Object</span>
+            <strong class="res-kpi-val">100<small>%</small></strong>
+            <span class="res-kpi-sub">4 / 4 套件满分（7/8 组合满分）</span>
+          </div>
+          <div class="res-kpi-card is-speed" data-glass-surface>
+            <span class="res-kpi-eyebrow">中位成功耗时</span>
+            <strong class="res-kpi-val">2.3<small>m</small></strong>
+            <span class="res-kpi-sub">比纯几何提速 28%</span>
+          </div>
+        </div>
+
+        <div class="results-bento-top" data-reveal data-reveal-delay="1">
+          <!-- Left Card: Agent-Only Podium Column Chart -->
+          <article class="sota-panel" data-glass-surface data-specular>
+            <div class="sota-head">
+              <div class="sota-head-copy">
+                <div class="panel-title-row">
+                  <h3>Agent 架构成功率对比</h3>
+                  <span class="panel-tag">60m · 800 局</span>
+                </div>
+              </div>
+              <span class="panel-tag">Y: 70–100%</span>
+            </div>
+
+            <div class="agent-chart-wrap" role="img" aria-label="LIBERO-Pro Agent 架构对比：RoboHarness vla 94.8% 排名第一，纯代码 92.4% 领先同类无 VLA 方案 10.4 个百分点">
+              <div class="agent-chart-plot">
+                <div class="agent-y-axis" aria-hidden="true">
+                  <span>100%</span>
+                  <span>90%</span>
+                  <span>80%</span>
+                  <span class="agent-y-break">70%</span>
+                </div>
+                <div class="agent-cols-stage">
+                  <div class="agent-gridlines" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="agent-cols" style="--cols: 6">
+                    <div class="agent-col is-ours-primary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 82.7%">
+                          <span class="agent-col-crown">#1 SOTA</span>
+                          <span class="agent-col-val">94.8%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">RoboHarness<sup>‡</sup></span>
+                        <span class="agent-col-sub">vla · 零指南</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 80.0%">
+                          <span class="agent-col-val">94.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">PyRUA-Lean<sup>§</sup></span>
+                        <span class="agent-col-sub">VLA + 指南</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 75.3%">
+                          <span class="agent-col-val">92.6%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Harness VLA</span>
+                        <span class="agent-col-sub">GPT-6 Astra</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col is-ours-secondary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 74.7%">
+                          <span class="agent-col-val">92.4%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">RoboHarness<sup>‡</sup></span>
+                        <span class="agent-col-sub">纯代码 · 零VLA</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 60.0%">
+                          <span class="agent-col-val">88.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">PyRUA-Lean<sup>§</sup></span>
+                        <span class="agent-col-sub">VLA · 零指南</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 40.0%">
+                          <span class="agent-col-val">82.0%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">PyRUA-Lean<sup>§</sup></span>
+                        <span class="agent-col-sub">无VLA · 零指南</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="agent-edge-strip">
+                <span class="agent-edge-pill"><strong>+6.8pt</strong> 零指南 vs PyRUA-Lean</span>
+                <span class="agent-edge-pill is-teal"><strong>+10.4pt</strong> 纯代码零 VLA 领先</span>
+                <span class="agent-edge-pill is-green"><strong>+2.2pt</strong> vs Harness (GPT-6 Astra)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Card: Compact 8-Suite Academic Matrix -->
+          <article class="verify-panel" data-glass-surface data-specular>
+            <div class="verify-head">
+              <div class="verify-head-copy">
+                <div class="panel-title-row">
+                  <h3>八套件分项结果</h3>
+                  <span class="panel-tag">7 / 8 套件领先或持平</span>
+                </div>
+              </div>
+              <a class="portal-enter-link" href="benchmarks.html?bench=libero">24 组录像 →</a>
+            </div>
+
+            <div class="bench-table-wrap">
+              <table class="bench-matrix-table" aria-label="LIBERO-Pro 八套件成功率分项矩阵">
+                <thead>
+                  <tr>
+                    <th scope="col">套件</th>
+                    <th scope="col" class="is-ours-col">Ours (vla)</th>
+                    <th scope="col">w/o vla</th>
+                    <th scope="col">GPT-6 Astra</th>
+                    <th scope="col">录像</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="suite-name">Spatial</span><span class="suite-sub">Task</span></td>
+                    <td class="is-ours-col"><span class="cell-perfect">100</span></td>
+                    <td class="cell-teal">100</td>
+                    <td>100</td>
+                    <td><a class="verify-vid-link" href="benchmarks.html?bench=libero&amp;item=lib-pro-spatial-success" title="Spatial-Task 录像">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Spatial</span><span class="suite-sub">Swap</span></td>
+                    <td class="is-ours-col"><span class="cell-perfect">100</span></td>
+                    <td class="cell-teal">99</td>
+                    <td>98</td>
+                    <td><a class="verify-vid-link" href="benchmarks.html?bench=libero&amp;item=lib-pro-spatial-swap" title="Spatial-Swap 录像">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Object</span><span class="suite-sub">Task</span></td>
+                    <td class="is-ours-col"><span class="cell-perfect">100</span></td>
+                    <td class="cell-teal">100</td>
+                    <td>100</td>
+                    <td><a class="verify-vid-link" href="benchmarks.html?bench=libero&amp;item=lib-pro-object-task" title="Object-Task 录像">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Object</span><span class="suite-sub">Swap</span></td>
+                    <td class="is-ours-col"><span class="cell-perfect">100</span></td>
+                    <td class="cell-teal">100</td>
+                    <td>99</td>
+                    <td><a class="verify-vid-link" href="benchmarks.html?bench=libero&amp;item=lib-pro-object-swap" title="Object-Swap 录像">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Goal</span><span class="suite-sub">Task</span></td>
+                    <td class="is-ours-col cell-best">91</td>
+                    <td class="cell-teal">89</td>
+                    <td>88</td>
+                    <td><a class="verify-vid-link" href="benchmarks.html?bench=libero&amp;item=lib-pro-goal-task" title="Goal-Task 录像">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Goal</span><span class="suite-sub">Swap</span></td>
+                    <td class="is-ours-col">97</td>
+                    <td>91</td>
+                    <td class="cell-best">99</td>
+                    <td><a class="verify-vid-link" href="benchmarks.html?bench=libero&amp;item=lib-pro-goal-swap" title="Goal-Swap 录像">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Long (10)</span><span class="suite-sub">Task</span></td>
+                    <td class="is-ours-col cell-best">90</td>
+                    <td>82</td>
+                    <td>85</td>
+                    <td><a class="verify-vid-link" href="benchmarks.html?bench=libero&amp;item=lib-task0-basket" title="Long-Task 录像">▶</a></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Long (10)</span><span class="suite-sub">Swap</span></td>
+                    <td class="is-ours-col cell-best">80</td>
+                    <td class="cell-teal">78</td>
+                    <td>72</td>
+                    <td><a class="verify-vid-link" href="benchmarks.html?bench=libero&amp;item=lib-task7-long" title="Long-Swap 录像">▶</a></td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>Task Avg</td>
+                    <td class="is-ours-col cell-best">95.3</td>
+                    <td class="cell-teal">92.8</td>
+                    <td>93.3</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Swap Avg</td>
+                    <td class="is-ours-col cell-best">94.3</td>
+                    <td class="cell-teal">92.0</td>
+                    <td>92.0</td>
+                    <td></td>
+                  </tr>
+                  <tr class="is-overall-row">
+                    <td>Overall</td>
+                    <td class="is-ours-col cell-best">94.8%</td>
+                    <td class="cell-teal">92.4%</td>
+                    <td>92.6%</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bento Row 2: Interactive Inference-Time Scaling Curve -->
+        <article class="scaling-panel" data-scaling-panel data-glass-surface data-specular data-reveal data-reveal-delay="2">
+          <div class="scaling-head">
+            <div class="scaling-head-copy">
+              <div class="panel-title-row">
+                <h3>推理时间扩展曲线</h3>
+                <span class="panel-tag" lang="en">Inference-Time Scaling</span>
+              </div>
+            </div>
+
+            <div class="scaling-legend" role="group" aria-label="切换显示曲线">
+              <button type="button" class="scaling-legend-btn is-active" data-scaling-series="vla" aria-pressed="true">
+                <i class="sc-swatch-line series-vla" aria-hidden="true"></i>vla
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-scaling-series="novla" aria-pressed="true">
+                <i class="sc-swatch-line series-novla" aria-hidden="true"></i>w/o vla
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-scaling-series="vla_nospec" aria-pressed="true">
+                <i class="sc-swatch-line is-dashed series-vla-nospec" aria-hidden="true"></i>vla (w/o spec)
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-scaling-series="novla_nospec" aria-pressed="true">
+                <i class="sc-swatch-line is-dashed series-novla-nospec" aria-hidden="true"></i>w/o vla (w/o spec)
+              </button>
+            </div>
+          </div>
+
+          <div class="scaling-toolbar">
+            <div class="scaling-scope-group" role="group" aria-label="按任务族筛选曲线">
+              <button type="button" class="scaling-pill-btn is-active" data-scaling-scope="all" aria-pressed="true">全部 8 套件</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="spatial" aria-pressed="false">Spatial</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="object" aria-pressed="false">Object</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="goal" aria-pressed="false">Goal</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="long" aria-pressed="false">Long (10)</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="task" aria-pressed="false">Task</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="swap" aria-pressed="false">Swap</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-scope="grid" aria-pressed="false">8 图总览</button>
+            </div>
+
+            <div class="scaling-axis-group" role="group" aria-label="切换时间轴坐标">
+              <button type="button" class="scaling-pill-btn is-active" data-scaling-axis="log" aria-pressed="true">Log</button>
+              <button type="button" class="scaling-pill-btn" data-scaling-axis="linear" aria-pressed="false">Linear</button>
+            </div>
+          </div>
+
+          <div class="scaling-chart-stage" data-scaling-single-stage>
+            <div data-scaling-svg></div>
+            <div class="scaling-tooltip" data-scaling-tooltip hidden></div>
+          </div>
+          <div class="scaling-grid-stage" data-scaling-grid-stage hidden></div>
+
+          <div class="scaling-kpis" aria-label="当前筛选范围关键指标">
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">最终成功率</span>
+              <strong class="scaling-kpi-val" data-kpi-final>94.8% / 92.9%</strong>
+              <span class="scaling-kpi-sub" data-kpi-final-sub>vla vs w/o vla</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">中位成功耗时</span>
+              <strong class="scaling-kpi-val" data-kpi-median>2.3m / 3.2m</strong>
+              <span class="scaling-kpi-sub" data-kpi-median-sub>vla vs w/o vla</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">5 分钟成功率</span>
+              <strong class="scaling-kpi-val" data-kpi-5m>66.9% / 57.3%</strong>
+              <span class="scaling-kpi-sub" data-kpi-5m-sub>t = 5m</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">10 分钟成功率</span>
+              <strong class="scaling-kpi-val" data-kpi-10m>83.5% / 73.8%</strong>
+              <span class="scaling-kpi-sub" data-kpi-10m-sub>t = 10m</span>
+            </div>
+          </div>
+        </article>
+
+        <details class="pane-protocol-note">
+          <summary>协议与口径说明（<sup>‡</sup> 60m 对齐 · <sup>§</sup> PyRUA-Lean）</summary>
+          <p><sup>‡</sup> <code>RoboHarness (GPT-6.1-sol)</code> 采用零人工操作指南设定（<code>knowledge=common@v0</code> + 客观 <code>task_specs</code>），在统一 60 分钟上限下 <code>vla</code> 达 758/800 = 94.8%、纯几何 <code>w/o vla</code> 达 739/800 = 92.4%（LIBERO-10 延至 2h 为 92.9%）。<sup>§</sup> PyRUA-Lean 取自原论文 Table 3 独立批次。</p>
+        </details>
+      </div>
+
+      <!-- Benchmark Pane 2: RoboLab-120 -->
+      <div class="results-pane" data-results-pane="robolab" hidden>
+        <div class="results-spotlight" aria-label="RoboLab-120 正式全量核心亮点">
+          <div class="spotlight-hero" data-specular>
+            <div class="spotlight-hero-top">
+              <span class="spotlight-rank-pill">#1 公开 Agent 架构</span>
+              <span class="spotlight-hero-label">RoboHarness · 纯代码零 VLA</span>
+            </div>
+            <div class="spotlight-hero-main">
+              <strong class="spotlight-hero-val">87.2<small>%</small></strong>
+              <span class="spotlight-delta-tag">+30.5pt 两代跃升</span>
+            </div>
+            <span class="spotlight-hero-sub">523 / 600 全有效局 · 零演示零指南 · 领先 AMP1 / Embo-Harness / SenseNova</span>
+          </div>
+          <div class="res-kpi-card is-peak" data-glass-surface>
+            <span class="res-kpi-eyebrow">任务可解覆盖</span>
+            <strong class="res-kpi-val">95.8<small>%</small></strong>
+            <span class="res-kpi-sub">115 / 120 可解 · 89 题全胜</span>
+          </div>
+          <div class="res-kpi-card is-novla" data-glass-surface>
+            <span class="res-kpi-eyebrow">12 项技能属性</span>
+            <strong class="res-kpi-val">&gt;80<small>%</small></strong>
+            <span class="res-kpi-sub">Counting 100% · 无短板</span>
+          </div>
+          <div class="res-kpi-card is-speed" data-glass-surface>
+            <span class="res-kpi-eyebrow">中位成功耗时</span>
+            <strong class="res-kpi-val">6.7<small>m</small></strong>
+            <span class="res-kpi-sub">9 轮 · 0 提前停机 · 0 误判</span>
+          </div>
+        </div>
+
+        <div class="results-bento-top">
+          <!-- Left Card: Agent-Only Podium Column Chart -->
+          <article class="sota-panel" data-glass-surface data-specular>
+            <div class="sota-head">
+              <div class="sota-head-copy">
+                <div class="panel-title-row">
+                  <h3>Agent 架构零样本对比</h3>
+                  <span class="panel-tag" lang="en">RoboLab-120</span>
+                </div>
+              </div>
+              <span class="panel-tag">纯 Agent 框架</span>
+            </div>
+
+            <div class="agent-chart-wrap" role="img" aria-label="RoboLab-120 Agent 架构对比：RoboHarness 纯代码 87.2% 排名第一，领先 AMP1、Embo-Harness、Astranomy、SenseNova 与 VoLo">
+              <div class="agent-chart-plot">
+                <div class="agent-y-axis" aria-hidden="true">
+                  <span>100%</span>
+                  <span>75%</span>
+                  <span>50%</span>
+                  <span>25%</span>
+                  <span>0%</span>
+                </div>
+                <div class="agent-cols-stage">
+                  <div class="agent-gridlines" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="agent-cols" style="--cols: 7">
+                    <div class="agent-col is-ours-primary">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 87.2%">
+                          <span class="agent-col-crown">#1 Agent</span>
+                          <span class="agent-col-val">87.2%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">RoboHarness<sup>‡</sup></span>
+                        <span class="agent-col-sub">纯代码 · 零VLA</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 85.6%">
+                          <span class="agent-col-val">85.6%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">AMP1</span>
+                        <span class="agent-col-sub">Gemini 4</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 83.3%">
+                          <span class="agent-col-val">83.3%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Embo-Harness</span>
+                        <span class="agent-col-sub">GPT-6 Astra</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 82.8%">
+                          <span class="agent-col-val">82.8%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">AMP1</span>
+                        <span class="agent-col-sub">Opus 5.5</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 74.8%">
+                          <span class="agent-col-val">74.8%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">Astranomy</span>
+                        <span class="agent-col-sub">GPT-6 Astra</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 57.1%">
+                          <span class="agent-col-val">57.1%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">SenseNova</span>
+                        <span class="agent-col-sub">RoboRSI</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 28.2%">
+                          <span class="agent-col-val">28.2%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">VoLo</span>
+                        <span class="agent-col-sub">Agentic</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="agent-edge-strip">
+                <span class="agent-edge-pill"><strong>+3.9pt</strong> vs Embo-Harness</span>
+                <span class="agent-edge-pill is-teal"><strong>+12.4pt</strong> vs Astranomy</span>
+                <span class="agent-edge-pill is-green"><strong>+30.1pt</strong> vs SenseNova</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Card: Difficulty Tiers & Stability -->
+          <article class="verify-panel pending-panel" data-glass-surface data-specular>
+            <div class="verify-head">
+              <div class="verify-head-copy">
+                <div class="panel-title-row">
+                  <h3>难度分层与稳定性</h3>
+                  <span class="panel-tag">600 局</span>
+                </div>
+              </div>
+              <div class="verify-inline-legend" aria-label="图例：成功率与子任务分">
+                <span><i class="v-dot is-vla"></i>SR</span>
+                <span><i class="v-dot is-novla"></i>Subtask</span>
+              </div>
+            </div>
+
+            <div class="robolab-tier-slots">
+              <div class="verify-group">
+                <div class="tier-slot-head">
+                  <span class="verify-group-label">Simple · 64</span>
+                  <span class="tier-slot-meta">
+                    <span class="tier-slot-ep">281 / 320 · <em class="tier-delta-pill">+29.4pt</em></span>
+                    <a class="verify-vid-link" href="benchmarks.html?bench=robolab&amp;item=rl-deb254-pick-orange" title="播放 Simple 录像">▶ 录像</a>
+                  </span>
+                </div>
+                <div class="verify-group-rows">
+                  <div class="verify-bar-row is-pi05">
+                    <span class="verify-bar-tag">SR</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 87.8%"></div></div>
+                    <span class="verify-bar-value">87.8%</span>
+                  </div>
+                  <div class="verify-bar-row is-novla">
+                    <span class="verify-bar-tag">Subtask</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 89.2%"></div></div>
+                    <span class="verify-bar-value">89.2%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="verify-group">
+                <div class="tier-slot-head">
+                  <span class="verify-group-label">Moderate · 39</span>
+                  <span class="tier-slot-meta">
+                    <span class="tier-slot-ep">170 / 195 · <em class="tier-delta-pill">+31.2pt</em></span>
+                    <a class="verify-vid-link" href="benchmarks.html?bench=robolab&amp;item=rl-deb254-reorient-mugs" title="播放 Moderate 录像">▶ 录像</a>
+                  </span>
+                </div>
+                <div class="verify-group-rows">
+                  <div class="verify-bar-row is-pi05">
+                    <span class="verify-bar-tag">SR</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 87.2%"></div></div>
+                    <span class="verify-bar-value">87.2%</span>
+                  </div>
+                  <div class="verify-bar-row is-novla">
+                    <span class="verify-bar-tag">Subtask</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 91.3%"></div></div>
+                    <span class="verify-bar-value">91.3%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="verify-group">
+                <div class="tier-slot-head">
+                  <span class="verify-group-label">Complex · 17</span>
+                  <span class="tier-slot-meta">
+                    <span class="tier-slot-ep">72 / 85 · <em class="tier-delta-pill">+32.9pt</em></span>
+                    <a class="verify-vid-link" href="benchmarks.html?bench=robolab&amp;item=rl-deb254-cubes-in-bin" title="播放 Complex 录像">▶ 录像</a>
+                  </span>
+                </div>
+                <div class="verify-group-rows">
+                  <div class="verify-bar-row is-pi05">
+                    <span class="verify-bar-tag">SR</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 84.7%"></div></div>
+                    <span class="verify-bar-value">84.7%</span>
+                  </div>
+                  <div class="verify-bar-row is-novla">
+                    <span class="verify-bar-tag">Subtask</span>
+                    <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 95.9%"></div></div>
+                    <span class="verify-bar-value">95.9%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="robolab-compact-stats">
+              <div class="rl-stat-box">
+                <div class="rl-stat-head"><span>五局稳定性</span><span>ep 0–4</span></div>
+                <div class="rl-ep-pills">
+                  <div class="rl-ep-pill"><span>ep0</span><strong>85.8</strong></div>
+                  <div class="rl-ep-pill"><span>ep1</span><strong>90.0</strong></div>
+                  <div class="rl-ep-pill"><span>ep2</span><strong>85.0</strong></div>
+                  <div class="rl-ep-pill"><span>ep3</span><strong>88.3</strong></div>
+                  <div class="rl-ep-pill"><span>ep4</span><strong>86.7</strong></div>
+                </div>
+              </div>
+              <div class="rl-stat-box">
+                <div class="rl-stat-head"><span>120 题胜率分布</span><span>5 局/题</span></div>
+                <div class="rl-dist-bar" role="img" aria-label="89 题 5/5，26 题 1-4/5，5 题 0/5">
+                  <span class="rl-dist-seg is-full" style="width: 74.2%"></span>
+                  <span class="rl-dist-seg is-part" style="width: 21.6%"></span>
+                  <span class="rl-dist-seg is-zero" style="width: 4.2%"></span>
+                </div>
+                <div class="rl-dist-legend">
+                  <span>89 <em>5/5</em></span>
+                  <span>26 <em>1–4/5</em></span>
+                  <span>5 <em>0/5</em></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bento Row 2: 12 Skill Attributes -->
+        <article class="sota-panel pending-panel robolab-attr-panel" data-glass-surface data-specular>
+          <div class="sota-head">
+            <div class="sota-head-copy">
+              <div class="panel-title-row">
+                <h3>12 项技能属性</h3>
+                <span class="panel-tag">80.7% – 100.0% · 全线 &gt;80%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="attr-bars" role="img" aria-label="RoboLab-120 12 项技能属性分项成功率">
+            <div class="attr-row is-high" title="Counting: 35/35 (+17.1pt)">
+              <span class="attr-label">Counting</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 100.0%"></div></div>
+              <span class="attr-val">100.0%</span>
+            </div>
+            <div class="attr-row is-high" title="Conjunction: 39/40 (+7.5pt)">
+              <span class="attr-label">Conjunction</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 97.5%"></div></div>
+              <span class="attr-val">97.5%</span>
+            </div>
+            <div class="attr-row is-high" title="Size: 29/30 (+20.0pt)">
+              <span class="attr-label">Size</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 96.7%"></div></div>
+              <span class="attr-val">96.7%</span>
+            </div>
+            <div class="attr-row is-high" title="Stacking: 29/30 (+13.9pt)">
+              <span class="attr-label">Stacking</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 96.7%"></div></div>
+              <span class="attr-val">96.7%</span>
+            </div>
+            <div class="attr-row is-high" title="Affordance: 56/60 (+41.6pt)">
+              <span class="attr-label">Affordance</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 93.3%"></div></div>
+              <span class="attr-val">93.3%</span>
+            </div>
+            <div class="attr-row is-mid" title="Sorting: 52/60 (+31.7pt)">
+              <span class="attr-label">Sorting</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 86.7%"></div></div>
+              <span class="attr-val">86.7%</span>
+            </div>
+            <div class="attr-row is-mid" title="Untagged: 13/15 (+6.7pt)">
+              <span class="attr-label">Untagged</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 86.7%"></div></div>
+              <span class="attr-val">86.7%</span>
+            </div>
+            <div class="attr-row is-mid" title="Vague: 30/35 (+41.6pt)">
+              <span class="attr-label">Vague</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 85.7%"></div></div>
+              <span class="attr-val">85.7%</span>
+            </div>
+            <div class="attr-row is-mid" title="Semantics: 252/300 (+33.8pt)">
+              <span class="attr-label">Semantics</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 84.0%"></div></div>
+              <span class="attr-val">84.0%</span>
+            </div>
+            <div class="attr-row is-mid" title="Color: 109/130 (+46.6pt)">
+              <span class="attr-label">Color</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 83.8%"></div></div>
+              <span class="attr-val">83.8%</span>
+            </div>
+            <div class="attr-row is-mid" title="Reorientation: 25/30 (+40.0pt)">
+              <span class="attr-label">Reorientation</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 83.3%"></div></div>
+              <span class="attr-val">83.3%</span>
+            </div>
+            <div class="attr-row is-mid" title="Spatial: 117/145 (+33.1pt)">
+              <span class="attr-label">Spatial</span>
+              <div class="attr-track"><div class="attr-fill" style="--pct: 80.7%"></div></div>
+              <span class="attr-val">80.7%</span>
+            </div>
+          </div>
+
+          <div class="attr-foot-bar">
+            <div class="attr-chip-group">
+              <span class="attr-stat-chip">失败 <strong>77 / 600</strong></span>
+              <span class="attr-stat-chip">67 步限 · 10 超时</span>
+              <span class="attr-stat-chip is-good"><strong>0</strong> 提前停机 · <strong>0</strong> 误判</span>
+            </div>
+            <a class="portal-enter-link" href="benchmarks.html?bench=robolab">查看 18 组录像 →</a>
+          </div>
+        </article>
+
+        <details class="pane-protocol-note">
+          <summary>协议与口径说明（<sup>‡</sup> deb254ed 600 局 · 公开参考批次）</summary>
+          <p><sup>‡</sup> <code>RLB-formal-deb254ed-120x5</code>（冻结 <code>main deb254ed</code>）在 NVlabs/RoboLab 原始布局（<code>seed 0</code>）上完成 120 × 5 = 600/600 有效局（0 未解故障），采用 <code>gpt-6.3-astra</code> 纯几何 CodeCell（零 VLA / 零指南）与 15 Hz 位姿 IK（95% CI 84.3–89.6%）。公开 Agent 参考批次多为每任务 10 局（榜单实时榜首另含 <code>silos-0</code> 89.2%），上代 <code>EXP-0131</code> 为 56.7%。</p>
+        </details>
+      </div>
+
+      <!-- Benchmark Pane 3: RoboDojo -->
+      <div class="results-pane" data-results-pane="robodojo" hidden>
+        <div class="results-spotlight" aria-label="RoboDojo 核心机制亮点">
+          <div class="spotlight-hero" data-specular>
+            <div class="spotlight-hero-top">
+              <span class="spotlight-rank-pill">双臂精密打通</span>
+              <span class="spotlight-hero-label">纯代码零 VLA · 零真值</span>
+            </div>
+            <div class="spotlight-hero-main">
+              <strong class="spotlight-hero-val">2<small> / 2</small></strong>
+              <span class="spotlight-delta-tag">前序基线 0 / 4</span>
+            </div>
+            <span class="spotlight-hero-sub">公开 RGB-D 打通插试管 &amp; 插排精密装配</span>
+          </div>
+          <div class="res-kpi-card is-peak" data-glass-surface>
+            <span class="res-kpi-eyebrow">腕部近看拟合</span>
+            <strong class="res-kpi-val">1–2<small> mm</small></strong>
+            <span class="res-kpi-sub">公开深度 · 匹配 13.3mm 槽距</span>
+          </div>
+          <div class="res-kpi-card is-speed" data-glass-surface>
+            <span class="res-kpi-eyebrow">链式预演拦截</span>
+            <strong class="res-kpi-val">T8</strong>
+            <span class="res-kpi-sub">较单点 T60 提前 52 轮</span>
+          </div>
+          <div class="res-kpi-card is-novla" data-glass-surface>
+            <span class="res-kpi-eyebrow">VLA 块截断</span>
+            <strong class="res-kpi-val">75<small>%</small></strong>
+            <span class="res-kpi-sub">Tick 4 丢弃 12 / 16 尾段</span>
+          </div>
+        </div>
+
+        <div class="results-bento-top">
+          <!-- Left Card: Compact Mechanism Verification Table -->
+          <article class="sota-panel pending-panel" data-glass-surface data-specular>
+            <div class="sota-head">
+              <div class="sota-head-copy">
+                <div class="panel-title-row">
+                  <h3>双臂机制定量验证</h3>
+                  <span class="panel-tag">Dev Split</span>
+                </div>
+              </div>
+              <a class="portal-enter-link" href="benchmarks.html?bench=robodojo">6 组录像 →</a>
+            </div>
+
+            <div class="bench-table-wrap">
+              <table class="bench-matrix-table" aria-label="RoboDojo 双臂机制定量验证表">
+                <thead>
+                  <tr>
+                    <th scope="col">机制</th>
+                    <th scope="col">层级</th>
+                    <th scope="col">实测结果</th>
+                    <th scope="col">对照基线</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="suite-name">主动近看拟合</span><span class="suite-sub">cell_obs</span></td>
+                    <td><span class="diag-pillar is-c1">C1</span></td>
+                    <td class="cell-best">1–2 mm</td>
+                    <td class="mech-ctx">13.3 mm 槽距</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">3D 探针 + 复用</span><span class="suite-sub">probe_grasp</span></td>
+                    <td><span class="diag-pillar is-c1">C1</span></td>
+                    <td class="cell-best">117.3 mm / 100分</td>
+                    <td class="mech-ctx">home 14 → 6 次</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">链式运动学预演</span><span class="suite-sub">dream_moves</span></td>
+                    <td><span class="diag-pillar is-c2">C2</span></td>
+                    <td class="cell-best">Turn 8</td>
+                    <td class="mech-ctx">单点 Turn 60</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">L1–L4 批量预演</span><span class="suite-sub">Pure Coder</span></td>
+                    <td><span class="diag-pillar is-c2">C2</span></td>
+                    <td class="cell-best">2 / 2</td>
+                    <td class="mech-ctx">前序 0 / 4</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">子任务净空衔接</span><span class="suite-sub">handoff</span></td>
+                    <td><span class="diag-pillar is-c2">C2</span></td>
+                    <td class="cell-best">0 拒绝 / 6 倒推</td>
+                    <td class="mech-ctx">n=3 配对 (1/3 vs 0/3)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">VLA-Coder Mixer</span><span class="suite-sub">WALL-X</span></td>
+                    <td><span class="diag-pillar is-c3">C3</span></td>
+                    <td class="cell-best">Tick 4 截断</td>
+                    <td class="mech-ctx">丢弃 12 / 16 尾段</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Right Card: Clean Formal Eval Protocol -->
+          <article class="verify-panel pending-panel" data-glass-surface data-specular>
+            <div class="verify-head">
+              <div class="verify-head-copy">
+                <div class="panel-title-row">
+                  <h3>Agent Track 正式评测</h3>
+                  <span class="panel-tag">1,800 局</span>
+                </div>
+              </div>
+              <span class="pending-chip">待归档</span>
+            </div>
+
+            <div class="dojo-dim-grid">
+              <div class="dojo-dim-tile">
+                <div class="dojo-dim-head"><strong>Generalization</strong><span>25%</span></div>
+                <span class="dojo-dim-val">SR / Score —</span>
+              </div>
+              <div class="dojo-dim-tile">
+                <div class="dojo-dim-head"><strong>Precision</strong><span>25%</span></div>
+                <span class="dojo-dim-val">SR / Score —</span>
+              </div>
+              <div class="dojo-dim-tile">
+                <div class="dojo-dim-head"><strong>Long-Horizon</strong><span>25%</span></div>
+                <span class="dojo-dim-val">SR / Score —</span>
+              </div>
+              <div class="dojo-dim-tile">
+                <div class="dojo-dim-head"><strong>Memory</strong><span>25%</span></div>
+                <span class="dojo-dim-val">SR / Score —</span>
+              </div>
+            </div>
+
+            <div class="dojo-proto-strip">
+              <div class="dojo-proto-cell"><span>覆盖</span><strong>42 标准任务 · Open 单列</strong></div>
+              <div class="dojo-proto-cell"><span>输入</span><strong>双臂 X5 · 公开 RGB-D</strong></div>
+              <div class="dojo-proto-cell"><span>切分</span><strong>seed 0 内测 · seed 3 官测</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <details class="pane-protocol-note">
+          <summary>协议与口径说明（开发集诊断边界 · Agent Track 1,800 局）</summary>
+          <p>左表为双臂 X5 公开 RGB-D 下的开发集受控诊断与契约验证（不替代正式全量榜单）。正式评测覆盖 42 个官方标准任务（已排除 <code>_random</code> 变体）、1,800 局原生布局，统一冻结模型与空局内记忆，按四主维等权均值 <code>Avg. (w/o Open)</code> 与原生 Score 分别统计。</p>
+        </details>
+      </div>
+          </div>
+    </section>
+
+    <!-- Page 5: Multi-Benchmark Simulation Rollout Portal (#benchmarks) -->
+    <section class="section portal-section" id="benchmarks" aria-labelledby="benchmarks-title">
+      <div class="wrap">
+      <span id="cases" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="coder-vla-comparison" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="handoff-demo" class="mech-anchor-alias" aria-hidden="true"></span>
+      <span id="coder-demo" class="mech-anchor-alias" aria-hidden="true"></span>
+
+      <div class="cases-header" data-reveal>
+        <div class="cases-header-copy">
+          <span class="arch-eyebrow-pill" lang="en">Rollout Library</span>
+          <h2 id="benchmarks-title">多基准仿真视频库</h2>
+        </div>
+
+        <a class="ios-btn ios-btn-primary portal-all-btn" href="benchmarks.html" data-specular>
+          <span>全部仿真录像</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 8h9m-4-4 4 4-4 4"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="bench-portal-grid" data-reveal data-reveal-delay="1">
+        <!-- Portal Card 1: RoboDojo -->
+        <article class="bench-portal-card portal-robodojo" data-glass-surface data-specular>
+          <div class="portal-card-head">
+            <div class="portal-brand">
+              <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
+              <h3 lang="en">RoboDojo</h3>
+            </div>
+            <span class="portal-scale-pill">42 任务 · 1800 局</span>
+          </div>
+
+          <p class="portal-desc">双臂零样本操作基准（Bimanual X5 · SAM3 + CodeCell / WALL-X），覆盖泛化、精度、长程与记忆四维评测。</p>
+
+          <div class="portal-chips" aria-hidden="true">
+            <span>Generalization</span>
+            <span>Precision</span>
+            <span>Long-Horizon</span>
+            <span>Memory</span>
+          </div>
+
+          <div class="portal-thumbs" aria-label="RoboDojo 精选仿真预览">
+            <a class="portal-thumb" href="benchmarks.html?bench=robodojo&amp;item=rd-mugs-ablation" title="查看挂杯消融对照">
+              <img src="assets/videos/coder-compare-vla.jpg" alt="挂杯消融对照预览" loading="lazy">
+              <span>挂杯消融</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks.html?bench=robodojo&amp;item=rd-insert-tubes" title="查看插试管仿真">
+              <img src="assets/videos/hero/robodojo-insert-tubes.jpg" alt="插试管仿真预览" loading="lazy">
+              <span>插试管</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks.html?bench=robodojo&amp;item=rd-arrange-numbers" title="查看排数字仿真">
+              <img src="assets/videos/hero/robodojo-arrange-numbers.jpg" alt="排数字仿真预览" loading="lazy">
+              <span>排数字</span>
+            </a>
+          </div>
+
+          <div class="portal-card-foot">
+            <span class="portal-meta">6 组录像 · 含 3 组机制消融</span>
+            <a class="portal-enter-link" href="benchmarks.html?bench=robodojo">浏览 RoboDojo →</a>
+          </div>
+        </article>
+
+        <!-- Portal Card 2: RoboLab -->
+        <article class="bench-portal-card portal-robolab" data-glass-surface data-specular>
+          <div class="portal-card-head">
+            <div class="portal-brand">
+              <i class="tile-dot dot-robolab" aria-hidden="true"></i>
+              <h3 lang="en">RoboLab</h3>
+            </div>
+            <span class="portal-scale-pill">120 任务 · 600 局</span>
+          </div>
+
+          <p class="portal-desc">Isaac Sim 5.1 高保真桌面基准（DROID Franka + 2F-85 · 纯代码零 VLA 87.2%），含 10 组双视角录像与版本演进。</p>
+
+          <div class="portal-chips" aria-hidden="true">
+            <span>Simple · 64</span>
+            <span>Moderate · 39</span>
+            <span>Complex · 17</span>
+          </div>
+
+          <div class="portal-thumbs is-wide" aria-label="RoboLab 精选仿真预览">
+            <a class="portal-thumb" href="benchmarks.html?bench=robolab&amp;item=rl-deb254-reorient-mugs" title="查看白杯扶正最新双视角仿真">
+              <img src="assets/videos/robolab/deb254-reorient-mugs.jpg" alt="白杯扶正仿真预览" loading="lazy">
+              <span>白杯扶正</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks.html?bench=robolab&amp;item=rl-deb254-fruits-plate3" title="查看三果装盘最新双视角仿真">
+              <img src="assets/videos/robolab/deb254-fruits-plate3.jpg" alt="三果装盘仿真预览" loading="lazy">
+              <span>三果装盘</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks.html?bench=robolab&amp;item=rl-deb254-cubes-in-bin" title="查看魔方分拣最新双视角仿真">
+              <img src="assets/videos/robolab/deb254-cubes-in-bin.jpg" alt="魔方分拣仿真预览" loading="lazy">
+              <span>魔方分拣</span>
+            </a>
+          </div>
+
+          <div class="portal-card-foot">
+            <span class="portal-meta">18 组录像 · 正式 87.2%</span>
+            <a class="portal-enter-link" href="benchmarks.html?bench=robolab">浏览 RoboLab →</a>
+          </div>
+        </article>
+
+        <!-- Portal Card 3: LIBERO-Pro -->
+        <article class="bench-portal-card portal-libero" data-glass-surface data-specular>
+          <div class="portal-card-head">
+            <div class="portal-brand">
+              <i class="tile-dot dot-libero" aria-hidden="true"></i>
+              <h3 lang="en">LIBERO-Pro</h3>
+            </div>
+            <span class="portal-scale-pill">8 Suites · 1600 局</span>
+          </div>
+
+          <p class="portal-desc">Spatial / Object / Goal / Long 四族双扰动（T / S）桌面基准，含零样本成功与典型失败剖析。</p>
+
+          <div class="portal-chips" aria-hidden="true">
+            <span>Spatial</span>
+            <span>Object</span>
+            <span>Goal</span>
+            <span>Long (10)</span>
+          </div>
+
+          <div class="portal-thumbs" aria-label="LIBERO-Pro 精选仿真预览">
+            <a class="portal-thumb" href="benchmarks.html?bench=libero&amp;item=lib-pro-spatial-swap" title="查看 Spatial-Swap 零样本成功仿真">
+              <img src="assets/videos/libero-pro/pro-spatial-swap.jpg" alt="Spatial-Swap 黑碗上盘预览" loading="lazy">
+              <span>Spatial-Swap</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks.html?bench=libero&amp;item=lib-pro-object-task" title="查看 Object-Task 橙汁装篮仿真">
+              <img src="assets/videos/libero-pro/pro-object-task.jpg" alt="Object-Task 橙汁装篮预览" loading="lazy">
+              <span>Object-Task</span>
+            </a>
+            <a class="portal-thumb" href="benchmarks.html?bench=libero&amp;item=lib-pro-goal-swap" title="查看 Goal-Swap 红酒瓶上架仿真">
+              <img src="assets/videos/libero-pro/pro-goal-swap.jpg" alt="Goal-Swap 红酒瓶上架预览" loading="lazy">
+              <span>Goal-Swap</span>
+            </a>
+          </div>
+
+          <div class="portal-card-foot">
+            <span class="portal-meta">24 组录像 · 8 套件 × 3 · 94.8%</span>
+            <a class="portal-enter-link" href="benchmarks.html?bench=libero">浏览 LIBERO-Pro →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Direct Mechanism Ablation Shortcuts -->
+      <div class="portal-ablation-bar" data-glass-surface data-reveal data-reveal-delay="2">
+        <span class="ablation-bar-label">机制消融：</span>
+        <div class="ablation-bar-links">
+          <a href="benchmarks.html?bench=robodojo&amp;item=rd-mugs-ablation">挂杯 · Mixer vs 无 VLA →</a>
+          <a href="benchmarks.html?bench=robodojo&amp;item=rd-plug-handoff">排插 · Handoff 净空对照 →</a>
+          <a href="benchmarks.html?bench=robodojo&amp;item=rd-eggs-recovery">鸡蛋 · 镜像摆位纠错 →</a>
+        </div>
+      </div>
+          </div>
+    </section>
+
+    <!-- Page 6: Paper, Abstract & BibTeX (#paper — Matching STEPS #paper) -->
+    <section class="section abstract-section" id="paper" aria-labelledby="paper-title">
+      <div class="wrap" data-reveal>
+        <p class="ed-eyebrow" lang="en">Abstract</p>
+        <h2 id="paper-title">面向零样本机器人操作的可验证执行框架。</h2>
+        <blockquote>
+          零样本机器人操作需要兼顾精细接触控制与毫米级几何推理，但端到端 VLA 动作块缺乏可验证的停止边界，而大模型规划器难以预判后继净空与路径相关运动学锁死。我们提出 <strong>RoboHarness</strong>，一套面向零样本操控的可验证执行框架：（1）严格基于公开 RGB-D 观测的 Code-Cell 运行时，集成 3D 抓取探针与原子级运动门禁；（2）接触前预验证机制，通过后继净空反传（<em>Subgoal Handoff</em>）与零步 CPU 运动学预演（<em>Dream Action</em>）提前排除不可达与碰撞链；（3）步级 <em>VLA-Coder</em> 交叉门控，在确认抓稳当步截断未提交动作余量。作为单一冻结的零样本系统（零逐题指南、零演示），RoboHarness 在 LIBERO-Pro（8 套件、1,600 局）上达到 <strong>94.8%</strong>（配合 π<sub>0.5</sub>）与 <strong>92.4%</strong>（纯代码零 VLA），在 RoboLab-120 正式全量（120 任务、600 局）纯代码零 VLA 达到 <strong>87.2%</strong>，并在双臂 RoboDojo 上验证了 1–2 mm 公开深度拟合与早期动作块截断。
+        </blockquote>
+
+        <pre class="ed-bibtex" id="bibtex"><button class="ed-bibtex-copy" id="bibtex-copy" type="button">复制</button>@article{qian2026roboharness,
+  title   = {RoboHarness: A Verifiable Execution Harness for Zero-Shot Robotic Manipulation},
+  author  = {Ryan Qian and Jincheng Tian and Yuhao Lu and Jiongxu Chen and Zikang Chen and Chengzhi Zhao and Zihao Liu and Zhennan Wang and Sheng Wang and Lin Shao},
+  year    = {2026},
+  url     = {https://github.com/Ryanrenqian/harnessAgent}
+}</pre>
+
+        <div class="ed-resource-list">
+          <a href="https://github.com/Ryanrenqian/harnessAgent/blob/main/paper/main.pdf" target="_blank" rel="noopener noreferrer">
+            <span lang="en">PAPER PDF</span>
+            <strong>下载完整论文（PDF） ↗</strong>
+          </a>
+          <a href="https://github.com/Ryanrenqian/harnessAgent" target="_blank" rel="noopener noreferrer">
+            <span lang="en">CODE &amp; HARNESS</span>
+            <strong>GitHub 开源仓库 ↗</strong>
+          </a>
+          <a href="benchmarks.html">
+            <span lang="en">ROLLOUT LIBRARY</span>
+            <strong>浏览 48 组多基准录像 →</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong><span lang="en">RoboHa<span class="wordmark-r">r</span>ness</span></strong>
+        <span>· 面向零样本机器人操作的可验证执行框架</span>
+      </div>
+      <a class="footer-top-link" href="#top">返回顶部 ↑</a>
+    </div>
+  </footer>
+
+  <a class="floating-top-pill" href="#top" aria-label="返回顶部" data-glass-surface data-specular data-floating-top>
+    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 12.5v-9M4 7.5 8 3.5l4 4"/>
+    </svg>
+    <span>顶部</span>
+  </a>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="RoboHarness 多基准仿真视频库：按 RoboDojo、RoboLab、LIBERO-Pro 评测协议与能力维度浏览完整实验仿真录像与消融对照。">
+  <meta name="theme-color" content="#08130f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08130f" media="(prefers-color-scheme: dark)">
+  <title>基准仿真视频库 · RoboHarness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/mark.svg?v=20261223a" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223a">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223a">
+  <script type="module" src="benchmarks.js?v=20261223a"></script>
+</head>
+<body class="project-page explorer-page">
+  <a class="skip-link" href="#explorer-main">跳到视频库</a>
+  <div class="scroll-edge-mask" aria-hidden="true"></div>
+
+  <header class="ed-nav solid masthead" id="top">
+    <div class="wrap-wide">
+      <a class="ed-wordmark" href="index.html#benchmarks" title="返回 RoboHarness 项目主页">
+        <span class="ed-brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span lang="en">RoboHa<span class="wordmark-r">r</span>ness</span>
+      </a>
+      <nav class="ed-nav-links explorer-bench-nav" aria-label="切换评测基准" data-exp-bench-nav>
+        <span class="glass-nav-pill" aria-hidden="true" data-exp-nav-pill hidden></span>
+        <button type="button" class="ed-nav-bench-btn exp-nav-btn is-active" data-exp-bench="all">全部基准</button>
+        <button type="button" class="ed-nav-bench-btn exp-nav-btn" data-exp-bench="libero"><i class="tile-dot dot-libero" aria-hidden="true"></i>LIBERO-Pro</button>
+        <button type="button" class="ed-nav-bench-btn exp-nav-btn" data-exp-bench="robolab"><i class="tile-dot dot-robolab" aria-hidden="true"></i>RoboLab</button>
+        <button type="button" class="ed-nav-bench-btn exp-nav-btn" data-exp-bench="robodojo"><i class="tile-dot dot-robodojo" aria-hidden="true"></i>RoboDojo</button>
+        <a class="ed-nav-cta" href="index.html#benchmarks">← 返回主页</a>
+        <a class="ed-nav-lang" href="benchmarks-en.html" data-lang-switch="en" title="Switch to English">EN</a>
+        <a class="glass-ext-btn" href="#" target="_blank" rel="noopener noreferrer" data-exp-observatory hidden><span>Observatory ↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="explorer-main" class="wrap explorer-main">
+    <!-- Protocol Summary Banner -->
+    <section class="exp-hero-banner" data-glass-surface data-specular aria-live="polite">
+      <div class="exp-banner-copy">
+        <div class="exp-banner-top">
+          <span class="arch-eyebrow-pill" data-exp-badge>Evaluation Rollouts</span>
+          <span class="exp-platform-pill" data-exp-platform>RoboDojo · RoboLab · LIBERO-Pro</span>
+        </div>
+        <h1 class="exp-title" data-exp-title>多基准仿真实验录像</h1>
+        <p class="exp-summary" data-exp-summary>覆盖 RoboDojo、RoboLab 与 LIBERO-Pro 三大基准，集中展示零样本任务执行录像与核心机制消融对照。</p>
+      </div>
+
+      <div class="exp-protocol-grid" data-exp-protocol>
+        <div class="exp-proto-item">
+          <span>规模</span>
+          <strong data-exp-scale>RoboDojo 1800 局 · RoboLab 600 局 · LIBERO-Pro 1600 局</strong>
+        </div>
+        <div class="exp-proto-item">
+          <span>评分</span>
+          <strong data-exp-scoring>环境原生判分 · 分套件 / 分维度独立统计</strong>
+        </div>
+        <div class="exp-proto-item">
+          <span>设定</span>
+          <strong data-exp-constraint>冻结系统 · 仅公开观测 · 零样本评测</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Bar -->
+    <section class="exp-toolbar" aria-label="筛选与搜索仿真视频">
+      <div class="exp-cat-pills" role="group" aria-label="按能力维度或难度筛选" data-exp-categories></div>
+
+      <div class="exp-toolbar-right">
+        <div class="exp-outcome-group" role="group" aria-label="按实验状态筛选" data-exp-outcomes>
+          <button type="button" class="exp-outcome-btn is-active" data-outcome="all" aria-pressed="true">全部</button>
+          <button type="button" class="exp-outcome-btn" data-outcome="success" aria-pressed="false">成功案例</button>
+          <button type="button" class="exp-outcome-btn" data-outcome="failure" aria-pressed="false">失败剖析</button>
+          <button type="button" class="exp-outcome-btn" data-outcome="ablation" aria-pressed="false">机制消融</button>
+        </div>
+        <div class="exp-search-box">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8 14 14"/>
+          </svg>
+          <input type="search" placeholder="搜索任务、EXP 编号或原语..." aria-label="搜索任务、EXP 编号或原语" data-exp-search>
+        </div>
+        <span class="exp-count-pill" data-exp-count>共 0 条</span>
+      </div>
+    </section>
+
+    <!-- Lazy-Loaded 4-Column Poster Matrix -->
+    <section class="exp-grid-wrap" aria-label="仿真视频网格">
+      <div class="exp-grid" data-exp-grid></div>
+      <div class="exp-empty" data-exp-empty hidden>
+        <p>当前筛选条件下暂无已归档视频。</p>
+        <button type="button" class="ios-btn ios-btn-glass" data-glass-surface data-exp-reset>重置筛选条件</button>
+      </div>
+      <div class="exp-pagination" data-exp-pagination hidden>
+        <button type="button" class="ios-btn ios-btn-glass" data-glass-surface data-exp-load-more>加载更多仿真视频</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rollout & Ablation Inspector Lightbox -->
+  <div class="exp-lightbox" data-exp-lightbox hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lb-backdrop" data-lb-close></div>
+    <div class="lb-dialog" data-glass-surface>
+      <div class="lb-head">
+        <div class="lb-head-left">
+          <span class="inspector-badge" data-lb-bench>RoboDojo</span>
+          <h2 class="lb-title" id="lb-title" data-lb-title>任务名称</h2>
+        </div>
+        <div class="lb-head-actions">
+          <div class="lb-speed-group" role="group" aria-label="调整播放倍速" data-lb-speeds>
+            <button type="button" data-lb-rate="0.5" title="0.5 倍速">0.5×</button>
+            <button type="button" class="is-active" data-lb-rate="1" title="1 倍速 (键 1)">1×</button>
+            <button type="button" data-lb-rate="2" title="2 倍速 (键 2)">2×</button>
+            <button type="button" data-lb-rate="4" title="4 倍速 (键 4)">4×</button>
+          </div>
+          <button type="button" class="lb-icon-btn" data-lb-prev title="上一条 (←)" aria-label="上一条">←</button>
+          <button type="button" class="lb-icon-btn" data-lb-next title="下一条 (→)" aria-label="下一条">→</button>
+          <button type="button" class="lb-icon-btn lb-close-btn" data-lb-close title="关闭 (Esc)" aria-label="关闭灯箱">✕</button>
+        </div>
+      </div>
+
+      <div class="lb-body">
+        <div class="lb-media-col">
+          <!-- Single Video View -->
+          <div class="lb-single-wrap" data-lb-single hidden>
+            <div class="lb-view-tabs" role="group" aria-label="切换相机视角" data-lb-views hidden></div>
+            <video controls playsinline muted data-lb-single-video></video>
+          </div>
+
+          <!-- Dual Ablation Comparison View -->
+          <div class="lb-pair-wrap" data-lb-pair hidden>
+            <div class="lb-pair-controls">
+              <button type="button" class="ios-btn ios-btn-primary case-sync-btn" data-lb-sync-play>
+                <span data-lb-sync-label>同步播放双路对照</span>
+              </button>
+              <button type="button" class="case-replay-btn" data-lb-sync-replay>↺ 重播双路</button>
+            </div>
+            <div class="lb-pair-grid">
+              <figure class="video-card">
+                <div class="video-card-top">
+                  <figcaption class="clip-label" data-lb-left-label></figcaption>
+                  <span class="clip-verdict" data-lb-left-verdict></span>
+                </div>
+                <div class="video-frame">
+                  <video controls playsinline muted data-lb-left-video></video>
+                </div>
+                <p class="bench-vid-cap" data-lb-left-note></p>
+              </figure>
+              <figure class="video-card video-card-highlight">
+                <div class="video-card-top">
+                  <figcaption class="clip-label" data-lb-right-label></figcaption>
+                  <span class="clip-verdict" data-lb-right-verdict></span>
+                </div>
+                <div class="video-frame">
+                  <video controls playsinline muted data-lb-right-video></video>
+                </div>
+                <p class="bench-vid-cap" data-lb-right-note></p>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lb-meta-col">
+          <div class="lb-meta-block" data-lb-prov-block>
+            <span class="lb-meta-label">实验溯源</span>
+            <div class="lb-prov-pills" data-lb-provenance></div>
+          </div>
+          <div class="lb-meta-block">
+            <span class="lb-meta-label">Harness 执行原语链</span>
+            <div class="lb-primitives" data-lb-primitives></div>
+          </div>
+          <div class="lb-meta-block">
+            <span class="lb-meta-label">执行过程观察</span>
+            <p class="lb-meta-text" data-lb-observation></p>
+          </div>
+          <div class="lb-meta-block">
+            <span class="lb-meta-label">所属评测标准</span>
+            <p class="lb-meta-text" data-lb-protocol></p>
+          </div>
+          <div class="lb-meta-foot lb-meta-links">
+            <a class="inspector-link" href="index.html#mechanisms" data-lb-mech-link>
+              <span data-lb-mech-label>查看对应核心机制</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="inspector-link is-sub" href="index.html#results" data-lb-results-link>
+              <span>查看该基准定量结果</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong><span lang="en">RoboHa<span class="wordmark-r">r</span>ness</span></strong>
+        <span>· 多基准仿真录像</span>
+      </div>
+      <a class="footer-top-link" href="index.html">返回项目主页 →</a>
+    </div>
+  </footer>
+</body>
+</html>
