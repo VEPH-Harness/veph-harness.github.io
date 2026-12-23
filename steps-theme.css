@@ -213,22 +213,27 @@ h2 {
 .ed-wordmark .wordmark-r {
   color: var(--lime);
 }
-.ed-brand-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 15px;
-}
-.ed-brand-bars i {
+.ed-brand-mark {
   display: block;
-  width: 3px;
-  background: var(--lime);
-  border-radius: 1px;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: rgba(232, 240, 236, 0.88);
+  transition: transform 0.22s ease, color 0.22s ease;
 }
-.ed-brand-bars i:nth-child(1) { height: 34%; }
-.ed-brand-bars i:nth-child(2) { height: 58%; }
-.ed-brand-bars i:nth-child(3) { height: 82%; }
-.ed-brand-bars i:nth-child(4) { height: 100%; }
+.ed-brand-mark .brand-harness {
+  stroke: currentColor;
+}
+.ed-brand-mark .brand-probe {
+  fill: #1ab8a0;
+}
+.ed-brand-mark .brand-verify {
+  stroke: var(--lime);
+}
+.ed-wordmark:hover .ed-brand-mark {
+  color: #ffffff;
+  transform: translateY(-0.5px);
+}
 
 .ed-nav-links {
   display: flex;
