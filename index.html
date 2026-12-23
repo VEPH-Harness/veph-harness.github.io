@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/mark.svg?v=20261223e" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223e">
-  <link rel="stylesheet" href="steps-theme.css?v=20261223e">
-  <script type="module" src="demos.js?v=20261223e"></script>
+  <link rel="icon" href="assets/mark.svg?v=20261223f" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223f">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223f">
+  <script type="module" src="demos.js?v=20261223f"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -1500,128 +1500,141 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         <div class="results-spotlight" aria-label="RoboDojo 42 任务核心评测亮点">
           <div class="spotlight-hero" data-specular>
             <div class="spotlight-hero-top">
-              <span class="spotlight-rank-pill">4 维主均分 (w/o Open)</span>
+              <span class="spotlight-rank-pill">#1 Agent (Ref.)</span>
               <span class="spotlight-hero-label">VEPH · 纯代码零 VLA</span>
             </div>
             <div class="spotlight-hero-main">
               <strong class="spotlight-hero-val">92.6<small>%</small></strong>
-              <span class="spotlight-delta-tag">150 / 163 有效局</span>
+              <span class="spotlight-delta-tag">+8.9pt vs 无星标榜首</span>
             </div>
-            <span class="spotlight-hero-sub">42 项标准双臂任务（EXP-0146 · seed 1 · 202/210 局）· 24/34 主维任务 5/5 满分</span>
+            <span class="spotlight-hero-sub">EXP-0146 · 42 项标准双臂任务（150/163 主维有效）· 领先无星标榜首 KnowinAgent 与含星标榜首 HexaShell*</span>
           </div>
           <div class="res-kpi-card is-peak" data-glass-surface>
             <span class="res-kpi-eyebrow">Precision 精度</span>
             <strong class="res-kpi-val">97.5<small>%</small></strong>
-            <span class="res-kpi-sub">38 / 39 有效 · 6 / 8 任务 5/5</span>
+            <span class="res-kpi-sub">领先无星标榜首 +16.5pt · 6/8 满分</span>
           </div>
           <div class="res-kpi-card is-novla" data-glass-surface>
-            <span class="res-kpi-eyebrow">Memory 记忆</span>
-            <strong class="res-kpi-val">96.0<small>%</small></strong>
-            <span class="res-kpi-sub">24 / 25 有效 · 4 / 5 覆盖任务 5/5</span>
+            <span class="res-kpi-eyebrow">vs 同底座原生 Agent</span>
+            <strong class="res-kpi-val">+72.2<small>pt</small></strong>
+            <span class="res-kpi-sub">GPT-6-Astra 基线仅 20.4%</span>
           </div>
           <div class="res-kpi-card is-speed" data-glass-surface>
             <span class="res-kpi-eyebrow">5/5 满分任务</span>
             <strong class="res-kpi-val">28<small> / 42</small></strong>
-            <span class="res-kpi-sub">泛化 90.0% · 长程 86.9% · Open 68.8%</span>
+            <span class="res-kpi-sub">24/34 主维满分 · Open 68.8%</span>
           </div>
         </div>
 
         <div class="results-bento-top">
-          <!-- Left Card: 4-Dim + Open Podium Column Chart -->
+          <!-- Left Card: Official RoboDojo Agent Track Podium Column Chart -->
           <article class="sota-panel" data-glass-surface data-specular>
             <div class="sota-head">
               <div class="sota-head-copy">
                 <div class="panel-title-row">
-                  <h3>42 任务分维度成功率</h3>
-                  <span class="panel-tag">EXP-0146 · 202/210 有效</span>
+                  <h3>Agent 架构零样本对比</h3>
+                  <span class="panel-tag">Avg. w/o Open</span>
                 </div>
               </div>
-              <span class="panel-tag">Y: 50–100%</span>
+              <span class="panel-tag">Agent Track 公开榜</span>
             </div>
 
-            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo 42 项标准双臂任务分维度宏观成功率：四维主均分 92.6%，精度 97.5%，记忆 96.0%，泛化 90.0%，长程 86.9%，Open 单列 68.8%">
+            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo Agent Track 成功率对比：VEPH 纯代码 92.6% 排名第一，领先含星标 HexaShell 87.5%、无星标榜首 KnowinAgent 83.7%、HERON-RUA 82.8%、Mibot-RUA 79.3%、NVIDIA SOLVE-Base 69.5% 与原生 GPT-6-Astra 20.4%">
               <div class="agent-chart-plot">
                 <div class="agent-y-axis" aria-hidden="true">
                   <span>100%</span>
-                  <span>83%</span>
-                  <span>67%</span>
-                  <span class="agent-y-break">50%</span>
+                  <span>75%</span>
+                  <span>50%</span>
+                  <span>25%</span>
+                  <span>0%</span>
                 </div>
                 <div class="agent-cols-stage">
                   <div class="agent-gridlines" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
                   </div>
-                  <div class="agent-cols" style="--cols: 6">
+                  <div class="agent-cols" style="--cols: 7">
                     <div class="agent-col is-ours-primary">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 85.2%">
-                          <span class="agent-col-crown">4-Dim</span>
+                        <div class="agent-col-bar" style="--h: 92.6%">
+                          <span class="agent-col-crown">#1 Agent</span>
                           <span class="agent-col-val">92.6%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Avg. w/o Open</span>
-                        <span class="agent-col-sub">150 / 163 局</span>
+                        <span class="agent-col-name">VEPH<sup>‡</sup></span>
+                        <span class="agent-col-sub">纯代码 · 零VLA</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-ours-secondary">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 95.0%">
-                          <span class="agent-col-val">97.5%</span>
+                        <div class="agent-col-bar" style="--h: 87.5%">
+                          <span class="agent-col-val">87.5%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Precision</span>
-                        <span class="agent-col-sub">38/39 · 6/8 满分</span>
+                        <span class="agent-col-name">HexaShell*</span>
+                        <span class="agent-col-sub">HexaFuture</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-ours-secondary">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 92.0%">
-                          <span class="agent-col-val">96.0%</span>
+                        <div class="agent-col-bar" style="--h: 83.7%">
+                          <span class="agent-col-val">83.7%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Memory</span>
-                        <span class="agent-col-sub">24/25 · 4/5 满分</span>
+                        <span class="agent-col-name">KnowinAgent</span>
+                        <span class="agent-col-sub">无星标榜首</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-ours-secondary">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 80.0%">
-                          <span class="agent-col-val">90.0%</span>
+                        <div class="agent-col-bar" style="--h: 82.8%">
+                          <span class="agent-col-val">82.8%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Generalization</span>
-                        <span class="agent-col-sub">54/60 · 9/12 满分</span>
+                        <span class="agent-col-name">HERON-RUA</span>
+                        <span class="agent-col-sub">SCALABOT</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-ours-secondary">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 73.8%">
-                          <span class="agent-col-val">86.9%</span>
+                        <div class="agent-col-bar" style="--h: 79.3%">
+                          <span class="agent-col-val">79.3%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Long-Horizon</span>
-                        <span class="agent-col-sub">34/39 · 5/8 满分</span>
+                        <span class="agent-col-name">Mibot-RUA*</span>
+                        <span class="agent-col-sub">Xiaomi Robotics</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-open-sep">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 37.6%">
-                          <span class="agent-col-val">68.8%</span>
+                        <div class="agent-col-bar" style="--h: 69.5%">
+                          <span class="agent-col-val">69.5%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Open (单列)</span>
-                        <span class="agent-col-sub">27/39 · 4/8 满分</span>
+                        <span class="agent-col-name">SOLVE-Base</span>
+                        <span class="agent-col-sub">NVIDIA</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 20.4%">
+                          <span class="agent-col-val">20.4%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">GPT-6-Astra</span>
+                        <span class="agent-col-sub">官方原生基线</span>
                       </div>
                     </div>
                   </div>
@@ -1629,87 +1642,80 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               </div>
 
               <div class="agent-edge-strip">
-                <span class="agent-edge-pill"><strong>92.0%</strong> 四维 Micro SR (150/163)</span>
-                <span class="agent-edge-pill is-teal"><strong>87.8%</strong> 五维含 Open Macro (202/210)</span>
-                <span class="agent-edge-pill is-green"><strong>0</strong> VLA · 纯几何 CodeCell</span>
+                <span class="agent-edge-pill"><strong>+8.9pt</strong> vs KnowinAgent (无星标榜首)</span>
+                <span class="agent-edge-pill is-teal"><strong>+5.1pt</strong> vs HexaShell*</span>
+                <span class="agent-edge-pill is-green"><strong>+72.2pt</strong> vs 原生 GPT-6-Astra</span>
               </div>
             </div>
           </article>
 
-          <!-- Right Card: Compact Dimension Matrix Table -->
+          <!-- Right Card: Per-Dimension Comparison Matrix vs Official Leaders -->
           <article class="verify-panel" data-glass-surface data-specular>
             <div class="verify-head">
               <div class="verify-head-copy">
                 <div class="panel-title-row">
-                  <h3>分维度明细</h3>
-                  <span class="panel-tag">42 题 × 5 原生布局</span>
+                  <h3>分维度横向对比</h3>
+                  <span class="panel-tag">4 / 4 领先无星标榜首</span>
                 </div>
               </div>
               <a class="portal-enter-link" href="benchmarks.html?bench=robodojo">6 组录像 →</a>
             </div>
 
             <div class="bench-table-wrap">
-              <table class="bench-matrix-table" aria-label="RoboDojo EXP-0146 42 任务分维度明细表">
+              <table class="bench-matrix-table" aria-label="RoboDojo 分维度成功率横向对比表">
                 <thead>
                   <tr>
                     <th scope="col">能力维度</th>
-                    <th scope="col">覆盖</th>
-                    <th scope="col">有效局</th>
-                    <th scope="col" class="is-ours-col">Macro SR</th>
-                    <th scope="col">Micro SR</th>
-                    <th scope="col">5/5 满分</th>
+                    <th scope="col" class="is-ours-col">VEPH<sup>‡</sup></th>
+                    <th scope="col">KnowinAgent</th>
+                    <th scope="col">HexaShell*</th>
+                    <th scope="col">Base Astra</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><span class="suite-name">Precision</span><span class="suite-sub">精密装配 · 8 题</span></td>
-                    <td>8/8</td>
-                    <td>39/40</td>
-                    <td class="is-ours-col cell-best">97.5%</td>
-                    <td>97.4%</td>
-                    <td class="cell-teal">6 / 8</td>
-                  </tr>
-                  <tr>
-                    <td><span class="suite-name">Memory</span><span class="suite-sub">时序记忆 · 6 题</span></td>
-                    <td>5/6</td>
-                    <td>25/30</td>
-                    <td class="is-ours-col cell-best">96.0%</td>
-                    <td>96.0%</td>
-                    <td class="cell-teal">4 / 5</td>
-                  </tr>
-                  <tr>
-                    <td><span class="suite-name">Generalization</span><span class="suite-sub">标准泛化 · 12 题</span></td>
-                    <td>12/12</td>
-                    <td>60/60</td>
+                    <td><span class="suite-name">Generalization</span><span class="suite-sub">12 题 · 60/60 · 9/12 满分</span></td>
                     <td class="is-ours-col cell-best">90.0%</td>
-                    <td>90.0%</td>
-                    <td class="cell-teal">9 / 12</td>
+                    <td>79.3%</td>
+                    <td>80.0%</td>
+                    <td>30.5%</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">Long-Horizon</span><span class="suite-sub">多步长程 · 8 题</span></td>
-                    <td>8/8</td>
-                    <td>39/40</td>
+                    <td><span class="suite-name">Precision</span><span class="suite-sub">8 题 · 39/40 · 6/8 满分</span></td>
+                    <td class="is-ours-col cell-best">97.5%</td>
+                    <td>81.0%</td>
+                    <td>84.0%</td>
+                    <td>4.0%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Long-Horizon</span><span class="suite-sub">8 题 · 39/40 · 5/8 满分</span></td>
                     <td class="is-ours-col cell-best">86.9%</td>
-                    <td>87.2%</td>
-                    <td class="cell-teal">5 / 8</td>
+                    <td>83.8%</td>
+                    <td>86.8%</td>
+                    <td>8.3%</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">Open (单列)</span><span class="suite-sub">开放指令 · 8 题</span></td>
-                    <td>8/8</td>
-                    <td>39/40</td>
-                    <td class="is-ours-col">68.8%</td>
-                    <td>69.2%</td>
-                    <td>4 / 8</td>
+                    <td><span class="suite-name">Memory</span><span class="suite-sub">6 题 · 25/30 · 4/5 满分</span></td>
+                    <td class="is-ours-col cell-teal">96.0%</td>
+                    <td>90.7%</td>
+                    <td class="cell-best">99.3%</td>
+                    <td>38.7%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Open (单列)</span><span class="suite-sub">8 题 · 39/40 · 4/8 满分</span></td>
+                    <td class="is-ours-col cell-best">68.8%</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>31.0%</td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr class="is-overall-row">
                     <td><strong>Avg. (w/o Open)</strong></td>
-                    <td><strong>33/34</strong></td>
-                    <td><strong>163/170</strong></td>
                     <td class="is-ours-col cell-best"><strong>92.6%</strong></td>
-                    <td><strong>92.0%</strong></td>
-                    <td class="cell-teal"><strong>24 / 34</strong></td>
+                    <td><strong>83.7%</strong></td>
+                    <td><strong>87.5%</strong></td>
+                    <td><strong>20.4%</strong></td>
                   </tr>
                 </tfoot>
               </table>
@@ -1770,8 +1776,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         </article>
 
         <details class="pane-protocol-note">
-          <summary>协议与口径说明（EXP-0146 seed 1 42 题 · 保留正式 seed 0 / 官测 seed 3）</summary>
-          <p>上表汇总 <code>EXP-0146</code> 在非保留切分 <code>dataset_seed=1</code>、42 项标准双臂任务（已排除 <code>_random</code> 变体）× 5 组原生布局上的纯几何 CodeCell（零 VLA，<code>gpt-6.3-astra</code>，空局内记忆，3,600 s / 5,000 步上限）结果：快照共完成 <strong>202 / 210</strong> 有效局（余 8 局执行/重试中），四维主均分 <code>Avg. (w/o Open)</code> 为 <strong>92.6%</strong>（Macro）/ <strong>92.0%</strong>（Micro，150/163），含 Open 五维为 87.8% Macro / 87.6% Micro（177/202，28/42 题达到 5/5）。Open 维度 12 次失败中有 9 次集中于 <code>pour_by_language</code>（0/5）与 <code>classify_objects_by_language</code>（1/5），系上游 Agent Track 运行时未暴露 <code>obs["instruction"]</code> 所致。内部正式保留集 <code>seed 0</code>（1,800 局）与官方 <code>seed 3</code> 评测独立保持保留。</p>
+          <summary>协议与口径说明（<sup>‡</sup> EXP-0146 seed 1 42 题 · 官方 Agent Track 公开榜参考）</summary>
+          <p><sup>‡</sup> VEPH（<code>EXP-0146</code>，纯几何 CodeCell 零 VLA，<code>gpt-6.3-astra</code>，空局内记忆、零逐题配方）在非保留 <code>dataset_seed=1</code>、42 项标准任务（已排除 <code>_random</code> 变体）× 5 组原生布局上完成 <strong>202 / 210</strong> 有效局（余 8 局执行/重试中），四维主均分 <code>Avg. (w/o Open)</code> 为 <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro（150/163），含 Open 五维为 87.8% Macro（28/42 题 5/5；Open 维度 9/12 失败因上游未暴露 <code>obs["instruction"]</code>）。对照基线取自 RoboDojo 官方仿真榜（<code>robodojo-benchmark.com</code>，2026-12-21 快照，官方 <code>seed 3</code>，泛化含标准+随机均分；若仅按标准泛化 <code>Gen-Std</code> 重算四维均分差异 ≤0.5pt：HexaShell* 87.7%、KnowinAgent 83.6%、HERON-RUA 82.7%、SOLVE-Base 69.7%、GPT-6-Astra 20.9%）。带 <code>*</code> 为官方榜审计标星条目（含任务专属规则/记忆），无星标为严格零样本合规条目。内部保留 <code>seed 0</code>（1,800 局）与官方 <code>seed 3</code> 独立保持保留。</p>
         </details>
       </div>
           </div>

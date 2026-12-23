@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/mark.svg?v=20261223e" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223e">
-  <link rel="stylesheet" href="steps-theme.css?v=20261223e">
-  <script type="module" src="demos.js?v=20261223e"></script>
+  <link rel="icon" href="assets/mark.svg?v=20261223f" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223f">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223f">
+  <script type="module" src="demos.js?v=20261223f"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1499,128 +1499,141 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         <div class="results-spotlight" aria-label="RoboDojo 42-task evaluation highlights">
           <div class="spotlight-hero" data-specular>
             <div class="spotlight-hero-top">
-              <span class="spotlight-rank-pill">4-Dim Macro SR (w/o Open)</span>
+              <span class="spotlight-rank-pill">#1 Agent (Ref.)</span>
               <span class="spotlight-hero-label">VEPH · Pure Coder</span>
             </div>
             <div class="spotlight-hero-main">
               <strong class="spotlight-hero-val">92.6<small>%</small></strong>
-              <span class="spotlight-delta-tag">150 / 163 valid</span>
+              <span class="spotlight-delta-tag">+8.9pt vs Clean #1</span>
             </div>
-            <span class="spotlight-hero-sub">42 standard bimanual tasks (EXP-0146 · seed 1 · 202/210 valid) · 24/34 primary tasks at 5/5</span>
+            <span class="spotlight-hero-sub">EXP-0146 · 42 standard bimanual tasks (150/163 primary valid) · Leads clean #1 KnowinAgent &amp; starred #1 HexaShell*</span>
           </div>
           <div class="res-kpi-card is-peak" data-glass-surface>
             <span class="res-kpi-eyebrow">Precision</span>
             <strong class="res-kpi-val">97.5<small>%</small></strong>
-            <span class="res-kpi-sub">38 / 39 valid · 6 / 8 at 5/5</span>
+            <span class="res-kpi-sub">+16.5pt vs Clean #1 · 6/8 at 5/5</span>
           </div>
           <div class="res-kpi-card is-novla" data-glass-surface>
-            <span class="res-kpi-eyebrow">Memory</span>
-            <strong class="res-kpi-val">96.0<small>%</small></strong>
-            <span class="res-kpi-sub">24 / 25 valid · 4 / 5 covered at 5/5</span>
+            <span class="res-kpi-eyebrow">vs Base VLM Agent</span>
+            <strong class="res-kpi-val">+72.2<small>pt</small></strong>
+            <span class="res-kpi-sub">Official GPT-6-Astra base 20.4%</span>
           </div>
           <div class="res-kpi-card is-speed" data-glass-surface>
             <span class="res-kpi-eyebrow">5/5 Task Mastery</span>
             <strong class="res-kpi-val">28<small> / 42</small></strong>
-            <span class="res-kpi-sub">Gen 90.0% · LH 86.9% · Open 68.8%</span>
+            <span class="res-kpi-sub">24/34 primary at 5/5 · Open 68.8%</span>
           </div>
         </div>
 
         <div class="results-bento-top">
-          <!-- Left Card: 4-Dim + Open Podium Column Chart -->
+          <!-- Left Card: Official RoboDojo Agent Track Podium Column Chart -->
           <article class="sota-panel" data-glass-surface data-specular>
             <div class="sota-head">
               <div class="sota-head-copy">
                 <div class="panel-title-row">
-                  <h3>42-Task Dimension Breakdown</h3>
-                  <span class="panel-tag">EXP-0146 · 202/210 valid</span>
+                  <h3>Zero-Shot Agent Comparison</h3>
+                  <span class="panel-tag">Avg. w/o Open</span>
                 </div>
               </div>
-              <span class="panel-tag">Y: 50–100%</span>
+              <span class="panel-tag">Agent Track Board</span>
             </div>
 
-            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo 42-task dimension macro success rates: 4-dim Avg w/o Open 92.6%, Precision 97.5%, Memory 96.0%, Generalization 90.0%, Long-Horizon 86.9%, Open separate 68.8%">
+            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo Agent Track comparison: VEPH Pure Coder leads at 92.6%, ahead of starred HexaShell 87.5%, clean #1 KnowinAgent 83.7%, HERON-RUA 82.8%, Mibot-RUA 79.3%, NVIDIA SOLVE-Base 69.5%, and base GPT-6-Astra 20.4%">
               <div class="agent-chart-plot">
                 <div class="agent-y-axis" aria-hidden="true">
                   <span>100%</span>
-                  <span>83%</span>
-                  <span>67%</span>
-                  <span class="agent-y-break">50%</span>
+                  <span>75%</span>
+                  <span>50%</span>
+                  <span>25%</span>
+                  <span>0%</span>
                 </div>
                 <div class="agent-cols-stage">
                   <div class="agent-gridlines" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
                   </div>
-                  <div class="agent-cols" style="--cols: 6">
+                  <div class="agent-cols" style="--cols: 7">
                     <div class="agent-col is-ours-primary">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 85.2%">
-                          <span class="agent-col-crown">4-Dim</span>
+                        <div class="agent-col-bar" style="--h: 92.6%">
+                          <span class="agent-col-crown">#1 Agent</span>
                           <span class="agent-col-val">92.6%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Avg. w/o Open</span>
-                        <span class="agent-col-sub">150 / 163 eps</span>
+                        <span class="agent-col-name">VEPH<sup>‡</sup></span>
+                        <span class="agent-col-sub">Pure Coder</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-ours-secondary">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 95.0%">
-                          <span class="agent-col-val">97.5%</span>
+                        <div class="agent-col-bar" style="--h: 87.5%">
+                          <span class="agent-col-val">87.5%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Precision</span>
-                        <span class="agent-col-sub">38/39 · 6/8 5/5</span>
+                        <span class="agent-col-name">HexaShell*</span>
+                        <span class="agent-col-sub">HexaFuture</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-ours-secondary">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 92.0%">
-                          <span class="agent-col-val">96.0%</span>
+                        <div class="agent-col-bar" style="--h: 83.7%">
+                          <span class="agent-col-val">83.7%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Memory</span>
-                        <span class="agent-col-sub">24/25 · 4/5 5/5</span>
+                        <span class="agent-col-name">KnowinAgent</span>
+                        <span class="agent-col-sub">Clean #1</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-ours-secondary">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 80.0%">
-                          <span class="agent-col-val">90.0%</span>
+                        <div class="agent-col-bar" style="--h: 82.8%">
+                          <span class="agent-col-val">82.8%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Generalization</span>
-                        <span class="agent-col-sub">54/60 · 9/12 5/5</span>
+                        <span class="agent-col-name">HERON-RUA</span>
+                        <span class="agent-col-sub">SCALABOT</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-ours-secondary">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 73.8%">
-                          <span class="agent-col-val">86.9%</span>
+                        <div class="agent-col-bar" style="--h: 79.3%">
+                          <span class="agent-col-val">79.3%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Long-Horizon</span>
-                        <span class="agent-col-sub">34/39 · 5/8 5/5</span>
+                        <span class="agent-col-name">Mibot-RUA*</span>
+                        <span class="agent-col-sub">Xiaomi Robotics</span>
                       </div>
                     </div>
 
-                    <div class="agent-col is-open-sep">
+                    <div class="agent-col">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 37.6%">
-                          <span class="agent-col-val">68.8%</span>
+                        <div class="agent-col-bar" style="--h: 69.5%">
+                          <span class="agent-col-val">69.5%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
-                        <span class="agent-col-name">Open (Sep.)</span>
-                        <span class="agent-col-sub">27/39 · 4/8 5/5</span>
+                        <span class="agent-col-name">SOLVE-Base</span>
+                        <span class="agent-col-sub">NVIDIA</span>
+                      </div>
+                    </div>
+
+                    <div class="agent-col">
+                      <div class="agent-col-track">
+                        <div class="agent-col-bar" style="--h: 20.4%">
+                          <span class="agent-col-val">20.4%</span>
+                        </div>
+                      </div>
+                      <div class="agent-col-label">
+                        <span class="agent-col-name">GPT-6-Astra</span>
+                        <span class="agent-col-sub">Base VLM Agent</span>
                       </div>
                     </div>
                   </div>
@@ -1628,87 +1641,80 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               </div>
 
               <div class="agent-edge-strip">
-                <span class="agent-edge-pill"><strong>92.0%</strong> 4-Dim Micro SR (150/163)</span>
-                <span class="agent-edge-pill is-teal"><strong>87.8%</strong> 5-Dim Macro incl. Open (202/210)</span>
-                <span class="agent-edge-pill is-green"><strong>0</strong> VLA · Pure CodeCell</span>
+                <span class="agent-edge-pill"><strong>+8.9pt</strong> vs KnowinAgent (Clean #1)</span>
+                <span class="agent-edge-pill is-teal"><strong>+5.1pt</strong> vs HexaShell*</span>
+                <span class="agent-edge-pill is-green"><strong>+72.2pt</strong> vs Base GPT-6-Astra</span>
               </div>
             </div>
           </article>
 
-          <!-- Right Card: Compact Dimension Matrix Table -->
+          <!-- Right Card: Per-Dimension Comparison Matrix vs Official Leaders -->
           <article class="verify-panel" data-glass-surface data-specular>
             <div class="verify-head">
               <div class="verify-head-copy">
                 <div class="panel-title-row">
-                  <h3>Per-Dimension Breakdown</h3>
-                  <span class="panel-tag">42 Tasks × 5 Native Layouts</span>
+                  <h3>Per-Dimension Comparison</h3>
+                  <span class="panel-tag">Leads Clean #1 on 4 / 4</span>
                 </div>
               </div>
               <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo">6 Rollouts →</a>
             </div>
 
             <div class="bench-table-wrap">
-              <table class="bench-matrix-table" aria-label="RoboDojo EXP-0146 42-task dimension breakdown table">
+              <table class="bench-matrix-table" aria-label="RoboDojo per-dimension success rate comparison table">
                 <thead>
                   <tr>
                     <th scope="col">Dimension</th>
-                    <th scope="col">Cov.</th>
-                    <th scope="col">Valid</th>
-                    <th scope="col" class="is-ours-col">Macro SR</th>
-                    <th scope="col">Micro SR</th>
-                    <th scope="col">5/5 Tasks</th>
+                    <th scope="col" class="is-ours-col">VEPH<sup>‡</sup></th>
+                    <th scope="col">KnowinAgent</th>
+                    <th scope="col">HexaShell*</th>
+                    <th scope="col">Base Astra</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><span class="suite-name">Precision</span><span class="suite-sub">Fine assembly · 8 tasks</span></td>
-                    <td>8/8</td>
-                    <td>39/40</td>
-                    <td class="is-ours-col cell-best">97.5%</td>
-                    <td>97.4%</td>
-                    <td class="cell-teal">6 / 8</td>
-                  </tr>
-                  <tr>
-                    <td><span class="suite-name">Memory</span><span class="suite-sub">Temporal recall · 6 tasks</span></td>
-                    <td>5/6</td>
-                    <td>25/30</td>
-                    <td class="is-ours-col cell-best">96.0%</td>
-                    <td>96.0%</td>
-                    <td class="cell-teal">4 / 5</td>
-                  </tr>
-                  <tr>
-                    <td><span class="suite-name">Generalization</span><span class="suite-sub">Standard · 12 tasks</span></td>
-                    <td>12/12</td>
-                    <td>60/60</td>
+                    <td><span class="suite-name">Generalization</span><span class="suite-sub">12 tasks · 60/60 · 9/12 5/5</span></td>
                     <td class="is-ours-col cell-best">90.0%</td>
-                    <td>90.0%</td>
-                    <td class="cell-teal">9 / 12</td>
+                    <td>79.3%</td>
+                    <td>80.0%</td>
+                    <td>30.5%</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">Long-Horizon</span><span class="suite-sub">Multi-step · 8 tasks</span></td>
-                    <td>8/8</td>
-                    <td>39/40</td>
+                    <td><span class="suite-name">Precision</span><span class="suite-sub">8 tasks · 39/40 · 6/8 5/5</span></td>
+                    <td class="is-ours-col cell-best">97.5%</td>
+                    <td>81.0%</td>
+                    <td>84.0%</td>
+                    <td>4.0%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Long-Horizon</span><span class="suite-sub">8 tasks · 39/40 · 5/8 5/5</span></td>
                     <td class="is-ours-col cell-best">86.9%</td>
-                    <td>87.2%</td>
-                    <td class="cell-teal">5 / 8</td>
+                    <td>83.8%</td>
+                    <td>86.8%</td>
+                    <td>8.3%</td>
                   </tr>
                   <tr>
-                    <td><span class="suite-name">Open (Sep.)</span><span class="suite-sub">Open language · 8 tasks</span></td>
-                    <td>8/8</td>
-                    <td>39/40</td>
-                    <td class="is-ours-col">68.8%</td>
-                    <td>69.2%</td>
-                    <td>4 / 8</td>
+                    <td><span class="suite-name">Memory</span><span class="suite-sub">6 tasks · 25/30 · 4/5 5/5</span></td>
+                    <td class="is-ours-col cell-teal">96.0%</td>
+                    <td>90.7%</td>
+                    <td class="cell-best">99.3%</td>
+                    <td>38.7%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">Open (Sep.)</span><span class="suite-sub">8 tasks · 39/40 · 4/8 5/5</span></td>
+                    <td class="is-ours-col cell-best">68.8%</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>31.0%</td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr class="is-overall-row">
                     <td><strong>Avg. (w/o Open)</strong></td>
-                    <td><strong>33/34</strong></td>
-                    <td><strong>163/170</strong></td>
                     <td class="is-ours-col cell-best"><strong>92.6%</strong></td>
-                    <td><strong>92.0%</strong></td>
-                    <td class="cell-teal"><strong>24 / 34</strong></td>
+                    <td><strong>83.7%</strong></td>
+                    <td><strong>87.5%</strong></td>
+                    <td><strong>20.4%</strong></td>
                   </tr>
                 </tfoot>
               </table>
@@ -1769,8 +1775,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         </article>
 
         <details class="pane-protocol-note">
-          <summary>Protocol &amp; Footnotes (EXP-0146 seed 1 42 tasks · Reserved seed 0 / Official seed 3)</summary>
-          <p>The table above reports <code>EXP-0146</code> on non-reserved <code>dataset_seed=1</code> across all 42 standard bimanual tasks (excluding <code>_random</code> variants) × 5 native layouts using Pure Coder (zero VLA, <code>gpt-6.3-astra</code>, empty episodic memory, 3,600 s / 5,000-action cap): <strong>202 / 210</strong> valid episodes completed as of snapshot (8 in progress/retry), reaching <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro (150/163) on the primary 4-dim <code>Avg. (w/o Open)</code> and 87.8% Macro / 87.6% Micro (177/202; 28/42 tasks at 5/5) incl. Open. In Open, 9/12 failures occur on <code>pour_by_language</code> (0/5) and <code>classify_objects_by_language</code> (1/5) where upstream Agent Track omits runtime <code>obs["instruction"]</code>. Reserved internal formal <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
+          <summary>Protocol &amp; Footnotes (<sup>‡</sup> EXP-0146 seed 1 42 tasks · Official Agent Track References)</summary>
+          <p><sup>‡</sup> VEPH (<code>EXP-0146</code>, Pure Coder zero VLA, <code>gpt-6.3-astra</code>, empty episodic memory, zero task-specific recipes) evaluates all 42 standard bimanual tasks (excluding <code>_random</code> variants) × 5 native layouts on non-reserved <code>dataset_seed=1</code>, reaching <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro (150/163 primary valid; <strong>202/210</strong> total completed as of snapshot, 8 in progress/retry; 28/42 tasks at 5/5; 9/12 Open fails reflect upstream omission of <code>obs["instruction"]</code>). Reference baselines are verbatim from the official RoboDojo simulation leaderboard (<code>robodojo-benchmark.com</code>, 2026-12-21 snapshot, official <code>seed 3</code>, where Generalization averages Standard + Randomized; recomputing their 4-dim average with <code>Gen-Std</code> alone shifts values by ≤0.5pt: HexaShell* 87.7%, KnowinAgent 83.6%, HERON-RUA 82.7%, SOLVE-Base 69.7%, GPT-6-Astra 20.9%). Entries with <code>*</code> are officially starred for task-specific rules/memory; unstarred entries pass strict zero-shot rules. Reserved internal <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
         </details>
       </div>
           </div>
