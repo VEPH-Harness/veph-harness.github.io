@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/mark.svg?v=20261223h" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223h">
-  <link rel="stylesheet" href="steps-theme.css?v=20261223h">
-  <script type="module" src="demos.js?v=20261223h"></script>
+  <link rel="icon" href="assets/mark.svg?v=20261223i" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261223i">
+  <link rel="stylesheet" href="steps-theme.css?v=20261223i">
+  <script type="module" src="demos.js?v=20261223i"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -148,7 +148,7 @@
           <div class="hero-stats" aria-label="Headline benchmark numbers">
             <div><strong>94.8<em>%</em></strong><span>LIBERO-Pro · #1 Agent</span></div>
             <div><strong>92.6<em>%</em></strong><span>RoboDojo · 42 Tasks (w/o Open)</span></div>
-            <div><strong>87.2<em>%</em></strong><span>RoboLab-120 · Pure Coder</span></div>
+            <div><strong>87.2<em>%</em></strong><span>RoboLab-120 · Code-Cell</span></div>
             <div><strong>48</strong><span>Archived Rollouts</span></div>
           </div>
         </div>
@@ -747,7 +747,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                       <td><span class="mat-pill pill-weak">Local loops</span></td>
                     </tr>
                     <tr>
-                      <th scope="row">Pure Coder (3D Probe)</th>
+                      <th scope="row">Code-Cell (3D Probe)</th>
                       <td><span class="mat-pill pill-mid">3D grasp &amp; contact probe</span></td>
                       <td><span class="mat-pill pill-good">Kinematics + corridor arch</span></td>
                       <td><span class="mat-pill pill-mid">Cell reuse + auto-settle</span></td>
@@ -823,7 +823,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
             </div>
           </div>
           <div class="res-kpi-card is-novla" data-glass-surface>
-            <span class="res-kpi-eyebrow">Pure Coder · Zero VLA</span>
+            <span class="res-kpi-eyebrow">Code-Cell Policy</span>
             <strong class="res-kpi-val">92.4<small>%</small></strong>
           </div>
           <div class="res-kpi-card is-peak" data-glass-surface>
@@ -849,7 +849,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <span class="panel-tag">As of 2026-12-17 · Y: 70–100%</span>
             </div>
 
-            <div class="agent-chart-wrap" role="img" aria-label="LIBERO-Pro agent comparison: VEPH vla leads at 94.8%, Pure Coder reaches 92.4% (+10.4pt over PyRUA-Lean No-VLA)">
+            <div class="agent-chart-wrap" role="img" aria-label="LIBERO-Pro agent comparison: VEPH leads at 94.8%, Code-Cell policy reaches 92.4% (+10.4pt over PyRUA-Lean No-VLA)">
               <div class="agent-chart-plot">
                 <div class="agent-y-axis" aria-hidden="true">
                   <span>100%</span>
@@ -907,7 +907,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                       </div>
                       <div class="agent-col-label">
                         <span class="agent-col-name">VEPH<sup>‡</sup></span>
-                        <span class="agent-col-sub">Pure Coder</span>
+                        <span class="agent-col-sub">Code-Cell</span>
                       </div>
                     </div>
 
@@ -940,7 +940,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
               <div class="agent-edge-strip">
                 <span class="agent-edge-pill"><strong>+6.8pt</strong> Zero-Guide vs PyRUA-Lean</span>
-                <span class="agent-edge-pill is-teal"><strong>+10.4pt</strong> Pure Coder Lead</span>
+                <span class="agent-edge-pill is-teal"><strong>+10.4pt</strong> Code-Cell Lead</span>
                 <span class="agent-edge-pill is-green"><strong>+2.2pt</strong> vs Harness (GPT-6 Astra)</span>
               </div>
             </div>
@@ -1141,7 +1141,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           <div class="spotlight-hero" data-specular>
             <div class="spotlight-hero-top">
               <span class="spotlight-rank-pill">#1 Published Agent</span>
-              <span class="spotlight-hero-label">VEPH · Pure Coder</span>
+              <span class="spotlight-hero-label">VEPH · Code-Cell</span>
             </div>
             <div class="spotlight-hero-main">
               <strong class="spotlight-hero-val">87.2<small>%</small></strong>
@@ -1198,7 +1198,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                       </div>
                       <div class="agent-col-label">
                         <span class="agent-col-name">VEPH<sup>‡</sup></span>
-                        <span class="agent-col-sub">Pure Coder</span>
+                        <span class="agent-col-sub">Code-Cell</span>
                       </div>
                     </div>
 
@@ -1482,7 +1482,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
         <details class="pane-protocol-note">
           <summary>Protocol &amp; Footnotes (<sup>‡</sup> deb254ed 600 eps · Board as of 2026-12-20)</summary>
-          <p><sup>‡</sup> <code>RLB-formal-deb254ed-120x5</code> (frozen <code>main deb254ed</code>) evaluates 120 × 5 = 600/600 valid original-layout episodes (<code>seed 0</code>, 0 unresolved tech errors) using <code>gpt-6.3-astra</code> pure geometric CodeCell (zero VLA / zero task guides) at 15 Hz pose-IK (95% CI 84.3–89.6%). Published agent leaderboard references are snapshotted as of <strong>2026-12-20</strong> (typically 10 eps/task; live leaderboard #1 also includes <code>silos-0</code> at 89.2%); prior <code>EXP-0131</code> scored 56.7%.</p>
+          <p><sup>‡</sup> <code>RLB-formal-deb254ed-120x5</code> (frozen <code>main deb254ed</code>) evaluates 120 × 5 = 600/600 valid original-layout episodes (<code>seed 0</code>, 0 unresolved tech errors) using <code>gpt-6.3-astra</code> verified Code-Cell geometry skills (without VLA or task guides) at 15 Hz pose-IK (95% CI 84.3–89.6%). Published agent leaderboard references are snapshotted as of <strong>2026-12-20</strong> (typically 10 eps/task; live leaderboard #1 also includes <code>silos-0</code> at 89.2%); prior <code>EXP-0131</code> scored 56.7%.</p>
         </details>
       </div>
 
@@ -1492,7 +1492,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           <div class="spotlight-hero" data-specular>
             <div class="spotlight-hero-top">
               <span class="spotlight-rank-pill">#1 Agent</span>
-              <span class="spotlight-hero-label">VEPH · Pure Coder</span>
+              <span class="spotlight-hero-label">VEPH · Code-Cell</span>
             </div>
             <div class="spotlight-hero-main">
               <strong class="spotlight-hero-val">92.6<small>%</small></strong>
@@ -1526,7 +1526,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <span class="panel-tag">Board as of 2026-12-21</span>
             </div>
 
-            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo Agent Track comparison: VEPH Pure Coder leads at 92.6%, ahead of starred HexaShell 87.5%, clean #1 KnowinAgent 83.7%, HERON-RUA 82.8%, Mibot-RUA 79.3%, NVIDIA SOLVE-Base 69.5%, and base GPT-6-Astra 20.4%">
+            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo Agent Track comparison: VEPH Code-Cell leads at 92.6%, ahead of starred HexaShell 87.5%, clean #1 KnowinAgent 83.7%, HERON-RUA 82.8%, Mibot-RUA 79.3%, NVIDIA SOLVE-Base 69.5%, and base GPT-6-Astra 20.4%">
               <div class="agent-chart-plot">
                 <div class="agent-y-axis" aria-hidden="true">
                   <span>100%</span>
@@ -1549,7 +1549,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                       </div>
                       <div class="agent-col-label">
                         <span class="agent-col-name">VEPH<sup>‡</sup></span>
-                        <span class="agent-col-sub">Pure Coder</span>
+                        <span class="agent-col-sub">Code-Cell</span>
                       </div>
                     </div>
 
@@ -1742,7 +1742,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <span class="dojo-diag-base">52 turns earlier vs Turn 60</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">Pure Coder</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">Code-Cell</span></div>
               <strong class="dojo-diag-val">2 / 2</strong>
               <span class="dojo-diag-name">L1–L4 Batch Search</span>
               <span class="dojo-diag-base">Tube &amp; plug (prior 0 / 4)</span>
@@ -1764,7 +1764,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
         <details class="pane-protocol-note">
           <summary>Protocol &amp; Footnotes (<sup>‡</sup> EXP-0146 Snapshot 2026-12-23 · Board as of 2026-12-21)</summary>
-          <p><sup>‡</sup> VEPH (<code>EXP-0146</code>, snapshot as of <strong>2026-12-23</strong>, Pure Coder zero VLA, <code>gpt-6.3-astra</code>, empty episodic memory, zero task-specific recipes) evaluates all 42 standard bimanual tasks (excluding <code>_random</code> variants) × 5 native layouts on non-reserved <code>dataset_seed=1</code>, reaching <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro (150/163 primary valid; <strong>202/210</strong> total completed as of snapshot, 8 in progress/retry; 28/42 tasks at 5/5; 9/12 Open fails reflect upstream omission of <code>obs["instruction"]</code>). Reference baselines are verbatim from the official RoboDojo simulation leaderboard (<code>robodojo-benchmark.com</code>, as of <strong>2026-12-21</strong>, official <code>seed 3</code>, where Generalization averages Standard + Randomized; recomputing their 4-dim average with <code>Gen-Std</code> alone shifts values by ≤0.5pt: HexaShell* 87.7%, KnowinAgent 83.6%, HERON-RUA 82.7%, SOLVE-Base 69.7%, GPT-6-Astra 20.9%). Entries with <code>*</code> are officially starred for task-specific rules/memory; unstarred entries pass strict zero-shot rules. Reserved internal <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
+          <p><sup>‡</sup> VEPH (<code>EXP-0146</code>, snapshot as of <strong>2026-12-23</strong>, verified Code-Cell geometry skills without VLA, <code>gpt-6.3-astra</code>, empty episodic memory, zero task-specific recipes) evaluates all 42 standard bimanual tasks (excluding <code>_random</code> variants) × 5 native layouts on non-reserved <code>dataset_seed=1</code>, reaching <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro (150/163 primary valid; <strong>202/210</strong> total completed as of snapshot, 8 in progress/retry; 28/42 tasks at 5/5; 9/12 Open fails reflect upstream omission of <code>obs["instruction"]</code>). Reference baselines are verbatim from the official RoboDojo simulation leaderboard (<code>robodojo-benchmark.com</code>, as of <strong>2026-12-21</strong>, official <code>seed 3</code>, where Generalization averages Standard + Randomized; recomputing their 4-dim average with <code>Gen-Std</code> alone shifts values by ≤0.5pt: HexaShell* 87.7%, KnowinAgent 83.6%, HERON-RUA 82.7%, SOLVE-Base 69.7%, GPT-6-Astra 20.9%). Entries with <code>*</code> are officially starred for task-specific rules/memory; unstarred entries pass strict zero-shot rules. Reserved internal <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
         </details>
       </div>
           </div>
@@ -1843,7 +1843,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
             <span class="portal-scale-pill">120 tasks · 600 eps</span>
           </div>
 
-          <p class="portal-desc">Photorealistic Isaac Sim 5.1 tabletop suite (DROID Franka + 2F-85 · Pure Coder 87.2%), featuring 10 dual-camera rollouts and cross-version progression.</p>
+          <p class="portal-desc">Photorealistic Isaac Sim 5.1 tabletop suite (DROID Franka + 2F-85 · Code-Cell 87.2%), featuring 10 dual-camera rollouts and cross-version progression.</p>
 
           <div class="portal-chips" aria-hidden="true">
             <span>Simple · 64</span>
