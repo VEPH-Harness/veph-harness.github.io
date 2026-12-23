@@ -907,7 +907,9 @@ h2 {
   border-top: 3px solid var(--s-ours) !important;
   border-radius: 14px !important;
   box-shadow: none !important;
-  padding: 18px 20px !important;
+  padding: 16px 20px !important;
+  justify-content: center;
+  gap: 8px;
 }
 .spotlight-rank-pill {
   background: var(--ink) !important;
@@ -951,6 +953,8 @@ h2 {
   border-top: 2px solid var(--line) !important;
   border-radius: 14px !important;
   padding: 16px 18px !important;
+  justify-content: center;
+  gap: 4px;
 }
 .res-kpi-card:hover {
   border-color: var(--teal) !important;
