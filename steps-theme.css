@@ -470,6 +470,14 @@ h2 {
   text-transform: uppercase;
   color: #9fb7ad;
 }
+.hero-stats > .hero-stat-cutoff {
+  margin-left: auto;
+  padding-left: 30px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+.hero-stats > .hero-stat-cutoff strong {
+  color: rgba(255, 255, 255, 0.88);
+}
 
 /* Hero Scroll Drip + Subtle Platform Switcher */
 .hero-scroll {
@@ -1667,6 +1675,11 @@ body.explorer-page .ed-nav-bench-btn.is-active {
   }
   .hero-stats strong {
     font-size: 1.65rem;
+  }
+  .hero-stats > .hero-stat-cutoff {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
   }
 }
 
