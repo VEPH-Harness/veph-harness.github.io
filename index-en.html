@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/mark.svg?v=20261224a" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224c">
-  <link rel="stylesheet" href="steps-theme.css?v=20261224c">
-  <script type="module" src="demos.js?v=20261224c"></script>
+  <link rel="stylesheet" href="styles.css?v=20261224d">
+  <link rel="stylesheet" href="steps-theme.css?v=20261224d">
+  <script type="module" src="demos.js?v=20261224d"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -263,7 +263,7 @@
                     <div class="node-chips" aria-hidden="true">
                       <span>Grasp Probe</span>
                       <span>Dream Action</span>
-                      <span>MoveTo v3</span>
+                      <span>Corridor MoveTo</span>
                     </div>
                   </button>
 
@@ -611,7 +611,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
             <!-- Pane 2: 16-Tick Chunk Truncation & Segmented Handoff Timeline -->
             <div class="mech-pane is-active" data-mech-pane="contract">
               <div class="pane-top-banner">
-                <span class="banner-tag">Tick Timeline · <code>dp-1</code></span>
+                <span class="banner-tag">Tick Timeline · Grasp Segment</span>
                 <span class="banner-meta">16-step action chunk</span>
               </div>
 
@@ -700,14 +700,14 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   </div>
                   <div class="exp-tree-diagram">
                     <div class="tree-node node-root">
-                      <code>dp-0</code> <span>Segment &amp; bind <code>target_id</code></span>
+                      <code>Node 0</code> <span>Segment &amp; bind <code>target_id</code></span>
                     </div>
                     <div class="tree-branches">
                       <div class="tree-branch branch-fail">
-                        <code>dp-1a</code> <span>Tracking lost → <code>snapshot</code> rollback</span>
+                        <code>Node 1a</code> <span>Tracking lost → <code>snapshot</code> rollback</span>
                       </div>
                       <div class="tree-branch branch-ok">
-                        <code>dp-1b</code> <span>Re-grasp verified → <code>dp-2</code> complete ✓</span>
+                        <code>Node 1b</code> <span>Re-grasp verified → <code>Node 2</code> complete ✓</span>
                       </div>
                     </div>
                   </div>
@@ -1131,7 +1131,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
         <details class="pane-protocol-note">
           <summary>Protocol &amp; Footnotes (<sup>‡</sup> 60m Aligned · <sup>§</sup> PyRUA-Lean · Refs as of 2026-12-17)</summary>
-          <p><sup>‡</sup> <code>VEPH (GPT-6.1-sol)</code> uses zero task guides (<code>knowledge=common@v0</code> + objective <code>task_specs</code>); under a uniform 60m cap, <code>vla</code> achieves 758/800 = 94.8% and pure geometric <code>w/o vla</code> achieves 739/800 = 92.4% (92.9% at 2h on LIBERO-10). <sup>§</sup> PyRUA-Lean (Table 3) and Harness VLA public references are snapshotted as of <strong>2026-12-17</strong> (separate reference batches).</p>
+          <p><sup>‡</sup> <code>VEPH (GPT-6.1-sol)</code> uses zero task guides (shared common knowledge + objective <code>task_specs</code>); under a uniform 60m cap, <code>vla</code> achieves 758/800 = 94.8% and pure geometric <code>w/o vla</code> achieves 739/800 = 92.4% (92.9% at 2h on LIBERO-10). <sup>§</sup> PyRUA-Lean (Table 3) and Harness VLA public references are snapshotted as of <strong>2026-12-17</strong> (separate reference batches).</p>
         </details>
       </div>
 
@@ -1921,7 +1921,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
             <div class="sota-head-copy">
               <div class="panel-title-row">
                 <h3>Bimanual Mechanism Diagnostics</h3>
-                <span class="panel-tag">Dev Split · C1–C3</span>
+                <span class="panel-tag">Diagnostics · Perception / Preview / Handoff</span>
               </div>
             </div>
             <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo&amp;item=rd-mugs-ablation">View Ablations →</a>
@@ -1929,37 +1929,37 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
           <div class="dojo-diag-grid" aria-label="RoboDojo bimanual mechanism diagnostics">
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c1">C1</span><span class="dojo-diag-fn">cell_obs</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c1">Percep</span><span class="dojo-diag-fn">wrist_obs</span></div>
               <strong class="dojo-diag-val">1–2 mm</strong>
               <span class="dojo-diag-name">Active Close-Up Fit</span>
               <span class="dojo-diag-base">Public depth · 13.3 mm pitch</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c1">C1</span><span class="dojo-diag-fn">probe_grasp</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c1">Percep</span><span class="dojo-diag-fn">probe_grasp</span></div>
               <strong class="dojo-diag-val">117.3 mm</strong>
               <span class="dojo-diag-name">3D Probe + Reuse</span>
               <span class="dojo-diag-base">Score 100 · home 14 → 6</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">dream_moves</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">Preview</span><span class="dojo-diag-fn">dream_moves</span></div>
               <strong class="dojo-diag-val">Turn 8</strong>
               <span class="dojo-diag-name">Chain Preview</span>
               <span class="dojo-diag-base">52 turns earlier vs Turn 60</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">Code-Cell</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">Preview</span><span class="dojo-diag-fn">Code-Cell</span></div>
               <strong class="dojo-diag-val">2 / 2</strong>
               <span class="dojo-diag-name">L1–L4 Batch Search</span>
               <span class="dojo-diag-base">Tube &amp; plug (prior 0 / 4)</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">handoff</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">Preview</span><span class="dojo-diag-fn">handoff</span></div>
               <strong class="dojo-diag-val">0 rej</strong>
               <span class="dojo-diag-name">Subgoal Handoff</span>
               <span class="dojo-diag-base">6 replans · n=3 paired (1/3 vs 0/3)</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c3">C3</span><span class="dojo-diag-fn">WALL-X Mixer</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c3">Handoff</span><span class="dojo-diag-fn">WALL-X Mixer</span></div>
               <strong class="dojo-diag-val">Tick 4 Cut</strong>
               <span class="dojo-diag-name">VLA-Coder Mixer</span>
               <span class="dojo-diag-base">12 / 16 tail discarded (75%)</span>

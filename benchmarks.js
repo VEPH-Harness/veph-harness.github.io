@@ -78,7 +78,7 @@ function splitLabel(split) {
 async function bootExplorer() {
   applySavedTheme();
 
-  const dataUrl = IS_EN ? 'data/benchmarks-en.json?v=20261220a' : 'data/benchmarks.json?v=20261220a';
+  const dataUrl = IS_EN ? 'data/benchmarks-en.json?v=20261224d' : 'data/benchmarks.json?v=20261224d';
   const res = await fetch(dataUrl);
   if (!res.ok) throw new Error(`Failed to load ${dataUrl} (${res.status})`);
   const data = await res.json();

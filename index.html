@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/mark.svg?v=20261224a" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224c">
-  <link rel="stylesheet" href="steps-theme.css?v=20261224c">
-  <script type="module" src="demos.js?v=20261224c"></script>
+  <link rel="stylesheet" href="styles.css?v=20261224d">
+  <link rel="stylesheet" href="steps-theme.css?v=20261224d">
+  <script type="module" src="demos.js?v=20261224d"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -263,7 +263,7 @@
                     <div class="node-chips" aria-hidden="true">
                       <span>Grasp Probe</span>
                       <span>Dream Action</span>
-                      <span>MoveTo v3</span>
+                      <span>Corridor MoveTo</span>
                     </div>
                   </button>
 
@@ -612,7 +612,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
             <!-- Pane 2: 16-Tick Chunk Truncation & Segmented Handoff Timeline (Default Visible) -->
             <div class="mech-pane is-active" data-mech-pane="contract">
               <div class="pane-top-banner">
-                <span class="banner-tag">步级交接时间轴 · <code>dp-1</code></span>
+                <span class="banner-tag">步级交接时间轴 · 抓取段</span>
                 <span class="banner-meta">16-step action chunk</span>
               </div>
 
@@ -701,14 +701,14 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   </div>
                   <div class="exp-tree-diagram">
                     <div class="tree-node node-root">
-                      <code>dp-0</code> <span>分割定位确认 <code>target_id</code></span>
+                      <code>Node 0</code> <span>分割定位确认 <code>target_id</code></span>
                     </div>
                     <div class="tree-branches">
                       <div class="tree-branch branch-fail">
-                        <code>dp-1a</code> <span>失跟触发 <code>snapshot</code> 回退</span>
+                        <code>Node 1a</code> <span>失跟触发 <code>snapshot</code> 回退</span>
                       </div>
                       <div class="tree-branch branch-ok">
-                        <code>dp-1b</code> <span>修正抓稳 → <code>dp-2</code> 完成 ✓</span>
+                        <code>Node 1b</code> <span>修正抓稳 → <code>Node 2</code> 完成 ✓</span>
                       </div>
                     </div>
                   </div>
@@ -748,7 +748,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                       <td><span class="mat-pill pill-weak">易局部循环</span></td>
                     </tr>
                     <tr>
-                      <th scope="row">纯 Coder (3D 探针)</th>
+                      <th scope="row">Code-Cell (3D 探针)</th>
                       <td><span class="mat-pill pill-mid">3D 抓取探针 + 接触试探</span></td>
                       <td><span class="mat-pill pill-good">显式运动学 + 走廊避障</span></td>
                       <td><span class="mat-pill pill-mid">按需规划 + 代码复用</span></td>
@@ -1132,7 +1132,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
         <details class="pane-protocol-note">
           <summary>协议与口径说明（<sup>‡</sup> 60m 对齐 · <sup>§</sup> PyRUA-Lean · 公开参考截至 2026-12-17）</summary>
-          <p><sup>‡</sup> <code>VEPH (GPT-6.1-sol)</code> 采用零人工操作指南设定（<code>knowledge=common@v0</code> + 客观 <code>task_specs</code>），在统一 60 分钟上限下 <code>vla</code> 达 758/800 = 94.8%、纯几何 <code>w/o vla</code> 达 739/800 = 92.4%（LIBERO-10 延至 2h 为 92.9%）。<sup>§</sup> PyRUA-Lean 与 Harness VLA 对照数据采集截止于 <strong>2026-12-17</strong>（独立参考批次）。</p>
+          <p><sup>‡</sup> <code>VEPH (GPT-6.1-sol)</code> 采用零人工操作指南设定（仅通用常识知识 + 客观 <code>task_specs</code>），在统一 60 分钟上限下 <code>vla</code> 达 758/800 = 94.8%、纯几何 <code>w/o vla</code> 达 739/800 = 92.4%（LIBERO-10 延至 2h 为 92.9%）。<sup>§</sup> PyRUA-Lean 与 Harness VLA 对照数据采集截止于 <strong>2026-12-17</strong>（独立参考批次）。</p>
         </details>
       </div>
 
@@ -1922,7 +1922,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
             <div class="sota-head-copy">
               <div class="panel-title-row">
                 <h3>双臂核心机制受控验证</h3>
-                <span class="panel-tag">Dev Split · C1–C3</span>
+                <span class="panel-tag">受控诊断 · 感知 / 预演 / 交接</span>
               </div>
             </div>
             <a class="portal-enter-link" href="benchmarks.html?bench=robodojo&amp;item=rd-mugs-ablation">查看消融录像 →</a>
@@ -1930,37 +1930,37 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
           <div class="dojo-diag-grid" aria-label="RoboDojo 双臂机制受控验证指标">
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c1">C1</span><span class="dojo-diag-fn">cell_obs</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c1">感知</span><span class="dojo-diag-fn">wrist_obs</span></div>
               <strong class="dojo-diag-val">1–2 mm</strong>
               <span class="dojo-diag-name">主动近看拟合</span>
               <span class="dojo-diag-base">公开深度 · 13.3 mm 槽距</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c1">C1</span><span class="dojo-diag-fn">probe_grasp</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c1">感知</span><span class="dojo-diag-fn">probe_grasp</span></div>
               <strong class="dojo-diag-val">117.3 mm</strong>
               <span class="dojo-diag-name">3D 探针 + 复用</span>
               <span class="dojo-diag-base">100 分 · home 14 → 6 次</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">dream_moves</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">预演</span><span class="dojo-diag-fn">dream_moves</span></div>
               <strong class="dojo-diag-val">Turn 8</strong>
               <span class="dojo-diag-name">链式运动学预演</span>
               <span class="dojo-diag-base">较单点 Turn 60 提前 52 轮</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">Code-Cell</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">预演</span><span class="dojo-diag-fn">Code-Cell</span></div>
               <strong class="dojo-diag-val">2 / 2</strong>
               <span class="dojo-diag-name">L1–L4 批量预演</span>
               <span class="dojo-diag-base">插试管 &amp; 插排（前序 0/4）</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c2">C2</span><span class="dojo-diag-fn">handoff</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c2">预演</span><span class="dojo-diag-fn">handoff</span></div>
               <strong class="dojo-diag-val">0 拒绝</strong>
               <span class="dojo-diag-name">子任务净空衔接</span>
               <span class="dojo-diag-base">6 次倒推 · n=3 配对 (1/3 vs 0/3)</span>
             </div>
             <div class="dojo-diag-card">
-              <div class="dojo-diag-top"><span class="diag-pillar is-c3">C3</span><span class="dojo-diag-fn">WALL-X Mixer</span></div>
+              <div class="dojo-diag-top"><span class="diag-pillar is-c3">交接</span><span class="dojo-diag-fn">WALL-X Mixer</span></div>
               <strong class="dojo-diag-val">Tick 4 截断</strong>
               <span class="dojo-diag-name">VLA-Coder 交叉门控</span>
               <span class="dojo-diag-base">丢弃 12 / 16 尾段（75%）</span>

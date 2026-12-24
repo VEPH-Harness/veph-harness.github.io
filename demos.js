@@ -1,4 +1,4 @@
-import { initArchitectureWorkbench } from './arch-sim.js?v=20261223c';
+import { initArchitectureWorkbench } from './arch-sim.js?v=20261224d';
 import { initInferenceScalingChart } from './libero-pro-charts.js?v=20261207j';
 import { initRoboDojoScalingChart } from './robodojo-charts.js?v=20261224a';
 
@@ -585,7 +585,7 @@ function initMechanismsWorkbench() {
       badge: '3D Probe & Dream Action',
       file: 'grasp_and_dream_cell.py',
       title: '3D Grasp Probing, Clearance & Chain Preview',
-      desc: 'Scores CoM-balanced 3D grasps under occlusion shadows, propagates downstream clearance, previews L1–L4 chains at zero motion cost, and cruises MoveTo v3 RGB-D obstacle arches.',
+      desc: 'Scores CoM-balanced 3D grasps under occlusion shadows, propagates downstream clearance, previews L1–L4 chains at zero motion cost, and cruises Corridor MoveTo RGB-D obstacle arches.',
       termLabel: 'grasp_and_dream_cell.py',
       code: `# 1. Embodiment-aware 3D grasp probe (CoM balance + occlusion shadow + 3mm voxel)
 grasps = robo.find_grasps(target_id, pinch_lever=True, com_balance=True)
@@ -622,8 +622,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
       title: 'Observation Firewall, Seat Check & Bounded Memory',
       desc: 'Isolates private simulator truth from public observations; enforces native action horizons, observable grip-seat & release checks, bounded episodic memory, and experience-tree rollback.',
       termLabel: 'receipt_trace.jsonl',
-      code: `{"dp":"dp-1","tool":"probe_grasp","grip_seated":true,"com_margin_mm":14.2}
-{"dp":"dp-1","tool":"move_to","status":"completed","corridor_arch":true,
+      code: `{"node":"1","tool":"probe_grasp","grip_seated":true,"com_margin_mm":14.2}
+{"node":"1","tool":"move_to","status":"completed","corridor_arch":true,
  "release_verified":true,"horizon_left":248,"snapshot":"control-1-8"}
 
 # Private sidecar stays sealed; bounded context keeps 3 full receipts + code state`,
@@ -653,7 +653,7 @@ distill(teacher=verified, student=vla, fallback_on_perturb=coder)`,
       badge: '3D 探针 & Dream Action',
       file: 'grasp_and_dream_cell.py',
       title: '3D 抓取探针、走廊避障与候选链预演',
-      desc: '结合本体指垫几何、质心短轴平衡与遮挡阴影筛选 3D 抓姿；零物理动作验算 L1–L4 动作链，并由 MoveTo v3 自动规划 RGB-D 走廊越障拱线。',
+      desc: '结合本体指垫几何、质心短轴平衡与遮挡阴影筛选 3D 抓姿；零物理动作验算 L1–L4 动作链，并由 Corridor MoveTo 自动规划 RGB-D 走廊越障拱线。',
       termLabel: 'grasp_and_dream_cell.py',
       code: `# 1. 本体感知 3D 抓取探针（质心平衡 + 单视角遮挡阴影 + 3mm 体素净空）
 grasps = robo.find_grasps(target_id, pinch_lever=True, com_balance=True)
@@ -690,8 +690,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
       title: '观测隔离、持物释物核验与有界记忆',
       desc: '隔离仿真私有真值与公开观测，统一原生动作步限、可观测持物/释物核验、有界局内记忆与局内 Python 代码复用，支持经验树分支回溯。',
       termLabel: 'receipt_trace.jsonl',
-      code: `{"dp":"dp-1","tool":"probe_grasp","grip_seated":true,"com_margin_mm":14.2}
-{"dp":"dp-1","tool":"move_to","status":"completed","corridor_arch":true,
+      code: `{"node":"1","tool":"probe_grasp","grip_seated":true,"com_margin_mm":14.2}
+{"node":"1","tool":"move_to","status":"completed","corridor_arch":true,
  "release_verified":true,"horizon_left":248,"snapshot":"control-1-8"}
 
 # 终局前私有侧车恒为空；有界上下文保留 3 条完整回执与局内代码状态`,
