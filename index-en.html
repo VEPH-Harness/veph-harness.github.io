@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/mark.svg?v=20261224a" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224a">
-  <link rel="stylesheet" href="steps-theme.css?v=20261224a">
-  <script type="module" src="demos.js?v=20261224a"></script>
+  <link rel="stylesheet" href="styles.css?v=20261224c">
+  <link rel="stylesheet" href="steps-theme.css?v=20261224c">
+  <script type="module" src="demos.js?v=20261224c"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1845,7 +1845,77 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           </article>
         </div>
 
-        <!-- Bento Row 3: Bimanual Mechanism Diagnostics Strip -->
+        <!-- Bento Row 3: Success Rate vs. Episode Time Scaling Curve -->
+        <article class="scaling-panel dojo-scaling-panel" data-dojo-scaling-panel data-glass-surface data-specular data-reveal data-reveal-delay="2">
+          <div class="scaling-head">
+            <div class="scaling-head-copy">
+              <div class="panel-title-row">
+                <h3>Success Rate vs. Episode Time</h3>
+                <span class="panel-tag">Time-to-Success Scaling</span>
+              </div>
+            </div>
+
+            <div class="scaling-legend" role="group" aria-label="Toggle curves">
+              <button type="button" class="scaling-legend-btn is-active" data-dojo-scaling-series="active" aria-pressed="true">
+                <i class="sc-swatch-line series-active" aria-hidden="true"></i>Active time
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-dojo-scaling-series="gross" aria-pressed="true">
+                <i class="sc-swatch-line series-gross" aria-hidden="true"></i>Incl. cold start
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-dojo-scaling-series="refs" aria-pressed="true">
+                <i class="sc-swatch-line is-dashed series-ref" aria-hidden="true"></i>Published baselines
+              </button>
+            </div>
+          </div>
+
+          <div class="scaling-toolbar">
+            <div class="scaling-scope-group" role="group" aria-label="Filter by capability dimension">
+              <button type="button" class="scaling-pill-btn is-active" data-dojo-scaling-scope="primary4" aria-pressed="true">Avg. w/o Open</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="precision" aria-pressed="false">Precision</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="generalization" aria-pressed="false">Generalization</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="long_horizon" aria-pressed="false">Long-Horizon</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="memory" aria-pressed="false">Memory</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="open" aria-pressed="false">Open (listed)</button>
+            </div>
+
+            <div class="scaling-axis-group" role="group" aria-label="Toggle time axis scale">
+              <button type="button" class="scaling-pill-btn is-active" data-dojo-scaling-axis="log" aria-pressed="true">Log</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-axis="linear" aria-pressed="false">Linear</button>
+            </div>
+          </div>
+
+          <div class="scaling-chart-stage" data-dojo-scaling-stage>
+            <div data-dojo-scaling-svg></div>
+            <div class="scaling-tooltip" data-dojo-scaling-tooltip hidden></div>
+          </div>
+
+          <div class="dojo-scaling-cross" data-dojo-scaling-cross aria-live="polite"></div>
+
+          <div class="scaling-kpis" aria-label="Key metrics for selected dimension">
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">Final SR</span>
+              <strong class="scaling-kpi-val" data-dojo-kpi-final>89.6%</strong>
+              <span class="scaling-kpi-sub" data-dojo-kpi-final-sub>152/169 eps · 4-dim equal-weight macro</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">Median time-to-success</span>
+              <strong class="scaling-kpi-val" data-dojo-kpi-median>13.2m</strong>
+              <span class="scaling-kpi-sub" data-dojo-kpi-median-sub>active · gross 16.8m · p90 38.9m</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">SR @ 10m</span>
+              <strong class="scaling-kpi-val" data-dojo-kpi-10m>39.5%</strong>
+              <span class="scaling-kpi-sub" data-dojo-kpi-10m-sub>active · incl. cold start 22.3%</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">SR @ 30m</span>
+              <strong class="scaling-kpi-val" data-dojo-kpi-30m>76.1%</strong>
+              <span class="scaling-kpi-sub" data-dojo-kpi-30m-sub>active · incl. cold start 72.6%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento Row 4: Bimanual Mechanism Diagnostics Strip -->
         <article class="sota-panel dojo-diag-panel" data-glass-surface data-specular>
           <div class="sota-head">
             <div class="sota-head-copy">
@@ -1899,7 +1969,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
         <details class="pane-protocol-note">
           <summary>Protocol &amp; Footnotes (<sup>‡</sup> EXP-0146 Completed 209/210 · Board as of 2026-12-21 · Timing)</summary>
-          <p><sup>‡</sup> VEPH (<code>EXP-0146</code>, verified Code-Cell geometry skills without VLA, <code>gpt-6.3-astra</code>, empty episodic memory, zero task-specific recipes) completed all 42/42 standard bimanual tasks (excluding <code>_random</code>) × 5 native layouts on non-reserved <code>dataset_seed=1</code> with <strong>209 / 210</strong> valid episodes (sole unresolved <code>deposit_coin</code> layout 4 hit a deterministic upstream simulator <code>UnStableError</code> across 6 attempts on 3 hosts; counting it as 0/1 conservatively yields 89.0% Macro / 89.4% Micro). Primary 4-dim <code>Avg. (w/o Open)</code> reaches <strong>89.6%</strong> Macro / <strong>89.9%</strong> Micro (152/169, Native Score 92.2); 5-dim incl. Open is 85.2% Macro / 85.6% Micro (179/209, 28/42 tasks at 5/5; 9/13 Open fails reflect upstream omission of <code>obs["instruction"]</code>). Timing: active duration deducts the measured median <strong>213.4 s (3.6m)</strong> cold Isaac Sim 5.1 subprocess startup across 33 zero-call launches; median active time across all 179 passed episodes is <strong>11.9m</strong> (15.5m gross; 13.2m / 16.8m across 152 primary passed eps) with median <strong>18 turns</strong> (mean 26.0), and <code>imitate_sorting_sequence</code> finishes in 28.2m gross / 32 turns vs KARD's 43.9m / 68 turns. Leaderboard and efficiency references come verbatim from <code>robodojo-benchmark.com</code> (as of <strong>2026-12-21</strong>, official <code>seed 3</code>), HexaShell (<code>arXiv:2610.23479</code>, median 17 optimizer rounds/task × 6.3m + 739s retest), and KnowinAgent/KARD (<code>arXiv:2612.01893</code>, 28.7 mean turns/ep). Starred <code>*</code> entries denote task-specific rules/memory; reserved <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
+          <p><sup>‡</sup> VEPH (<code>EXP-0146</code>, verified Code-Cell geometry skills without VLA, <code>gpt-6.3-astra</code>, empty episodic memory, zero task-specific recipes) completed all 42/42 standard bimanual tasks (excluding <code>_random</code>) × 5 native layouts on non-reserved <code>dataset_seed=1</code> with <strong>209 / 210</strong> valid episodes (sole unresolved <code>deposit_coin</code> layout 4 hit a deterministic upstream simulator <code>UnStableError</code> across 6 attempts on 3 hosts; counting it as 0/1 conservatively yields 89.0% Macro / 89.4% Micro). Primary 4-dim <code>Avg. (w/o Open)</code> reaches <strong>89.6%</strong> Macro / <strong>89.9%</strong> Micro (152/169, Native Score 92.2); 5-dim incl. Open is 85.2% Macro / 85.6% Micro (179/209, 28/42 tasks at 5/5; 9/13 Open fails reflect upstream omission of <code>obs["instruction"]</code>). Timing: active duration deducts the measured median <strong>213.4 s (3.6m)</strong> cold Isaac Sim 5.1 subprocess startup across 33 zero-call launches; median active time across all 179 passed episodes is <strong>11.9m</strong> (15.5m gross; 13.2m / 16.8m across 152 primary passed eps) with median <strong>18 turns</strong> (mean 26.0), and <code>imitate_sorting_sequence</code> finishes in 28.2m gross / 32 turns vs KARD's 43.9m / 68 turns. Leaderboard and efficiency references come verbatim from <code>robodojo-benchmark.com</code> (as of <strong>2026-12-21</strong>, official <code>seed 3</code>), HexaShell (<code>arXiv:2610.23479</code>, median 17 optimizer rounds/task × 6.3m + 739s retest), and KnowinAgent/KARD (<code>arXiv:2612.01893</code>, 28.7 mean turns/ep). Starred <code>*</code> entries denote task-specific rules/memory; reserved <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched. Curve protocol: cumulative success rate counts episodes solved within t using active time (process wall-clock minus the 213.4 s cold start) and gross wall-clock; Avg. w/o Open is the equal-weight macro mean of the four dimensions. Dashed lines mark published baseline final SRs (HexaShell* 87.5%, KnowinAgent 83.7%, Base Astra 20.4%); dots and labels mark the interpolated active time at which the curve reaches each level. Published baseline timings are listed above (HexaShell* ≈107m offline + 12.3m retest; KnowinAgent 43.9m/episode plus 2 practice episodes).</p>
         </details>
       </div>
           </div>

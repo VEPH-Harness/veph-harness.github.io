@@ -1122,14 +1122,62 @@ h2 {
 .rl-ep-pill { background: var(--paper) !important; border: 1px solid var(--line-2); }
 
 /* Inference-Time Scaling Chart Colors -> STEPS Categorical Palette */
-.scaling-panel .series-vla,
-.scaling-panel path.series-vla { stroke: var(--s-ours) !important; background: var(--s-ours) !important; }
-.scaling-panel .series-novla,
-.scaling-panel path.series-novla { stroke: var(--s-blue) !important; background: var(--s-blue) !important; }
-.scaling-panel .series-vla-nospec,
-.scaling-panel path.series-vla-nospec { stroke: var(--s-coral) !important; background: var(--s-coral) !important; }
-.scaling-panel .series-novla-nospec,
-.scaling-panel path.series-novla-nospec { stroke: var(--faint) !important; background: var(--faint) !important; }
+.scaling-panel .sc-line.series-vla { stroke: var(--s-ours) !important; }
+.scaling-panel .sc-line.series-novla { stroke: var(--s-blue) !important; }
+.scaling-panel .sc-line.series-vla-nospec { stroke: var(--s-coral) !important; }
+.scaling-panel .sc-line.series-novla-nospec { stroke: var(--faint) !important; }
+.scaling-panel .sc-area { stroke: none !important; }
+.scaling-panel .sc-swatch-line.series-vla,
+.scaling-panel .sc-tip-swatch.series-vla { color: var(--s-ours) !important; background: transparent !important; }
+.scaling-panel .sc-swatch-line.series-novla,
+.scaling-panel .sc-tip-swatch.series-novla { color: var(--s-blue) !important; background: transparent !important; }
+.scaling-panel .sc-swatch-line.series-vla-nospec,
+.scaling-panel .sc-tip-swatch.series-vla-nospec { color: var(--s-coral) !important; background: transparent !important; }
+.scaling-panel .sc-swatch-line.series-novla-nospec,
+.scaling-panel .sc-tip-swatch.series-novla-nospec { color: var(--faint) !important; background: transparent !important; }
+.scaling-panel .sc-end-dot.series-vla,
+.scaling-panel .sc-hover-dot.series-vla { fill: var(--s-ours) !important; stroke: #ffffff !important; }
+.scaling-panel .sc-end-dot.series-novla,
+.scaling-panel .sc-hover-dot.series-novla { fill: var(--s-blue) !important; stroke: #ffffff !important; }
+.scaling-panel .sc-end-dot.series-vla-nospec,
+.scaling-panel .sc-hover-dot.series-vla-nospec { fill: var(--s-coral) !important; stroke: #ffffff !important; }
+.scaling-panel .sc-end-dot.series-novla-nospec,
+.scaling-panel .sc-hover-dot.series-novla-nospec { fill: var(--faint) !important; stroke: #ffffff !important; }
+.scaling-panel .sc-end-label { stroke: none !important; }
+.scaling-panel .sc-end-label.series-vla { fill: var(--s-ours-deep) !important; }
+.scaling-panel .sc-end-label.series-novla { fill: var(--s-blue) !important; }
+.scaling-panel .sc-end-label.series-vla-nospec { fill: var(--s-coral) !important; }
+.scaling-panel .sc-end-label.series-novla-nospec { fill: var(--faint) !important; }
+
+/* RoboDojo Success Rate vs. Episode Time Curve -> STEPS Categorical Palette */
+.scaling-panel .sc-line.series-active { stroke: var(--s-ours) !important; }
+.scaling-panel .sc-line.series-gross { stroke: var(--s-blue) !important; }
+.scaling-panel .sc-swatch-line.series-active,
+.scaling-panel .sc-tip-swatch.series-active { color: var(--s-ours) !important; background: transparent !important; }
+.scaling-panel .sc-swatch-line.series-gross,
+.scaling-panel .sc-tip-swatch.series-gross { color: var(--s-blue) !important; background: transparent !important; }
+.scaling-panel .sc-swatch-line.series-ref { color: var(--s-coral) !important; background: transparent !important; }
+.dojo-scaling-panel .sc-stop-active { stop-color: var(--s-ours); }
+.dojo-scaling-panel .sc-stop-gross { stop-color: var(--s-blue); }
+.dojo-scaling-panel .sc-end-dot.series-active,
+.dojo-scaling-panel .sc-hover-dot.series-active { fill: var(--s-ours) !important; stroke: #ffffff !important; }
+.dojo-scaling-panel .sc-end-dot.series-gross,
+.dojo-scaling-panel .sc-hover-dot.series-gross { fill: var(--s-blue) !important; stroke: #ffffff !important; }
+.dojo-scaling-panel .sc-end-label.series-active { fill: var(--s-ours-deep) !important; stroke: none !important; }
+.dojo-scaling-panel .sc-end-label.series-gross { fill: var(--s-blue) !important; stroke: none !important; }
+.dojo-scaling-panel .sc-ref-line.ref-hexashell { stroke: var(--s-coral); opacity: 0.72; }
+.dojo-scaling-panel .sc-ref-line.ref-knowin { stroke: var(--s-purple); opacity: 0.6; }
+.dojo-scaling-panel .sc-ref-line.ref-base { stroke: var(--faint); opacity: 0.62; }
+.dojo-scaling-panel .sc-ref-tag.ref-hexashell { fill: var(--s-coral); }
+.dojo-scaling-panel .sc-ref-tag.ref-knowin { fill: var(--s-purple); }
+.dojo-scaling-panel .sc-ref-tag.ref-base { fill: var(--faint); }
+.dojo-scaling-panel .sc-cross-dot { stroke: var(--white); }
+.dojo-scaling-panel .sc-cross-dot.ref-hexashell { fill: var(--s-coral); }
+.dojo-scaling-panel .sc-cross-dot.ref-knowin { fill: var(--s-purple); }
+.dojo-scaling-panel .sc-cross-dot.ref-base { fill: var(--faint); }
+.dojo-scaling-panel .sc-cross-tag.ref-hexashell { fill: var(--s-coral); }
+.dojo-scaling-panel .sc-cross-tag.ref-knowin { fill: var(--s-purple); }
+.dojo-scaling-panel .sc-cross-tag.ref-base { fill: var(--faint); }
 .scaling-pill-btn.is-active {
   background: var(--ink) !important;
   color: #ffffff !important;

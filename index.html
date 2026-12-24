@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/mark.svg?v=20261224a" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224a">
-  <link rel="stylesheet" href="steps-theme.css?v=20261224a">
-  <script type="module" src="demos.js?v=20261224a"></script>
+  <link rel="stylesheet" href="styles.css?v=20261224c">
+  <link rel="stylesheet" href="steps-theme.css?v=20261224c">
+  <script type="module" src="demos.js?v=20261224c"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -1846,7 +1846,77 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           </article>
         </div>
 
-        <!-- Bento Row 3: Bimanual Mechanism Diagnostics Strip -->
+        <!-- Bento Row 3: Success Rate vs. Episode Time Scaling Curve -->
+        <article class="scaling-panel dojo-scaling-panel" data-dojo-scaling-panel data-glass-surface data-specular data-reveal data-reveal-delay="2">
+          <div class="scaling-head">
+            <div class="scaling-head-copy">
+              <div class="panel-title-row">
+                <h3>成功率-耗时扩展曲线</h3>
+                <span class="panel-tag" lang="en">Time-to-Success Scaling</span>
+              </div>
+            </div>
+
+            <div class="scaling-legend" role="group" aria-label="切换显示曲线">
+              <button type="button" class="scaling-legend-btn is-active" data-dojo-scaling-series="active" aria-pressed="true">
+                <i class="sc-swatch-line series-active" aria-hidden="true"></i>活跃耗时
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-dojo-scaling-series="gross" aria-pressed="true">
+                <i class="sc-swatch-line series-gross" aria-hidden="true"></i>含冷启
+              </button>
+              <button type="button" class="scaling-legend-btn is-active" data-dojo-scaling-series="refs" aria-pressed="true">
+                <i class="sc-swatch-line is-dashed series-ref" aria-hidden="true"></i>公开基线
+              </button>
+            </div>
+          </div>
+
+          <div class="scaling-toolbar">
+            <div class="scaling-scope-group" role="group" aria-label="按能力维度筛选曲线">
+              <button type="button" class="scaling-pill-btn is-active" data-dojo-scaling-scope="primary4" aria-pressed="true">四维主均分</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="precision" aria-pressed="false">Precision</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="generalization" aria-pressed="false">Generalization</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="long_horizon" aria-pressed="false">Long-Horizon</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="memory" aria-pressed="false">Memory</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-scope="open" aria-pressed="false">Open（单列）</button>
+            </div>
+
+            <div class="scaling-axis-group" role="group" aria-label="切换时间轴坐标">
+              <button type="button" class="scaling-pill-btn is-active" data-dojo-scaling-axis="log" aria-pressed="true">Log</button>
+              <button type="button" class="scaling-pill-btn" data-dojo-scaling-axis="linear" aria-pressed="false">Linear</button>
+            </div>
+          </div>
+
+          <div class="scaling-chart-stage" data-dojo-scaling-stage>
+            <div data-dojo-scaling-svg></div>
+            <div class="scaling-tooltip" data-dojo-scaling-tooltip hidden></div>
+          </div>
+
+          <div class="dojo-scaling-cross" data-dojo-scaling-cross aria-live="polite"></div>
+
+          <div class="scaling-kpis" aria-label="当前维度关键指标">
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">最终成功率</span>
+              <strong class="scaling-kpi-val" data-dojo-kpi-final>89.6%</strong>
+              <span class="scaling-kpi-sub" data-dojo-kpi-final-sub>152/169 局 · 四维等权 Macro</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">中位成功耗时</span>
+              <strong class="scaling-kpi-val" data-dojo-kpi-median>13.2m</strong>
+              <span class="scaling-kpi-sub" data-dojo-kpi-median-sub>活跃 · 含冷启 16.8m · p90 38.9m</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">10 分钟成功率</span>
+              <strong class="scaling-kpi-val" data-dojo-kpi-10m>39.5%</strong>
+              <span class="scaling-kpi-sub" data-dojo-kpi-10m-sub>活跃 · 含冷启 22.3%</span>
+            </div>
+            <div class="scaling-kpi">
+              <span class="scaling-kpi-label">30 分钟成功率</span>
+              <strong class="scaling-kpi-val" data-dojo-kpi-30m>76.1%</strong>
+              <span class="scaling-kpi-sub" data-dojo-kpi-30m-sub>活跃 · 含冷启 72.6%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento Row 4: Bimanual Mechanism Diagnostics Strip -->
         <article class="sota-panel dojo-diag-panel" data-glass-surface data-specular>
           <div class="sota-head">
             <div class="sota-head-copy">
@@ -1900,7 +1970,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
 
         <details class="pane-protocol-note">
           <summary>协议与口径说明（<sup>‡</sup> EXP-0146 完结 209/210 局 · 官方榜截至 2026-12-21 · 耗时口径）</summary>
-          <p><sup>‡</sup> VEPH（<code>EXP-0146</code>，Code-Cell 几何策略，不依赖 VLA，<code>gpt-6.3-astra</code>，空局内记忆、零逐题配方）在非保留 <code>dataset_seed=1</code>、全部 42/42 项标准任务（排除 <code>_random</code>）× 5 组原生布局上完成 <strong>209 / 210</strong> 有效局（唯一未解局 <code>deposit_coin</code> layout 4 在 3 机 6 次尝试中均触发上游确定性 <code>UnStableError</code>；保守计为 0/1 失败时四维均分为 89.0% Macro / 89.4% Micro）。四维主均分 <code>Avg. (w/o Open)</code> 为 <strong>89.6%</strong> Macro / <strong>89.9%</strong> Micro（152/169，Native Score 92.2），含 Open 五维 85.2% Macro / 85.6% Micro（179/209，28/42 题 5/5；Open 维度 9/13 失败因上游未暴露 <code>obs["instruction"]</code>）。耗时方面：活跃耗时从进程墙钟中扣减实测 33 次零推理启动的 Isaac Sim 5.1 冷启动中位数 <strong>213.4 s（3.6m）</strong>；全部 179 个成功局中位活跃耗时 <strong>11.9m</strong>（含冷启 15.5m；主四维 152 成功局 13.2m / 16.8m），中位 <strong>18 轮</strong>（均值 26.0 轮），其中 <code>imitate_sorting_sequence</code> 含冷启 28.2m / 32 轮（对照 KARD 报告 43.9m / 68 轮）。官方榜与效率基线分别取自 <code>robodojo-benchmark.com</code>（截至 <strong>2026-12-21</strong>，官方 <code>seed 3</code>）、HexaShell（<code>arXiv:2610.23479</code>，中位 17 轮/题 × 6.3m 离线优化 + 739s 重测）与 KnowinAgent/KARD（<code>arXiv:2612.01893</code>，均值 28.7 轮/局）。带 <code>*</code> 为官方榜审计标星条目；内部保留 <code>seed 0</code>（1,800 局）与官方 <code>seed 3</code> 独立保持保留。</p>
+          <p><sup>‡</sup> VEPH（<code>EXP-0146</code>，Code-Cell 几何策略，不依赖 VLA，<code>gpt-6.3-astra</code>，空局内记忆、零逐题配方）在非保留 <code>dataset_seed=1</code>、全部 42/42 项标准任务（排除 <code>_random</code>）× 5 组原生布局上完成 <strong>209 / 210</strong> 有效局（唯一未解局 <code>deposit_coin</code> layout 4 在 3 机 6 次尝试中均触发上游确定性 <code>UnStableError</code>；保守计为 0/1 失败时四维均分为 89.0% Macro / 89.4% Micro）。四维主均分 <code>Avg. (w/o Open)</code> 为 <strong>89.6%</strong> Macro / <strong>89.9%</strong> Micro（152/169，Native Score 92.2），含 Open 五维 85.2% Macro / 85.6% Micro（179/209，28/42 题 5/5；Open 维度 9/13 失败因上游未暴露 <code>obs["instruction"]</code>）。耗时方面：活跃耗时从进程墙钟中扣减实测 33 次零推理启动的 Isaac Sim 5.1 冷启动中位数 <strong>213.4 s（3.6m）</strong>；全部 179 个成功局中位活跃耗时 <strong>11.9m</strong>（含冷启 15.5m；主四维 152 成功局 13.2m / 16.8m），中位 <strong>18 轮</strong>（均值 26.0 轮），其中 <code>imitate_sorting_sequence</code> 含冷启 28.2m / 32 轮（对照 KARD 报告 43.9m / 68 轮）。官方榜与效率基线分别取自 <code>robodojo-benchmark.com</code>（截至 <strong>2026-12-21</strong>，官方 <code>seed 3</code>）、HexaShell（<code>arXiv:2610.23479</code>，中位 17 轮/题 × 6.3m 离线优化 + 739s 重测）与 KnowinAgent/KARD（<code>arXiv:2612.01893</code>，均值 28.7 轮/局）。带 <code>*</code> 为官方榜审计标星条目；内部保留 <code>seed 0</code>（1,800 局）与官方 <code>seed 3</code> 独立保持保留。 曲线口径：按每局活跃耗时（进程墙钟扣减 213.4 s 冷启）与含冷启墙钟，统计「耗时 ≤ t 的累计成功局比例」（四维主均分为四维度等权 Macro 平均）；虚线为公开基线最终成功率（HexaShell* 87.5%、KnowinAgent 83.7%、Base Astra 20.4%），曲线上圆点与标签为活跃耗时的插值达标时刻；公开基线耗时见上表（HexaShell* ≈107m 离线优化 + 12.3m 单局重测；KnowinAgent 单局 43.9m 另含 2 局练习）。</p>
         </details>
       </div>
           </div>

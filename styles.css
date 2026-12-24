@@ -5289,6 +5289,53 @@ button.arch-tier:active { transform: scale(0.992); }
   opacity: 0.78;
 }
 
+/* RoboDojo Success Rate vs. Episode Time Curve */
+.sc-swatch-line.series-active,
+.sc-tip-swatch.series-active { color: var(--teal); }
+.sc-swatch-line.series-gross,
+.sc-tip-swatch.series-gross { color: var(--indigo); }
+.sc-swatch-line.series-ref { color: #eb6834; }
+.sc-stop-active { stop-color: var(--teal); }
+.sc-stop-gross { stop-color: var(--indigo); }
+.sc-area.series-active { fill: url(#dojoScGradActive); }
+.sc-area.series-gross { fill: url(#dojoScGradGross); }
+.sc-line.series-active { stroke: var(--teal); }
+.sc-line.series-gross { stroke: var(--indigo); }
+.sc-end-dot.series-active { fill: var(--teal); stroke: var(--bg-elevated); stroke-width: 1.5; }
+.sc-end-dot.series-gross { fill: var(--indigo); stroke: var(--bg-elevated); stroke-width: 1.5; }
+.sc-end-label.series-active { fill: var(--teal); }
+.sc-end-label.series-gross { fill: var(--indigo); }
+.sc-hover-dot.series-active { fill: var(--teal); }
+.sc-hover-dot.series-gross { fill: var(--indigo); }
+.sc-ref-line.ref-hexashell { stroke: #eb6834; opacity: 0.62; }
+.sc-ref-line.ref-knowin { stroke: #4a3aa7; opacity: 0.5; }
+.sc-ref-line.ref-base { stroke: var(--ink-tertiary); opacity: 0.6; }
+.sc-ref-tag.ref-hexashell { fill: #eb6834; }
+.sc-ref-tag.ref-knowin { fill: #4a3aa7; }
+.sc-ref-tag.ref-base { fill: var(--ink-tertiary); }
+.sc-cross-dot { stroke: var(--bg-elevated); stroke-width: 1.4; }
+.sc-cross-dot.ref-hexashell { fill: #eb6834; }
+.sc-cross-dot.ref-knowin { fill: #4a3aa7; }
+.sc-cross-dot.ref-base { fill: var(--ink-tertiary); }
+.sc-cross-tag { font-size: 9.5px; font-weight: 760; font-variant-numeric: tabular-nums; }
+.sc-cross-tag.ref-hexashell { fill: #eb6834; }
+.sc-cross-tag.ref-knowin { fill: #4a3aa7; }
+.sc-cross-tag.ref-base { fill: var(--ink-tertiary); }
+.dojo-scaling-panel { margin-top: 16px; }
+.dojo-scaling-cross {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dojo-scaling-cross[hidden] { display: none; }
+.dojo-cross-label {
+  font: 600 0.65rem/1.2 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--ink-tertiary);
+  margin-right: 2px;
+}
+
 .sc-hover-layer[hidden] {
   display: none;
 }

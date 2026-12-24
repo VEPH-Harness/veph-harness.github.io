@@ -1,5 +1,6 @@
 import { initArchitectureWorkbench } from './arch-sim.js?v=20261223c';
 import { initInferenceScalingChart } from './libero-pro-charts.js?v=20261207j';
+import { initRoboDojoScalingChart } from './robodojo-charts.js?v=20261224a';
 
 const IS_EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
 
@@ -944,4 +945,5 @@ initArchitectureWorkbench({ setText, setRangePct, reducedMotion });
 initMechanismsWorkbench();
 initResultsWorkbench();
 initInferenceScalingChart();
+initRoboDojoScalingChart();
 initBibtexCopy();
