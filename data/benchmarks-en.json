@@ -9,10 +9,10 @@
       "accent": "robodojo",
       "badge": "Agent Track · Bimanual Zero-Shot",
       "platform": "Bimanual X5 · WALL-X + SAM3",
-      "scale": "42 standard tasks (native layouts · EXP-0146 seed 1: 202/210 valid eps)",
-      "scoring": "4-dim Macro Avg. 92.6% (w/o Open · 150/163) · Precision 97.5% · Memory 96.0% · Open 68.8%",
+      "scale": "42/42 standard tasks (native layouts · EXP-0146 seed 1: 209/210 valid eps)",
+      "scoring": "4-dim Macro Avg. 89.6% (w/o Open · 152/169) · Precision 97.5% · 11.9m med active · Open 67.5%",
       "constraint": "Code-Cell Geometry Policy (gpt-6.3-astra) · Empty episodic memory · Public RGB-D only",
-      "summary": "Zero-shot bimanual manipulation benchmark reaching 92.6% 4-dim macro SR (w/o Open; 24/34 primary tasks at 5/5) across 42 standard tasks, alongside 3 mechanism ablations.",
+      "summary": "Zero-shot bimanual manipulation benchmark reaching 89.6% 4-dim macro SR (w/o Open; 11.9m median active time, 18 turns, 28/42 tasks at 5/5) across all 42 standard tasks, alongside 3 mechanism ablations.",
       "categories": [
         "All",
         "Ablations",

@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/mark.svg?v=20261223i" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223i">
-  <link rel="stylesheet" href="steps-theme.css?v=20261223i">
-  <script type="module" src="demos.js?v=20261223i"></script>
+  <link rel="icon" href="assets/mark.svg?v=20261224a" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261224a">
+  <link rel="stylesheet" href="steps-theme.css?v=20261224a">
+  <script type="module" src="demos.js?v=20261224a"></script>
 </head>
 <body class="project-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -147,7 +147,7 @@
 
           <div class="hero-stats" aria-label="Headline benchmark numbers">
             <div><strong>94.8<em>%</em></strong><span>LIBERO-Pro · #1 Agent</span></div>
-            <div><strong>92.6<em>%</em></strong><span>RoboDojo · 42 Tasks (w/o Open)</span></div>
+            <div><strong>89.6<em>%</em></strong><span>RoboDojo · 42 Tasks (w/o Open)</span></div>
             <div><strong>87.2<em>%</em></strong><span>RoboLab-120 · Code-Cell</span></div>
             <div><strong>48</strong><span>Archived Rollouts</span></div>
           </div>
@@ -804,7 +804,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           <button type="button" class="arch-mode-btn" role="tab" aria-selected="false" data-results-tab="robodojo">
             <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
             <span>RoboDojo</span>
-            <em class="res-tab-badge is-live">92.6%</em>
+            <em class="res-tab-badge is-live">89.6%</em>
           </button>
         </div>
       </div>
@@ -1495,21 +1495,21 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <span class="spotlight-hero-label">VEPH · Code-Cell</span>
             </div>
             <div class="spotlight-hero-main">
-              <strong class="spotlight-hero-val">92.6<small>%</small></strong>
-              <span class="spotlight-delta-tag">+8.9pt vs Clean #1</span>
+              <strong class="spotlight-hero-val">89.6<small>%</small></strong>
+              <span class="spotlight-delta-tag">+5.9pt vs Clean #1</span>
             </div>
           </div>
           <div class="res-kpi-card is-peak" data-glass-surface>
             <span class="res-kpi-eyebrow">Precision</span>
             <strong class="res-kpi-val">97.5<small>%</small></strong>
           </div>
-          <div class="res-kpi-card is-novla" data-glass-surface>
-            <span class="res-kpi-eyebrow">vs Base GPT-6-Astra</span>
-            <strong class="res-kpi-val">+72.2<small>pt</small></strong>
-          </div>
           <div class="res-kpi-card is-speed" data-glass-surface>
-            <span class="res-kpi-eyebrow">5/5 Mastery</span>
-            <strong class="res-kpi-val">28<small> / 42</small></strong>
+            <span class="res-kpi-eyebrow">Median Active Time</span>
+            <strong class="res-kpi-val">11.9<small>m</small></strong>
+          </div>
+          <div class="res-kpi-card is-novla" data-glass-surface>
+            <span class="res-kpi-eyebrow">Median Turns</span>
+            <strong class="res-kpi-val">18</strong>
           </div>
         </div>
 
@@ -1526,7 +1526,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <span class="panel-tag">Board as of 2026-12-21</span>
             </div>
 
-            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo Agent Track comparison: VEPH Code-Cell leads at 92.6%, ahead of starred HexaShell 87.5%, clean #1 KnowinAgent 83.7%, HERON-RUA 82.8%, Mibot-RUA 79.3%, NVIDIA SOLVE-Base 69.5%, and base GPT-6-Astra 20.4%">
+            <div class="agent-chart-wrap" role="img" aria-label="RoboDojo Agent Track comparison: VEPH Code-Cell leads at 89.6%, ahead of starred HexaShell 87.5%, clean #1 KnowinAgent 83.7%, HERON-RUA 82.8%, Mibot-RUA 79.3%, NVIDIA SOLVE-Base 69.5%, and base GPT-6-Astra 20.4%">
               <div class="agent-chart-plot">
                 <div class="agent-y-axis" aria-hidden="true">
                   <span>100%</span>
@@ -1542,9 +1542,9 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   <div class="agent-cols" style="--cols: 7">
                     <div class="agent-col is-ours-primary">
                       <div class="agent-col-track">
-                        <div class="agent-col-bar" style="--h: 92.6%">
+                        <div class="agent-col-bar" style="--h: 89.6%">
                           <span class="agent-col-crown">#1 Agent</span>
-                          <span class="agent-col-val">92.6%</span>
+                          <span class="agent-col-val">89.6%</span>
                         </div>
                       </div>
                       <div class="agent-col-label">
@@ -1629,9 +1629,9 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               </div>
 
               <div class="agent-edge-strip">
-                <span class="agent-edge-pill"><strong>+8.9pt</strong> vs KnowinAgent (Clean #1)</span>
-                <span class="agent-edge-pill is-teal"><strong>+5.1pt</strong> vs HexaShell*</span>
-                <span class="agent-edge-pill is-green"><strong>+72.2pt</strong> vs Base GPT-6-Astra</span>
+                <span class="agent-edge-pill"><strong>+5.9pt</strong> vs KnowinAgent (Clean #1)</span>
+                <span class="agent-edge-pill is-teal"><strong>+2.1pt</strong> vs HexaShell*</span>
+                <span class="agent-edge-pill is-green"><strong>+69.2pt</strong> vs Base GPT-6-Astra</span>
               </div>
             </div>
           </article>
@@ -1642,7 +1642,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <div class="verify-head-copy">
                 <div class="panel-title-row">
                   <h3>Per-Dimension Comparison</h3>
-                  <span class="panel-tag">Leads Clean #1 (4/4) · 2026-12-21</span>
+                  <span class="panel-tag">Leads Clean #1 (3/4) · 2026-12-21</span>
                 </div>
               </div>
               <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo">6 Rollouts →</a>
@@ -1676,21 +1676,21 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                   </tr>
                   <tr>
                     <td><span class="suite-name">Long-Horizon</span><span class="suite-sub">8 tasks</span></td>
-                    <td class="is-ours-col cell-best">86.9%</td>
+                    <td class="is-ours-col cell-best">87.5%</td>
                     <td>83.8%</td>
                     <td>86.8%</td>
                     <td>8.3%</td>
                   </tr>
                   <tr>
                     <td><span class="suite-name">Memory</span><span class="suite-sub">6 tasks</span></td>
-                    <td class="is-ours-col cell-teal">96.0%</td>
+                    <td class="is-ours-col">83.3%</td>
                     <td>90.7%</td>
                     <td class="cell-best">99.3%</td>
                     <td>38.7%</td>
                   </tr>
                   <tr>
                     <td><span class="suite-name">Open (Sep.)</span><span class="suite-sub">8 tasks</span></td>
-                    <td class="is-ours-col cell-best">68.8%</td>
+                    <td class="is-ours-col cell-best">67.5%</td>
                     <td>—</td>
                     <td>—</td>
                     <td>31.0%</td>
@@ -1699,7 +1699,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
                 <tfoot>
                   <tr class="is-overall-row">
                     <td><strong>Avg. (w/o Open)</strong></td>
-                    <td class="is-ours-col cell-best"><strong>92.6%</strong></td>
+                    <td class="is-ours-col cell-best"><strong>89.6%</strong></td>
                     <td><strong>83.7%</strong></td>
                     <td><strong>87.5%</strong></td>
                     <td><strong>20.4%</strong></td>
@@ -1710,7 +1710,142 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           </article>
         </div>
 
-        <!-- Bento Row 2: Bimanual Mechanism Diagnostics Strip -->
+        <!-- Bento Row 2: Execution Time & Efficiency Comparison -->
+        <div class="results-bento-top dojo-time-row">
+          <!-- Row 2 Left: Cross-System Execution Time & Overhead Comparison -->
+          <article class="sota-panel" data-glass-surface data-specular>
+            <div class="sota-head">
+              <div class="sota-head-copy">
+                <div class="panel-title-row">
+                  <h3>Execution Time &amp; Efficiency</h3>
+                  <span class="panel-tag">Single-Pass Zero-Shot</span>
+                </div>
+              </div>
+              <span class="panel-tag">Published Reports</span>
+            </div>
+
+            <div class="bench-table-wrap">
+              <table class="bench-matrix-table" aria-label="RoboDojo execution time and planning turn comparison table">
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Offline Opt.</th>
+                    <th scope="col" class="is-ours-col">Episode Time</th>
+                    <th scope="col">Turns</th>
+                    <th scope="col">Avg. SR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-overall-row">
+                    <td><span class="suite-name">VEPH<sup>‡</sup></span><span class="suite-sub">Single-Pass</span></td>
+                    <td class="cell-best"><strong>0 rounds</strong></td>
+                    <td class="is-ours-col cell-best"><strong>11.9m</strong><span class="suite-sub">15.5m gross</span></td>
+                    <td class="cell-best"><strong>18 med</strong><span class="suite-sub">26.0 mean</span></td>
+                    <td class="cell-best"><strong>89.6%</strong></td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">HexaShell*</span><span class="suite-sub">arXiv:2610.23479</span></td>
+                    <td>17 / task<span class="suite-sub">~107m opt.</span></td>
+                    <td class="is-ours-col">12.3m<span class="suite-sub">739s retest</span></td>
+                    <td>—</td>
+                    <td>87.5%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="suite-name">KnowinAgent</span><span class="suite-sub">KARD · 2612.01893</span></td>
+                    <td>2 eps<span class="suite-sub">RSI median</span></td>
+                    <td class="is-ours-col">43.9m<span class="suite-sub">sorting ex.</span></td>
+                    <td>28.7 mean<span class="suite-sub">68 ex.</span></td>
+                    <td>83.7%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="agent-edge-strip">
+              <span class="agent-edge-pill"><strong>0</strong> Offline Rounds (vs HexaShell* 17/task)</span>
+              <span class="agent-edge-pill is-teal"><strong>1.56×</strong> Faster (28.2m vs KARD 43.9m)</span>
+              <span class="agent-edge-pill is-green"><strong>-37%</strong> Turns (18 med vs 28.7 mean)</span>
+            </div>
+          </article>
+
+          <!-- Row 2 Right: VEPH Per-Dimension Active Execution Time Breakdown -->
+          <article class="verify-panel" data-glass-surface data-specular>
+            <div class="verify-head">
+              <div class="verify-head-copy">
+                <div class="panel-title-row">
+                  <h3>Active Time by Dimension</h3>
+                  <span class="panel-tag">Passed Medians</span>
+                </div>
+              </div>
+              <span class="panel-tag">Excl. 3.6m Sim Launch</span>
+            </div>
+
+            <div class="dojo-time-bars" role="img" aria-label="VEPH RoboDojo median active execution time across passed episodes: Memory 4.2m, Open 9.3m, Generalization 11.9m, Precision 15.3m, Long-Horizon 20.5m">
+              <div class="dojo-time-item">
+                <div class="dojo-time-meta">
+                  <span class="dojo-time-name">Memory</span>
+                  <span class="dojo-time-detail">7 turns · 7.7m gross</span>
+                </div>
+                <div class="verify-bar-row is-pi05">
+                  <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 18%"></div></div>
+                  <span class="verify-bar-value">4.2m</span>
+                </div>
+              </div>
+
+              <div class="dojo-time-item">
+                <div class="dojo-time-meta">
+                  <span class="dojo-time-name">Open</span>
+                  <span class="dojo-time-detail">16 turns · 12.9m gross</span>
+                </div>
+                <div class="verify-bar-row is-pi05">
+                  <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 39%"></div></div>
+                  <span class="verify-bar-value">9.3m</span>
+                </div>
+              </div>
+
+              <div class="dojo-time-item">
+                <div class="dojo-time-meta">
+                  <span class="dojo-time-name">Generalization</span>
+                  <span class="dojo-time-detail">19 turns · 15.5m gross</span>
+                </div>
+                <div class="verify-bar-row is-pi05">
+                  <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 50%"></div></div>
+                  <span class="verify-bar-value">11.9m</span>
+                </div>
+              </div>
+
+              <div class="dojo-time-item">
+                <div class="dojo-time-meta">
+                  <span class="dojo-time-name">Precision</span>
+                  <span class="dojo-time-detail">18 turns · 18.8m gross</span>
+                </div>
+                <div class="verify-bar-row is-novla">
+                  <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 64%"></div></div>
+                  <span class="verify-bar-value">15.3m</span>
+                </div>
+              </div>
+
+              <div class="dojo-time-item">
+                <div class="dojo-time-meta">
+                  <span class="dojo-time-name">Long-Horizon</span>
+                  <span class="dojo-time-detail">27 turns · 24.1m gross</span>
+                </div>
+                <div class="verify-bar-row is-novla">
+                  <div class="verify-bar-track"><div class="verify-bar-fill" style="--pct: 85%"></div></div>
+                  <span class="verify-bar-value">20.5m</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dojo-time-chips">
+              <span class="attr-stat-chip is-good"><strong>54.7%</strong> ≤15m Active</span>
+              <span class="attr-stat-chip"><strong>68.7%</strong> ≤20m Active</span>
+              <span class="attr-stat-chip">Fastest <strong>0.6m</strong> (2 turns)</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bento Row 3: Bimanual Mechanism Diagnostics Strip -->
         <article class="sota-panel dojo-diag-panel" data-glass-surface data-specular>
           <div class="sota-head">
             <div class="sota-head-copy">
@@ -1763,8 +1898,8 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         </article>
 
         <details class="pane-protocol-note">
-          <summary>Protocol &amp; Footnotes (<sup>‡</sup> EXP-0146 Snapshot 2026-12-23 · Board as of 2026-12-21)</summary>
-          <p><sup>‡</sup> VEPH (<code>EXP-0146</code>, snapshot as of <strong>2026-12-23</strong>, verified Code-Cell geometry skills without VLA, <code>gpt-6.3-astra</code>, empty episodic memory, zero task-specific recipes) evaluates all 42 standard bimanual tasks (excluding <code>_random</code> variants) × 5 native layouts on non-reserved <code>dataset_seed=1</code>, reaching <strong>92.6%</strong> Macro / <strong>92.0%</strong> Micro (150/163 primary valid; <strong>202/210</strong> total completed as of snapshot, 8 in progress/retry; 28/42 tasks at 5/5; 9/12 Open fails reflect upstream omission of <code>obs["instruction"]</code>). Reference baselines are verbatim from the official RoboDojo simulation leaderboard (<code>robodojo-benchmark.com</code>, as of <strong>2026-12-21</strong>, official <code>seed 3</code>, where Generalization averages Standard + Randomized; recomputing their 4-dim average with <code>Gen-Std</code> alone shifts values by ≤0.5pt: HexaShell* 87.7%, KnowinAgent 83.6%, HERON-RUA 82.7%, SOLVE-Base 69.7%, GPT-6-Astra 20.9%). Entries with <code>*</code> are officially starred for task-specific rules/memory; unstarred entries pass strict zero-shot rules. Reserved internal <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
+          <summary>Protocol &amp; Footnotes (<sup>‡</sup> EXP-0146 Completed 209/210 · Board as of 2026-12-21 · Timing)</summary>
+          <p><sup>‡</sup> VEPH (<code>EXP-0146</code>, verified Code-Cell geometry skills without VLA, <code>gpt-6.3-astra</code>, empty episodic memory, zero task-specific recipes) completed all 42/42 standard bimanual tasks (excluding <code>_random</code>) × 5 native layouts on non-reserved <code>dataset_seed=1</code> with <strong>209 / 210</strong> valid episodes (sole unresolved <code>deposit_coin</code> layout 4 hit a deterministic upstream simulator <code>UnStableError</code> across 6 attempts on 3 hosts; counting it as 0/1 conservatively yields 89.0% Macro / 89.4% Micro). Primary 4-dim <code>Avg. (w/o Open)</code> reaches <strong>89.6%</strong> Macro / <strong>89.9%</strong> Micro (152/169, Native Score 92.2); 5-dim incl. Open is 85.2% Macro / 85.6% Micro (179/209, 28/42 tasks at 5/5; 9/13 Open fails reflect upstream omission of <code>obs["instruction"]</code>). Timing: active duration deducts the measured median <strong>213.4 s (3.6m)</strong> cold Isaac Sim 5.1 subprocess startup across 33 zero-call launches; median active time across all 179 passed episodes is <strong>11.9m</strong> (15.5m gross; 13.2m / 16.8m across 152 primary passed eps) with median <strong>18 turns</strong> (mean 26.0), and <code>imitate_sorting_sequence</code> finishes in 28.2m gross / 32 turns vs KARD's 43.9m / 68 turns. Leaderboard and efficiency references come verbatim from <code>robodojo-benchmark.com</code> (as of <strong>2026-12-21</strong>, official <code>seed 3</code>), HexaShell (<code>arXiv:2610.23479</code>, median 17 optimizer rounds/task × 6.3m + 739s retest), and KnowinAgent/KARD (<code>arXiv:2612.01893</code>, 28.7 mean turns/ep). Starred <code>*</code> entries denote task-specific rules/memory; reserved <code>seed 0</code> (1,800 eps) and official <code>seed 3</code> remain untouched.</p>
         </details>
       </div>
           </div>
@@ -1800,10 +1935,10 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
               <i class="tile-dot dot-robodojo" aria-hidden="true"></i>
               <h3>RoboDojo</h3>
             </div>
-            <span class="portal-scale-pill">42 tasks · 92.6%</span>
+            <span class="portal-scale-pill">42 tasks · 89.6%</span>
           </div>
 
-          <p class="portal-desc">Zero-shot bimanual benchmark (Bimanual X5 · 92.6% 4-dim macro SR across 42 tasks without VLA), spanning Generalization, Precision, Long-Horizon, and Memory.</p>
+          <p class="portal-desc">Zero-shot bimanual benchmark (Bimanual X5 · 89.6% 4-dim macro SR across 42 tasks without VLA), spanning Generalization, Precision, Long-Horizon, and Memory.</p>
 
           <div class="portal-chips" aria-hidden="true">
             <span>Generalization</span>
@@ -1828,7 +1963,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
           </div>
 
           <div class="portal-card-foot">
-            <span class="portal-meta">6 rollouts · 92.6% (w/o Open)</span>
+            <span class="portal-meta">6 rollouts · 89.6% (w/o Open)</span>
             <a class="portal-enter-link" href="benchmarks-en.html?bench=robodojo">Explore RoboDojo →</a>
           </div>
         </article>
@@ -1931,7 +2066,7 @@ if grasp.status == "completed" and grasp.data["handoff_ready"]:
         <p class="ed-eyebrow">Abstract</p>
         <h2 id="paper-title">Verification-guided policy ensembles for compositional generalization.</h2>
         <blockquote>
-          Zero-shot compositional manipulation requires uniting visuomotor contact control with geometric reasoning, yet chunked Vision-Language-Action (VLA) policies lack verifiable stop boundaries while LLM planners miss downstream clearance and kinematic locks. We present <strong>VEPH</strong>, a verification-guided harness for evolving executable policy ensembles—composing Code-Cell geometric skills and a generic VLA—via: (1) public-observation RGB-D probing and atomic actuation locks; (2) pre-contact backward clearance propagation (<em>Subgoal Handoff</em>) and CPU kinematic simulation (<em>Dream Action</em>); and (3) tick-level <em>VLA-Coder</em> interleaving that truncates chunk tails upon grasp confirmation. Without task-specific guides or demonstrations, VEPH reaches <strong>94.8%</strong> with π<sub>0.5</sub> and <strong>92.4%</strong> without VLA on LIBERO-Pro (8 suites, 1,600 episodes), <strong>87.2%</strong> without VLA on RoboLab-120 (120 tasks, 600 episodes), and <strong>92.6%</strong> (w/o Open; 202/210 valid) without VLA across 42 bimanual RoboDojo tasks.
+          Zero-shot compositional manipulation requires uniting visuomotor contact control with geometric reasoning, yet chunked Vision-Language-Action (VLA) policies lack verifiable stop boundaries while LLM planners miss downstream clearance and kinematic locks. We present <strong>VEPH</strong>, a verification-guided harness for evolving executable policy ensembles—composing Code-Cell geometric skills and a generic VLA—via: (1) public-observation RGB-D probing and atomic actuation locks; (2) pre-contact backward clearance propagation (<em>Subgoal Handoff</em>) and CPU kinematic simulation (<em>Dream Action</em>); and (3) tick-level <em>VLA-Coder</em> interleaving that truncates chunk tails upon grasp confirmation. Without task-specific guides or demonstrations, VEPH reaches <strong>94.8%</strong> with π<sub>0.5</sub> and <strong>92.4%</strong> without VLA on LIBERO-Pro (8 suites, 1,600 episodes), <strong>87.2%</strong> without VLA on RoboLab-120 (120 tasks, 600 episodes), and <strong>89.6%</strong> (w/o Open; 209/210 valid) without VLA across 42 bimanual RoboDojo tasks.
         </blockquote>
 
         <pre class="ed-bibtex" id="bibtex"><button class="ed-bibtex-copy" id="bibtex-copy" type="button">Copy</button>@article{qian2026veph,

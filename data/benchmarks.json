@@ -9,10 +9,10 @@
       "accent": "robodojo",
       "badge": "Agent Track · 双臂零样本",
       "platform": "Bimanual X5 · WALL-X + SAM3",
-      "scale": "42 个标准任务（原生布局 · EXP-0146 seed 1: 202/210 有效局）",
-      "scoring": "四维等权均值 92.6% (w/o Open · 150/163) · Precision 97.5% · Memory 96.0% · Open 单列 68.8%",
+      "scale": "42/42 个标准任务（原生布局 · EXP-0146 seed 1: 209/210 有效局）",
+      "scoring": "四维等权均值 89.6% (w/o Open · 152/169) · Precision 97.5% · 中位活跃耗时 11.9m · Open 单列 67.5%",
       "constraint": "Code-Cell 几何策略 (gpt-6.3-astra) · 空局内记忆 · 公开 RGB-D",
-      "summary": "双臂零样本操作基准，42 项标准双臂任务四维主均分达 92.6%（w/o Open，24/34 主维任务 5/5 满分），另含 3 组受控机制消融对照。",
+      "summary": "双臂零样本操作基准，42/42 项标准双臂任务四维主均分达 89.6%（w/o Open，中位活跃耗时 11.9m、18 轮，28/42 题 5/5 满分），另含 3 组受控机制消融对照。",
       "categories": [
         "全部",
         "机制消融",

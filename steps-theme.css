@@ -1141,10 +1141,51 @@ h2 {
   border-color: var(--line) !important;
 }
 
-/* RoboDojo 42-Task Podium Open Column + Row 2 Mechanism Diagnostics Grid */
+/* RoboDojo 42-Task Podium Open Column + Row 2 Timing & Row 3 Diagnostics */
 .agent-col.is-open-sep .agent-col-bar {
   background: #b9c9c2 !important;
   border: 1px dashed rgba(8, 123, 112, 0.36);
+}
+.dojo-time-row {
+  margin-top: 16px;
+}
+.dojo-time-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 14px;
+}
+.dojo-time-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dojo-time-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dojo-time-name {
+  font-size: 0.82rem;
+  font-weight: 640;
+  color: var(--ink);
+}
+.dojo-time-detail {
+  font-family: var(--mono);
+  font-size: 0.67rem;
+  color: var(--muted);
+}
+.dojo-time-item .verify-bar-row {
+  grid-template-columns: minmax(0, 1fr) 48px;
+}
+.dojo-time-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
 }
 .dojo-diag-panel {
   margin-top: 16px;
